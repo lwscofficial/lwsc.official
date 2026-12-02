@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAMAEWITTAYA STUDENT COUNCIL</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #fcf9f2;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .logo-blend {
+            mix-blend-mode: multiply;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-[#fcf9f2]/95 backdrop-blur-md border-b border-amber-200/60 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group bg-transparent">
+                <img
+                    src="logo.png"
+                    alt="LWSC Logo"
+                    class="w-10 h-10 object-contain bg-transparent logo-blend group-hover:scale-105 transition-transform"
+                    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22none%22 stroke=%22%233b0764%22 stroke-width=%224%22/><text x=%2232%22 y=%2238%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%233b0764%22>LWSC</text></svg>';"
+                >
+                <div>
+                    <h1 class="font-bold text-xs sm:text-sm tracking-wider text-purple-950 font-serif-title leading-tight">LAMAEWITTAYA</h1>
+                    <p class="text-[10px] text-slate-500 font-semibold tracking-widest">STUDENT COUNCIL</p>
+                </div>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-5 text-xs sm:text-sm font-medium text-slate-600">
+                <a href="#home" class="hover:text-purple-800 transition">หน้าแรก</a>
+                <a href="#committee" class="hover:text-purple-800 transition">คณะกรรมการ</a>
+                <a href="#news" class="hover:text-purple-800 transition">ข่าวสาร</a>
+                <a href="#activities" class="hover:text-purple-800 transition">กิจกรรม</a>
+                <a href="#projects" class="hover:text-purple-800 transition">โครงการ</a>
+                <a href="#notice" class="hover:text-purple-800 transition">ประกาศ</a>
+                <a href="#voice-box" class="hover:text-purple-800 transition">รับเรื่องร้องเรียน</a>
+            </nav>
+
+            <!-- Admin & Mobile Menu Buttons -->
+            <div class="flex items-center gap-2">
+                <button onclick="toggleAdminModal()" class="relative px-3 py-1.5 bg-purple-900 hover:bg-purple-800 text-amber-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition shadow-sm">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>ผู้ดูแลระบบ</span>
+                    <span id="nav-voice-badge" class="hidden -top-2 -right-2 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow ring-2 ring-[#fcf9f2]">0</span>
+                </button>
+                <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-purple-950 hover:bg-amber-100/70 transition" aria-label="เปิดเมนู">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#fcf9f2] border-t border-amber-200/60 px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+            <a href="#home" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">หน้าแรก</a>
+            <a href="#committee" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">คณะกรรมการ</a>
+            <a href="#news" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">ข่าวสาร</a>
+            <a href="#activities" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">กิจกรรม</a>
+            <a href="#projects" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">โครงการ</a>
+            <a href="#notice" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">ประกาศ</a>
+            <a href="#voice-box" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">กล่องรับเรื่องร้องเรียน</a>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        <!-- Hero Section with Background Image -->
+        <section id="home" class="relative min-h-[480px] sm:min-h-[580px] flex items-center justify-center text-center text-white px-4 py-16 bg-purple-950 overflow-hidden">
+            <div class="absolute inset-0 bg-cover bg-center opacity-80" style="background-image: url('bg.jpg');"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-purple-950/60 via-purple-900/50 to-purple-950/70"></div>
+
+            <div class="relative z-10 max-w-3xl mx-auto space-y-4">
+                <span class="inline-block px-3.5 py-1 bg-amber-400/30 text-amber-300 border border-amber-400/40 backdrop-blur-sm rounded-full text-xs font-semibold tracking-wide uppercase shadow-sm">
+                    ปีการศึกษา 2569
+                </span>
+                <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold font-serif-title tracking-wide text-white drop-shadow-lg">
+                    LAMAEWITTAYA STUDENT COUNCIL
+                </h1>
+                <p class="text-sm sm:text-lg text-white/95 font-medium max-w-xl mx-auto drop-shadow">
+                    คณะกรรมการสภานักเรียนโรงเรียนละแมวิทยา
+                </p>
+
+                <div class="pt-6 flex flex-wrap justify-center gap-3">
+                    <a href="#committee" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-purple-950 font-semibold rounded-lg shadow-lg transition text-xs sm:text-sm">
+                        ดูรายชื่อคณะกรรมการ
+                    </a>
+                    <a href="#voice-box" class="px-6 py-2.5 bg-purple-900/80 hover:bg-purple-800 text-white font-medium rounded-lg border border-purple-300/40 backdrop-blur-md transition text-xs sm:text-sm shadow-lg">
+                        ส่งข้อเสนอแนะ / แจ้งปัญหา
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content Container -->
+        <div class="max-w-5xl mx-auto px-4 py-12 space-y-16">
+
+            <!-- 1. Committee Cards Section -->
+            <section id="committee" class="space-y-6">
+                <div class="border-b border-amber-200/80 pb-3 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">LEADERSHIP TEAM</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-purple-950">รายชื่อคณะกรรมการสภานักเรียน</h2>
+                        <p class="text-xs text-slate-500 mt-1">ปีการศึกษา 2569 โรงเรียนละแมวิทยา (7 ฝ่ายงาน 25 ตำแหน่ง)</p>
+                    </div>
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="committee-search" oninput="renderCommitteeSection()" placeholder="ค้นหาชื่อหรือตำแหน่ง..." class="w-full pl-8 pr-3 py-2 bg-white border border-amber-200 rounded-xl text-xs focus:ring-2 focus:ring-purple-600 outline-none shadow-sm">
+                    </div>
+                </div>
+
+                <!-- Overview Stats Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-white rounded-2xl p-3.5 border border-purple-100/80 shadow-sm flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-purple-100 text-purple-900 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-sitemap text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-base sm:text-lg font-bold text-purple-950 leading-tight">7 ฝ่ายงาน</p>
+                            <p class="text-[11px] text-slate-500">โครงสร้างสภาฯ 2569</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3.5 border border-amber-200/70 shadow-sm flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-users text-sm"></i>
+                        </div>
+                        <div>
+                            <p class="text-base sm:text-lg font-bold text-purple-950 leading-tight">25 ตำแหน่ง</p>
+                            <p class="text-[11px] text-slate-500">คณะกรรมการปฏิบัติงาน</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3.5 border border-indigo-100 shadow-sm flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-900 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-bullhorn text-sm"></i>
+                        </div>
+                        <div>
+                            <p id="stat-content-count" class="text-base sm:text-lg font-bold text-purple-950 leading-tight">0 รายการ</p>
+                            <p class="text-[11px] text-slate-500">ข่าวสารและโครงการ</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-3.5 border border-emerald-100 shadow-sm flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-circle-check text-sm"></i>
+                        </div>
+                        <div>
+                            <p id="stat-resolved-count" class="text-base sm:text-lg font-bold text-purple-950 leading-tight">0 เรื่อง</p>
+                            <p class="text-[11px] text-slate-500">ข้อเสนอแนะที่ดำเนินการแล้ว</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Department Filter Pills -->
+                <div id="committee-filter-bar" class="flex flex-wrap gap-1.5 text-xs"></div>
+
+                <div id="committee-list" class="space-y-10"></div>
+            </section>
+
+            <!-- 2. News Section -->
+            <section id="news" class="space-y-4">
+                <div class="border-b border-amber-200/80 pb-2">
+                    <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">UPDATE</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">ข่าวสารสภานักเรียน</h2>
+                </div>
+                <div id="news-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- 3. Activities Section -->
+            <section id="activities" class="space-y-4">
+                <div class="border-b border-amber-200/80 pb-2">
+                    <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">GALLERY</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">กิจกรรม</h2>
+                </div>
+                <div id="activities-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- 4. Projects Section -->
+            <section id="projects" class="space-y-4">
+                <div class="border-b border-amber-200/80 pb-2">
+                    <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">INITIATIVES</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">โครงการและผลงาน</h2>
+                </div>
+                <div id="projects-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </section>
+
+            <!-- 5. Notice Section -->
+            <section id="notice" class="space-y-4">
+                <div class="border-b border-amber-200/80 pb-2">
+                    <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">NOTICE BOARD</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">ประกาศสภานักเรียน</h2>
+                </div>
+                <div id="notice-list" class="space-y-3"></div>
+            </section>
+
+            <!-- 6. Student Voice Box Section -->
+            <section id="voice-box" class="space-y-5">
+                <div class="border-b border-amber-200/80 pb-2">
+                    <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">STUDENT VOICE BOX</span>
+                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">กล่องรับเรื่องร้องเรียนและข้อเสนอแนะ</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">ส่งข้อเสนอแนะหรือแจ้งปัญหาภายในโรงเรียนถึงคณะกรรมการสภานักเรียน</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Submit Form -->
+                    <form onsubmit="handleVoiceSubmit(event)" class="lg:col-span-5 bg-white rounded-2xl p-5 border border-amber-200/70 shadow-sm space-y-3 text-xs sm:text-sm">
+                        <h3 class="font-bold text-purple-950 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-comment-dots text-amber-500"></i> ส่งเรื่องถึงสภานักเรียน
+                        </h3>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">หมวดหมู่</label>
+                            <select id="voice-category" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs bg-slate-50 focus:ring-2 focus:ring-purple-600 outline-none">
+                                <option value="ข้อเสนอแนะทั่วไป">ข้อเสนอแนะทั่วไป</option>
+                                <option value="สถานที่ / อาคารเรียน">สถานที่ / อาคารเรียน</option>
+                                <option value="สวัสดิการ / โรงอาหาร">สวัสดิการ / โรงอาหาร</option>
+                                <option value="กิจกรรม / วิชาการ">กิจกรรม / วิชาการ</option>
+                                <option value="ความปลอดภัย / ระเบียบ">ความปลอดภัย / ระเบียบ</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">หัวข้อเรื่อง</label>
+                            <input type="text" id="voice-subject" required placeholder="เช่น เสนอเพิ่มจุดคัดแยกขยะหน้าอาคาร" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-purple-600 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">รายละเอียด</label>
+                            <textarea id="voice-message" required placeholder="ระบุรายละเอียดให้ชัดเจน..." class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs h-24 focus:ring-2 focus:ring-purple-600 outline-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อผู้ส่ง (ไม่บังคับ)</label>
+                                <input type="text" id="voice-sender" placeholder="เว้นว่างหากไม่ระบุตัวตน" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-purple-600 outline-none">
+                            </div>
+                            <div class="flex items-end pb-1.5">
+                                <label class="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+                                    <input type="checkbox" id="voice-anonymous" checked class="rounded text-purple-900 focus:ring-purple-600">
+                                    <span>ส่งแบบไม่ระบุตัวตน</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="voice-submit-btn" class="w-full py-2.5 bg-purple-950 hover:bg-purple-800 text-amber-300 font-semibold rounded-lg text-xs transition shadow-sm">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> ส่งเรื่องร้องเรียน / ข้อเสนอแนะ
+                        </button>
+                    </form>
+
+                    <!-- Public Status Tracker -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-amber-200/70 shadow-sm space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <h3 class="font-bold text-purple-950 text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-check text-purple-700"></i> สถานะการดำเนินการเรื่องที่ส่ง
+                            </h3>
+                            <span id="voice-count" class="text-[11px] text-slate-500">0 รายการ</span>
+                        </div>
+
+                        <!-- Public Status Filter Pills -->
+                        <div id="voice-filter-bar" class="flex flex-wrap gap-1.5 text-[11px]">
+                            <button type="button" onclick="setPublicVoiceFilter('ทั้งหมด')" data-voice-filter="ทั้งหมด" class="voice-filter-btn px-2.5 py-1 rounded-full font-semibold bg-purple-900 text-amber-300 transition">ทั้งหมด</button>
+                            <button type="button" onclick="setPublicVoiceFilter('รอตรวจสอบ')" data-voice-filter="รอตรวจสอบ" class="voice-filter-btn px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">รอตรวจสอบ</button>
+                            <button type="button" onclick="setPublicVoiceFilter('กำลังดำเนินการ')" data-voice-filter="กำลังดำเนินการ" class="voice-filter-btn px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">กำลังดำเนินการ</button>
+                            <button type="button" onclick="setPublicVoiceFilter('ดำเนินการแล้ว')" data-voice-filter="ดำเนินการแล้ว" class="voice-filter-btn px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">ดำเนินการแล้ว</button>
+                        </div>
+
+                        <div id="voice-public-list" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Card Banner -->
+            <section class="bg-purple-900 rounded-2xl p-6 sm:p-8 text-white space-y-6 shadow-xl relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 text-purple-800/40 text-9xl font-serif-title select-none pointer-events-none">
+                    LWSC
+                </div>
+                <span class="text-[11px] font-bold text-amber-400 tracking-widest uppercase">LWSC 2569</span>
+                <div>
+                    <h3 class="text-lg sm:text-2xl font-bold font-serif-title">LAMAEWITTAYA STUDENT COUNCIL</h3>
+                    <p class="text-xs sm:text-sm text-purple-200 mt-1">คณะกรรมการสภานักเรียนโรงเรียนละแมวิทยา</p>
+                </div>
+
+                <div class="space-y-3 pt-2 text-xs sm:text-sm text-purple-100 relative z-10">
+                    <!-- Instagram Link -->
+                    <a href="https://www.instagram.com/lwsc_official?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 group w-fit hover:text-amber-300 transition">
+                        <i class="fa-brands fa-instagram text-amber-400 text-base mt-0.5 group-hover:scale-110 transition-transform"></i>
+                        <div>
+                            <p class="text-[11px] text-amber-300 font-medium">Instagram</p>
+                            <p class="font-semibold underline-offset-4 group-hover:underline">@lwsc_official <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1 opacity-75"></i></p>
+                        </div>
+                    </a>
+
+                    <!-- Facebook Link -->
+                    <a href="https://www.facebook.com/profile.php?id=100094069111209&locale=th_TH" target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 group w-fit hover:text-amber-300 transition">
+                        <i class="fa-brands fa-facebook text-amber-400 text-base mt-0.5 group-hover:scale-110 transition-transform"></i>
+                        <div>
+                            <p class="text-[11px] text-amber-300 font-medium">Facebook</p>
+                            <p class="font-semibold underline-offset-4 group-hover:underline">คณะกรรมการสภานักเรียน โรงเรียนละแมวิทยา <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1 opacity-75"></i></p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="hidden fixed bottom-5 left-5 z-40 w-10 h-10 rounded-full bg-purple-950 hover:bg-purple-800 text-amber-300 shadow-lg flex items-center justify-center transition" aria-label="กลับขึ้นด้านบน">
+        <i class="fa-solid fa-arrow-up text-sm"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-purple-950 text-white py-8 border-t border-purple-900 text-center text-xs space-y-2">
+        <h4 class="font-serif-title text-sm tracking-wider font-semibold">LAMAEWITTAYA STUDENT COUNCIL</h4>
+        <p class="text-purple-300 text-[11px]">คณะกรรมการสภานักเรียนโรงเรียนละแมวิทยา</p>
+    </footer>
+
+    <!-- DETAIL MODAL -->
+    <div id="detail-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="if(event.target === this) closeDetailModal()">
+        <div class="bg-white rounded-2xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl overflow-hidden border border-purple-100">
+            <div class="bg-purple-950 text-white px-5 py-3.5 flex justify-between items-center">
+                <span id="detail-badge" class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">รายละเอียด</span>
+                <button type="button" onclick="closeDetailModal()" class="text-purple-300 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="detail-body" class="p-5 overflow-y-auto space-y-4 text-xs sm:text-sm"></div>
+            <div class="px-5 py-3 bg-slate-50 border-t flex justify-between items-center">
+                <button type="button" onclick="shareCurrentDetail()" class="px-3 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-semibold transition">
+                    <i class="fa-solid fa-share-nodes mr-1"></i> คัดลอกลิงก์เว็บ
+                </button>
+                <button type="button" onclick="closeDetailModal()" class="px-4 py-1.5 bg-purple-950 text-white rounded-lg text-xs font-semibold">ปิด</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL / PANEL -->
+    <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="if(event.target === this) toggleAdminModal()">
+        <div id="admin-modal-box" class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-purple-100 transition-all">
+
+            <!-- Modal Header -->
+            <div class="bg-purple-950 text-white px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-amber-400"></i>
+                    <h3 class="font-bold text-sm sm:text-base">ระบบจัดการข้อมูลกลาง (npoint Sync)</h3>
+                </div>
+                <button onclick="toggleAdminModal()" class="text-purple-300 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Login View -->
+            <div id="admin-login-view" class="p-6 sm:p-8 text-center space-y-5">
+                <div class="w-16 h-16 bg-[#fcf9f2] rounded-full flex items-center justify-center mx-auto border-2 border-amber-400 shadow-sm p-1.5">
+                    <img
+                        src="logo.png"
+                        alt="โลโก้โรงเรียนละแมวิทยา"
+                        class="w-full h-full object-contain logo-blend"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22none%22 stroke=%22%233b0764%22 stroke-width=%224%22/><text x=%2232%22 y=%2238%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%233b0764%22>LWSC</text></svg>';"
+                    >
+                </div>
+                <div>
+                    <h4 class="font-bold text-purple-950 text-lg">เข้าสู่ระบบผู้ดูแลระบบ</h4>
+                    <p class="text-xs text-slate-500 mt-0.5">คณะกรรมการสภานักเรียนโรงเรียนละแมวิทยา</p>
+                </div>
+
+                <form onsubmit="checkAdminLogin(event)" class="space-y-4 text-left">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">อีเมลผู้ดูแลระบบ</label>
+                        <input type="email" id="admin-email" placeholder="example@gmail.com" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none transition">
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-semibold text-slate-600">รหัสผ่าน</label>
+                            <button type="button" onclick="showForgotPassword()" class="text-[11px] text-purple-700 hover:text-purple-900 font-medium hover:underline">ลืมรหัสผ่าน?</button>
+                        </div>
+                        <div class="relative">
+                            <input type="password" id="admin-password" placeholder="••••••••" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none pr-10 transition">
+                            <button type="button" onclick="togglePasswordVisibility('admin-password', 'eye-icon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
+                                <i id="eye-icon" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-2.5 bg-purple-950 hover:bg-purple-800 text-white rounded-lg text-sm font-semibold transition shadow-md mt-2">
+                        เข้าสู่ระบบ
+                    </button>
+                </form>
+            </div>
+
+            <!-- Forgot Password View -->
+            <div id="admin-forgot-view" class="p-6 sm:p-8 text-center space-y-4 hidden overflow-y-auto">
+                <div class="w-16 h-16 bg-[#fcf9f2] rounded-full flex items-center justify-center mx-auto border-2 border-amber-400 shadow-sm p-1.5">
+                    <img
+                        src="logo.png"
+                        alt="โลโก้โรงเรียนละแมวิทยา"
+                        class="w-full h-full object-contain logo-blend"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><circle cx=%2232%22 cy=%2232%22 r=%2228%22 fill=%22none%22 stroke=%22%233b0764%22 stroke-width=%224%22/><text x=%2232%22 y=%2238%22 text-anchor=%22middle%22 font-size=%2216%22 font-weight=%22bold%22 fill=%22%233b0764%22>LWSC</text></svg>';"
+                    >
+                </div>
+                <h4 class="font-bold text-slate-800 text-base">กู้คืนรหัสผ่าน</h4>
+                <p class="text-xs text-slate-500">กรอกอีเมลผู้ดูแลระบบและตั้งรหัสผ่านใหม่</p>
+
+                <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-3 text-left">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">อีเมลผู้ดูแลระบบ</label>
+                        <input type="email" id="forgot-email" placeholder="E-mail" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">รหัสผ่านใหม่</label>
+                        <div class="relative">
+                            <input type="password" id="forgot-new-pass" placeholder="Password" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none pr-10 transition">
+                            <button type="button" onclick="togglePasswordVisibility('forgot-new-pass', 'forgot-eye-1')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
+                                <i id="forgot-eye-1" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ยืนยันรหัสผ่านใหม่</label>
+                        <div class="relative">
+                            <input type="password" id="forgot-confirm-pass" placeholder="Password" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none pr-10 transition">
+                            <button type="button" onclick="togglePasswordVisibility('forgot-confirm-pass', 'forgot-eye-2')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
+                                <i id="forgot-eye-2" class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 bg-amber-500 hover:bg-amber-400 text-purple-950 rounded-lg text-sm font-semibold transition shadow-md mt-2">
+                        เปลี่ยนรหัสผ่าน
+                    </button>
+                    <button type="button" onclick="showLoginView()" class="w-full py-2 text-slate-500 hover:text-slate-800 text-xs font-medium text-center block">
+                        <i class="fa-solid fa-arrow-left mr-1"></i> ย้อนกลับไปหน้าเข้าสู่ระบบ
+                    </button>
+                </form>
+            </div>
+
+            <!-- Dashboard View -->
+            <div id="admin-dashboard-view" class="hidden flex-grow flex flex-col overflow-hidden w-full">
+                <!-- User bar -->
+                <div class="bg-purple-900 text-purple-100 px-6 py-2 text-xs flex flex-wrap justify-between items-center gap-2">
+                    <span><i class="fa-solid fa-circle-user text-amber-400 mr-1"></i> เข้าสู่ระบบในชื่อ: <b id="user-display">nextgen69.26@gmail.com</b></span>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="refreshAdminData()" class="text-amber-300 hover:underline text-[11px] flex items-center gap-1" title="ดึงข้อมูลล่าสุดจากระบบกลาง">
+                            <i id="refresh-icon" class="fa-solid fa-rotate"></i> รีเฟรชข้อมูล
+                        </button>
+                        <button onclick="logoutAdmin()" class="text-rose-200 hover:underline text-[11px]"><i class="fa-solid fa-right-from-bracket"></i> ออกจากระบบ</button>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <div class="flex border-b text-xs sm:text-sm overflow-x-auto bg-slate-50 shrink-0">
+                    <button onclick="switchTab('committee')" id="tab-committee" class="tab-btn px-3.5 py-3 font-semibold text-purple-900 border-b-2 border-purple-900 whitespace-nowrap">กรรมการ (25)</button>
+                    <button onclick="switchTab('news')" id="tab-news" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap">ข่าวสาร</button>
+                    <button onclick="switchTab('activities')" id="tab-activities" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap">กิจกรรม</button>
+                    <button onclick="switchTab('projects')" id="tab-projects" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap">โครงการ</button>
+                    <button onclick="switchTab('notice')" id="tab-notice" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap">ประกาศ</button>
+                    <button onclick="switchTab('voices')" id="tab-voices" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap flex items-center gap-1.5">
+                        <span>เรื่องร้องเรียน</span>
+                        <span id="tab-voice-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-bold">0</span>
+                    </button>
+                </div>
+
+                <!-- Form + List Content -->
+                <div class="p-6 overflow-y-auto space-y-6 flex-grow">
+                    <!-- Voice Status Summary Bar (Admin) -->
+                    <div id="admin-voice-summary" class="hidden grid grid-cols-3 gap-2 text-center text-xs">
+                        <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+                            <p class="text-[11px] font-medium">รอตรวจสอบ</p>
+                            <p id="admin-count-pending" class="text-base font-bold">0</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-900">
+                            <p class="text-[11px] font-medium">กำลังดำเนินการ</p>
+                            <p id="admin-count-progress" class="text-base font-bold">0</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+                            <p class="text-[11px] font-medium">ดำเนินการแล้ว</p>
+                            <p id="admin-count-done" class="text-base font-bold">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <form id="admin-form" onsubmit="handleFormSubmit(event)" class="bg-purple-50/60 p-4 rounded-xl border border-purple-100 space-y-3 text-xs sm:text-sm">
+                        <div class="flex justify-between items-center">
+                            <h4 id="form-title" class="font-bold text-purple-950 text-sm">อัปเดตข้อมูลกรรมการ</h4>
+                            <span id="editing-badge" class="hidden text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">กำลังแก้ไขข้อมูล</span>
+                        </div>
+
+                        <div id="form-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                        <div class="flex justify-end gap-2 pt-2">
+                            <button type="button" onclick="resetForm()" class="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs">ยกเลิก</button>
+                            <button type="submit" id="save-btn" class="px-4 py-1.5 bg-purple-900 hover:bg-purple-800 text-white rounded-lg text-xs font-semibold shadow-sm">บันทึกข้อมูล</button>
+                        </div>
+                    </form>
+
+                    <!-- Items List -->
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <h4 class="font-bold text-slate-700 text-xs sm:text-sm">รายการข้อมูลปัจจุบัน</h4>
+                            <select id="admin-voice-filter" onchange="renderAdminDashboard()" class="hidden px-2.5 py-1 border rounded-lg text-xs bg-white text-slate-700">
+                                <option value="ทั้งหมด">สถานะ: ทั้งหมด</option>
+                                <option value="รอตรวจสอบ">สถานะ: รอตรวจสอบ</option>
+                                <option value="กำลังดำเนินการ">สถานะ: กำลังดำเนินการ</option>
+                                <option value="ดำเนินการแล้ว">สถานะ: ดำเนินการแล้ว</option>
+                            </select>
+                        </div>
+                        <div id="admin-items-list" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const NPOINT_URL = "https://api.npoint.io/185f614936bd66256cde";
+
+        const committeeTitles = [
+            "ประธาน", "รองประธาน", "รองประธาน", "เลขานุการ", "ผู้ช่วยเลขานุการ",
+            "เหรัญญิก", "ผู้ช่วยเหรัญญิก", "หัวหน้าประชาสัมพันธ์", "รองประชาสัมพันธ์", "กรรมการประชาสัมพันธ์",
+            "หัวหน้ากิจกรรม", "รองกิจกรรม", "กรรมการกิจกรรม", "หัวหน้าวิชาการ", "รองวิชาการ",
+            "กรรมการวิชาการ", "หัวหน้าระเบียบวินัย", "รองระเบียบวินัย", "กรรมการระเบียบวินัย", "หัวหน้าสวัสดิการ",
+            "รองสวัสดิการ", "กรรมการสวัสดิการ", "หัวหน้าปฏิคม/ต้อนรับ", "รองปฏิคม/ต้อนรับ", "กรรมการปฏิคม/ต้อนรับ"
+        ];
+
+        const committeeGroups = [
+            {
+                groupName: "คณะกรรมการฝ่ายบริหาร",
+                shortLabel: "ฝ่ายบริหาร",
+                badgeColor: "bg-purple-100 text-purple-900 border-purple-200",
+                items: [
+                    { id: 1, posId: 1, title: "ประธาน", defaultName: "นายชนกฤต เที่ยงมณี" },
+                    { id: 2, posId: 2, title: "รองประธาน", defaultName: "นางสาวณัฐภัทร ลอยมา" },
+                    { id: 3, posId: 3, title: "รองประธาน", defaultName: "นางสาวณัฐมน ทองช่วย" },
+                    { id: 4, posId: 4, title: "เลขานุการ", defaultName: "นางสาวอณัญญา พุ่มเสนาะ" },
+                    { id: 5, posId: 5, title: "ผู้ช่วยเลขานุการ", defaultName: "นายบุญวัฒน์ นวลสุทธิ์" },
+                    { id: 6, posId: 6, title: "เหรัญญิก", defaultName: "นางสาวฐิติมา คงสุวรรณ" },
+                    { id: 7, posId: 7, title: "ผู้ช่วยเหรัญญิก", defaultName: "นางสาวปิยธิดา คงชุม" }
+                ]
+            },
+            {
+                groupName: "ฝ่ายประชาสัมพันธ์",
+                shortLabel: "ประชาสัมพันธ์",
+                badgeColor: "bg-indigo-100 text-indigo-900 border-indigo-200",
+                items: [
+                    { id: 8, posId: 8, title: "หัวหน้าประชาสัมพันธ์", defaultName: "นายภาุวิวัฒน์ แดงเลื่อน" },
+                    { id: 9, posId: 9, title: "รองประชาสัมพันธ์", defaultName: "นางสาวจิราพัชร จิยาเพชร" },
+                    { id: 10, posId: 10, title: "กรรมการประชาสัมพันธ์", defaultName: "นางสาวเขมณิจ ชูแสง" }
+                ]
+            },
+            {
+                groupName: "ฝ่ายกิจกรรม",
+                shortLabel: "กิจกรรม",
+                badgeColor: "bg-amber-100 text-amber-900 border-amber-200",
+                items: [
+                    { id: 11, posId: 11, title: "หัวหน้ากิจกรรม", defaultName: "นายพุฒิพงศ์ บุญคง" },
+                    { id: 12, posId: 12, title: "รองกิจกรรม", defaultName: "นายณรงค์ฤทธิ์ มีชัยโย" },
+                    { id: 13, posId: 13, title: "กรรมการกิจกรรม", defaultName: "นายธนกฤต ทองศรี" }
+                ]
+            },
+            {
+                groupName: "ฝ่ายวิชาการ",
+                shortLabel: "วิชาการ",
+                badgeColor: "bg-blue-100 text-blue-900 border-blue-200",
+                items: [
+                    { id: 14, posId: 14, title: "หัวหน้าวิชาการ", defaultName: "นางสาวเกวลิน ทองคำ" },
+                    { id: 15, posId: 15, title: "รองวิชาการ", defaultName: "นางสาวทิฆัมรา ราชพิทักษ์" },
+                    { id: 16, posId: 16, title: "กรรมการวิชาการ", defaultName: "นางสาวกัญญาณัฐ อั้นทองสุก" }
+                ]
+            },
+            {
+                groupName: "ฝ่ายระเบียบวินัย",
+                shortLabel: "ระเบียบวินัย",
+                badgeColor: "bg-rose-100 text-rose-900 border-rose-200",
+                items: [
+                    { id: 17, posId: 17, title: "หัวหน้าระเบียบวินัย", defaultName: "นายสุเมธ ภัสนะ" },
+                    { id: 18, posId: 18, title: "รองระเบียบวินัย", defaultName: "นางสาวชนาการณ์ รัตนพิศ" },
+                    { id: 19, posId: 19, title: "กรรมการระเบียบวินัย", defaultName: "นางสาวปาณิศา โสมปาน" }
+                ]
+            },
+            {
+                groupName: "ฝ่ายสวัสดิการ",
+                shortLabel: "สวัสดิการ",
+                badgeColor: "bg-teal-100 text-teal-900 border-teal-200",
+                items: [
+                    { id: 20, posId: 20, title: "หัวหน้าสวัสดิการ", defaultName: "นางสาวนภัส ศรีน่า" },
+                    { id: 21, posId: 21, title: "รองสวัสดิการ", defaultName: "นางสาวพิมลวรรณ บุญช่วย" },
+                    { id: 22, posId: 22, title: "กรรมการสวัสดิการ", defaultName: "ระบุชื่อ-นามสกุล" }
+                ]
+            },
+            {
+                groupName: "ฝ่ายปฏิคม/ต้อนรับ",
+                shortLabel: "ปฏิคม/ต้อนรับ",
+                badgeColor: "bg-emerald-100 text-emerald-900 border-emerald-200",
+                items: [
+                    { id: 23, posId: 23, title: "หัวหน้าปฏิคม/ต้อนรับ", defaultName: "นางสาวกัญญ์วราพร ใจสว่าง" },
+                    { id: 24, posId: 24, title: "รองปฏิคม/ต้อนรับ", defaultName: "นางสาวปภัสดา แสงอรุณ" },
+                    { id: 25, posId: 25, title: "กรรมการปฏิคม/ต้อนรับ", defaultName: "นางสาวสุชาดา นวลย้ง" }
+                ]
+            }
+        ];
+
+        const defaultCommittee = [];
+        committeeGroups.forEach(grp => {
+            grp.items.forEach(item => {
+                defaultCommittee.push({
+                    id: item.id,
+                    positionId: item.posId,
+                    position: item.title,
+                    name: item.defaultName,
+                    image: "logo.png"
+                });
+            });
+        });
+
+        const initialData = {
+            committee: defaultCommittee,
+            news: [],
+            activities: [],
+            projects: [],
+            notice: [],
+            voices: []
+        };
+
+        let siteData = JSON.parse(JSON.stringify(initialData));
+        let currentTab = 'committee';
+        let editingItemId = null;
+        let publicVoiceFilter = 'ทั้งหมด';
+        let selectedDepartment = 'ทั้งหมด';
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeUrl(url = '') {
+            const trimmed = String(url).trim();
+            if (!trimmed) return '';
+            if (trimmed.startsWith('data:image/')) return trimmed;
+            if (/^[a-zA-Z0-9_./-]+(\?.*)?$/.test(trimmed)) return trimmed;
+            try {
+                const parsed = new URL(trimmed);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return trimmed;
+            } catch (_) {}
+            return '';
+        }
+
+        function isLogoAsset(src = '') {
+            const clean = String(src).trim().toLowerCase();
+            return !clean || clean === 'logo.png' || clean.endsWith('/logo.png');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            const colorClass = type === 'error'
+                ? 'bg-rose-900 text-white border-rose-400/40'
+                : 'bg-purple-950 text-amber-300 border-amber-400/40';
+            toast.className = `px-4 py-2.5 rounded-xl border shadow-lg text-xs font-medium flex items-center gap-2 transition-all ${colorClass}`;
+            toast.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3200);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                icon.className = 'fa-solid fa-bars text-base';
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('back-to-top');
+            if (!btn) return;
+            if (window.scrollY > 360) btn.classList.remove('hidden');
+            else btn.classList.add('hidden');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDetailModal();
+                const adminModal = document.getElementById('admin-modal');
+                if (adminModal && !adminModal.classList.contains('hidden')) {
+                    toggleAdminModal();
+                }
+            }
+        });
+
+        function normalizeSiteData(raw) {
+            const base = JSON.parse(JSON.stringify(initialData));
+            if (!raw || typeof raw !== 'object') return base;
+            return {
+                committee: Array.isArray(raw.committee) && raw.committee.length > 0 ? raw.committee : base.committee,
+                news: Array.isArray(raw.news) ? raw.news : [],
+                activities: Array.isArray(raw.activities) ? raw.activities : [],
+                projects: Array.isArray(raw.projects) ? raw.projects : [],
+                notice: Array.isArray(raw.notice) ? raw.notice : [],
+                voices: Array.isArray(raw.voices) ? raw.voices : []
+            };
+        }
+
+        async function loadData(showNotify = false) {
+            try {
+                const res = await fetch(NPOINT_URL + "?t=" + new Date().getTime());
+                const data = await res.json();
+                if (data && typeof data === 'object') {
+                    siteData = normalizeSiteData(data);
+                    localStorage.setItem('lwsc_site_data', JSON.stringify(siteData));
+                } else {
+                    const cached = localStorage.getItem('lwsc_site_data');
+                    siteData = normalizeSiteData(cached ? JSON.parse(cached) : null);
+                }
+                if (showNotify) showToast('อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว');
+            } catch (e) {
+                console.error("Load error:", e);
+                const cached = localStorage.getItem('lwsc_site_data');
+                siteData = normalizeSiteData(cached ? JSON.parse(cached) : null);
+                if (showNotify) showToast('ไม่สามารถเชื่อมต่อออนไลน์ได้ ใช้ข้อมูลสำรองในเครื่อง', 'error');
+            }
+            renderAllSections();
+        }
+
+        async function refreshAdminData() {
+            const icon = document.getElementById('refresh-icon');
+            if (icon) icon.classList.add('fa-spin');
+            await loadData(true);
+            renderAdminDashboard();
+            if (icon) icon.classList.remove('fa-spin');
+        }
+
+        async function saveData(newData, silent = false) {
+            siteData = normalizeSiteData(newData);
+            localStorage.setItem('lwsc_site_data', JSON.stringify(siteData));
+            renderAllSections();
+
+            const saveBtn = document.getElementById('save-btn');
+            if (saveBtn) saveBtn.disabled = true;
+
+            try {
+                const res = await fetch(NPOINT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(siteData)
+                });
+                if (!res.ok) throw new Error('Failed to save');
+                if (!silent) showToast('บันทึกและซิงค์ข้อมูลเรียบร้อยแล้ว');
+            } catch (e) {
+                console.error("Save error:", e);
+                if (!silent) showToast('บันทึกในเครื่องแล้ว (รอซิงค์ออนไลน์)', 'error');
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
+            }
+        }
+
+        function getAdminAccount() {
+            return {
+                email: "nextgen69.26@gmail.com",
+                pass: localStorage.getItem('lwsc_admin_pass') || "lwsc2569"
+            };
+        }
+
+        function sortPinnedFirst(items = []) {
+            return [...items].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+        }
+
+        function updateBadgesAndStats() {
+            const voices = Array.isArray(siteData.voices) ? siteData.voices : [];
+            const pendingCount = voices.filter(v => (v.status || 'รอตรวจสอบ') === 'รอตรวจสอบ').length;
+            const progressCount = voices.filter(v => v.status === 'กำลังดำเนินการ').length;
+            const resolvedCount = voices.filter(v => v.status === 'ดำเนินการแล้ว').length;
+
+            const navBadge = document.getElementById('nav-voice-badge');
+            const tabBadge = document.getElementById('tab-voice-badge');
+            [navBadge, tabBadge].forEach(el => {
+                if (!el) return;
+                if (pendingCount > 0) {
+                    el.innerText = pendingCount > 99 ? '99+' : pendingCount;
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            const pEl = document.getElementById('admin-count-pending');
+            const prEl = document.getElementById('admin-count-progress');
+            const dEl = document.getElementById('admin-count-done');
+            if (pEl) pEl.innerText = pendingCount;
+            if (prEl) prEl.innerText = progressCount;
+            if (dEl) dEl.innerText = resolvedCount;
+
+            const totalContent =
+                (siteData.news?.length || 0) +
+                (siteData.activities?.length || 0) +
+                (siteData.projects?.length || 0) +
+                (siteData.notice?.length || 0);
+            const contentCountEl = document.getElementById('stat-content-count');
+            const resolvedCountEl = document.getElementById('stat-resolved-count');
+            if (contentCountEl) contentCountEl.innerText = `${totalContent} รายการ`;
+            if (resolvedCountEl) resolvedCountEl.innerText = `${resolvedCount} เรื่อง`;
+        }
+
+        function setDepartmentFilter(groupName) {
+            selectedDepartment = groupName;
+            renderDepartmentFilterBar();
+            renderCommitteeSection();
+        }
+
+        function renderDepartmentFilterBar() {
+            const bar = document.getElementById('committee-filter-bar');
+            if (!bar) return;
+
+            const options = [
+                { key: 'ทั้งหมด', label: 'ทั้งหมด (25)' },
+                ...committeeGroups.map(g => ({ key: g.groupName, label: `${g.shortLabel} (${g.items.length})` }))
+            ];
+
+            bar.innerHTML = options.map(opt => {
+                const active = selectedDepartment === opt.key;
+                const cls = active
+                    ? 'px-3 py-1.5 rounded-full font-semibold bg-purple-900 text-amber-300 shadow-sm transition'
+                    : 'px-3 py-1.5 rounded-full font-medium bg-white border border-amber-200/80 text-slate-600 hover:border-purple-300 hover:text-purple-900 transition';
+                return `<button type="button" onclick="setDepartmentFilter('${escapeHtml(opt.key)}')" class="${cls}">${escapeHtml(opt.label)}</button>`;
+            }).join('');
+        }
+
+        function renderCommitteeSection() {
+            const commEl = document.getElementById('committee-list');
+            if (!commEl) return;
+
+            const query = (document.getElementById('committee-search')?.value || '').trim().toLowerCase();
+            let htmlStr = '';
+            let matchedCount = 0;
+
+            committeeGroups.forEach(grp => {
+                if (selectedDepartment !== 'ทั้งหมด' && grp.groupName !== selectedDepartment) return;
+
+                const filteredItems = grp.items.filter(defItem => {
+                    const storedItem = (siteData.committee || []).find(c => (c.positionId || c.id) === defItem.posId) || defItem;
+                    const name = (storedItem.name || defItem.defaultName || '').toLowerCase();
+                    const pos = (storedItem.position || defItem.title || '').toLowerCase();
+                    const group = grp.groupName.toLowerCase();
+                    return !query || name.includes(query) || pos.includes(query) || group.includes(query);
+                });
+
+                if (filteredItems.length === 0) return;
+                matchedCount += filteredItems.length;
+
+                const cardsHTML = filteredItems.map(defItem => {
+                    const storedItem = (siteData.committee || []).find(c => (c.positionId || c.id) === defItem.posId) || defItem;
+                    const rawImg = sanitizeUrl(storedItem.image) || 'logo.png';
+                    const imgSrc = escapeHtml(rawImg);
+                    const isLogo = isLogoAsset(rawImg);
+                    const imgClass = isLogo
+                        ? 'w-16 h-16 rounded-full object-contain p-1.5 bg-transparent logo-blend border-2 border-amber-400 shrink-0'
+                        : 'w-16 h-16 rounded-full object-cover border-2 border-amber-400 shrink-0 shadow-sm';
+                    const displayName = escapeHtml(storedItem.name || 'อยู่ระหว่างอัปเดตรายชื่อ');
+                    const displayPos = escapeHtml(storedItem.position || defItem.title);
+                    return `
+                        <div class="bg-white rounded-2xl p-4 border border-purple-50 shadow-sm flex items-center gap-4 transition hover:shadow-md hover:border-purple-200">
+                            <img src="${imgSrc}" alt="${displayName}" class="${imgClass}" onerror="this.onerror=null;this.src='logo.png'">
+                            <div class="overflow-hidden space-y-1">
+                                <h4 class="font-bold text-sm text-purple-950 truncate">${displayName}</h4>
+                                <p class="text-xs text-purple-700 font-medium truncate">${displayPos}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                htmlStr += `
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 text-xs font-bold rounded-full border ${grp.badgeColor}">
+                                ${escapeHtml(grp.groupName)}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${cardsHTML}
+                        </div>
+                    </div>
+                `;
+            });
+
+            commEl.innerHTML = matchedCount === 0
+                ? `<div class="bg-white rounded-2xl p-8 text-center border border-amber-200/70 space-y-1.5">
+                        <i class="fa-solid fa-user-magnifying-glass text-purple-300 text-xl"></i>
+                        <p class="text-sm font-semibold text-purple-950">ไม่พบรายชื่อหรือตำแหน่งที่ค้นหา</p>
+                        <p class="text-xs text-slate-500">ลองค้นหาด้วยคำอื่น หรือกดปุ่ม "ทั้งหมด (25)" เพื่อดูรายชื่อคณะกรรมการทั้งหมด</p>
+                   </div>`
+                : htmlStr;
+        }
+
+        function openDetailModal(category, id) {
+            const item = (siteData[category] || []).find(i => i.id === id);
+            if (!item) return;
+
+            const labels = {
+                news: 'ข่าวสารสภานักเรียน',
+                activities: 'กิจกรรม',
+                projects: 'โครงการและผลงาน',
+                notice: 'ประกาศสภานักเรียน'
+            };
+
+            const safeImg = sanitizeUrl(item.image);
+            const safeLink = sanitizeUrl(item.link);
+            const imgFit = isLogoAsset(safeImg) ? 'object-contain p-3 bg-transparent logo-blend' : 'object-contain rounded-xl';
+
+            document.getElementById('detail-badge').innerText = labels[category] || 'รายละเอียด';
+            document.getElementById('detail-body').innerHTML = `
+                ${safeImg ? `<div class="w-full rounded-xl overflow-hidden flex items-center justify-center"><img src="${escapeHtml(safeImg)}" class="w-full max-h-72 ${imgFit}" onerror="this.parentElement.style.display='none'"></div>` : ''}
+                <div class="space-y-1">
+                    <h3 class="text-base sm:text-lg font-bold text-purple-950">${escapeHtml(item.title)}</h3>
+                    ${item.date ? `<p class="text-xs text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(item.date)}</p>` : ''}
+                </div>
+                ${item.detail ? `<p class="text-slate-600 whitespace-pre-line leading-relaxed">${escapeHtml(item.detail)}</p>` : '<p class="text-slate-400 text-xs">ไม่มีรายละเอียดเพิ่มเติม</p>'}
+                ${safeLink ? `<a href="${escapeHtml(safeLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 bg-purple-900 hover:bg-purple-800 text-amber-300 rounded-lg text-xs font-semibold transition"><i class="fa-solid fa-arrow-up-right-from-square"></i> เปิดลิงก์ / เอกสารแนบ</a>` : ''}
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        function shareCurrentDetail() {
+            navigator.clipboard?.writeText(window.location.href);
+            showToast('คัดลอกลิงก์หน้าเว็บเรียบร้อยแล้ว');
+        }
+
+        function setPublicVoiceFilter(status) {
+            publicVoiceFilter = status;
+            document.querySelectorAll('.voice-filter-btn').forEach(btn => {
+                const active = btn.getAttribute('data-voice-filter') === status;
+                btn.className = active
+                    ? 'voice-filter-btn px-2.5 py-1 rounded-full font-semibold bg-purple-900 text-amber-300 transition'
+                    : 'voice-filter-btn px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            });
+            renderVoicePublicList();
+        }
+
+        function renderVoicePublicList() {
+            const listEl = document.getElementById('voice-public-list');
+            const countEl = document.getElementById('voice-count');
+            const allVoices = Array.isArray(siteData.voices) ? siteData.voices : [];
+            const filtered = publicVoiceFilter === 'ทั้งหมด'
+                ? allVoices
+                : allVoices.filter(v => (v.status || 'รอตรวจสอบ') === publicVoiceFilter);
+
+            if (countEl) countEl.innerText = `${filtered.length} รายการ`;
+            if (!listEl) return;
+
+            if (filtered.length === 0) {
+                const emptyText = publicVoiceFilter === 'ทั้งหมด'
+                    ? 'ยังไม่มีข้อเสนอแนะหรือเรื่องร้องเรียนในขณะนี้ เสียงของนักเรียนทุกคนมีคุณค่า สามารถส่งเรื่องเข้ามาได้ทางแบบฟอร์มด้านซ้ายครับ'
+                    : `ยังไม่มีรายการในสถานะ "${publicVoiceFilter}" ในขณะนี้`;
+                listEl.innerHTML = `
+                    <div class="rounded-2xl p-6 text-center border border-dashed border-amber-200 bg-[#fcf9f2]/60 space-y-1.5">
+                        <i class="fa-regular fa-envelope-open text-amber-500 text-lg"></i>
+                        <p class="text-xs font-semibold text-purple-950">พร้อมรับฟังทุกความคิดเห็น</p>
+                        <p class="text-[11px] text-slate-500 max-w-md mx-auto leading-relaxed">${escapeHtml(emptyText)}</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const statusBadge = {
+                'รอตรวจสอบ': 'bg-amber-100 text-amber-800',
+                'กำลังดำเนินการ': 'bg-blue-100 text-blue-800',
+                'ดำเนินการแล้ว': 'bg-emerald-100 text-emerald-800'
+            };
+
+            listEl.innerHTML = filtered.map(v => {
+                const st = v.status || 'รอตรวจสอบ';
+                return `
+                    <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50/70 space-y-1.5 text-xs">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 font-semibold text-[11px]">${escapeHtml(v.category || 'ทั่วไป')}</span>
+                            <span class="px-2.5 py-0.5 rounded-full font-semibold text-[11px] ${statusBadge[st] || 'bg-slate-200 text-slate-700'}">${escapeHtml(st)}</span>
+                        </div>
+                        <h4 class="font-bold text-purple-950 text-sm">${escapeHtml(v.subject)}</h4>
+                        <p class="text-slate-600 line-clamp-2">${escapeHtml(v.message)}</p>
+                        <div class="text-[11px] text-slate-400 flex justify-between">
+                            <span>ผู้ส่ง: ${escapeHtml(v.anonymous ? 'ไม่ระบุตัวตน' : (v.sender || 'นักเรียน'))}</span>
+                            <span>${escapeHtml(v.date || '')}</span>
+                        </div>
+                        ${v.reply ? `<div class="mt-2 p-2.5 rounded-lg bg-purple-50 border border-purple-100 text-purple-950 text-xs"><b class="text-purple-800">คำตอบจากสภานักเรียน:</b> ${escapeHtml(v.reply)}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function handleVoiceSubmit(e) {
+            e.preventDefault();
+            const category = document.getElementById('voice-category').value;
+            const subject = document.getElementById('voice-subject').value.trim();
+            const message = document.getElementById('voice-message').value.trim();
+            const sender = document.getElementById('voice-sender').value.trim();
+            const anonymous = document.getElementById('voice-anonymous').checked;
+
+            if (!subject || !message) return;
+
+            const submitBtn = document.getElementById('voice-submit-btn');
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                const newData = JSON.parse(JSON.stringify(siteData));
+                if (!Array.isArray(newData.voices)) newData.voices = [];
+                newData.voices.unshift({
+                    id: Date.now(),
+                    category,
+                    subject,
+                    message,
+                    sender,
+                    anonymous,
+                    status: 'รอตรวจสอบ',
+                    reply: '',
+                    date: new Date().toLocaleDateString('th-TH')
+                });
+
+                e.target.reset();
+                document.getElementById('voice-anonymous').checked = true;
+                await saveData(newData, true);
+                showToast('ส่งเรื่องถึงสภานักเรียนเรียบร้อยแล้ว');
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        function renderContentLists() {
+            const emptyMessages = {
+                news: {
+                    icon: 'fa-newspaper',
+                    title: 'อยู่ระหว่างอัปเดตข่าวสารประชาสัมพันธ์',
+                    desc: 'ติดตามข่าวสารความเคลื่อนไหวของคณะกรรมการสภานักเรียนโรงเรียนละแมวิทยา ปีการศึกษา 2569 ได้เร็ว ๆ นี้'
+                },
+                activities: {
+                    icon: 'fa-camera-retro',
+                    title: 'รอติดตามภาพบรรยากาศกิจกรรมเร็ว ๆ นี้',
+                    desc: 'ภาพความประทับใจและกิจกรรมดี ๆ เพื่อนักเรียนโรงเรียนละแมวิทยาจะอัปเดตให้รับชมที่นี่'
+                },
+                projects: {
+                    icon: 'fa-lightbulb',
+                    title: 'อยู่ระหว่างเตรียมเผยแพร่รายละเอียดโครงการ',
+                    desc: 'โครงการสร้างสรรค์และผลงานของสภานักเรียน ปีการศึกษา 2569 กำลังดำเนินการและจะอัปเดตให้ติดตามอย่างต่อเนื่อง'
+                },
+                notice: {
+                    icon: 'fa-bullhorn',
+                    title: 'ยังไม่มีประกาศใหม่ในขณะนี้',
+                    desc: 'หากมีประกาศสำคัญหรือกำหนดการจากสภานักเรียน จะแจ้งให้ทราบผ่านช่องทางนี้ทันที'
+                }
+            };
+
+            ['news', 'activities', 'projects', 'notice'].forEach(tab => {
+                const el = document.getElementById(`${tab}-list`);
+                if (!el) return;
+                const items = sortPinnedFirst(siteData[tab] || []);
+                if (items.length === 0) {
+                    const msg = emptyMessages[tab];
+                    el.innerHTML = `
+                        <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-amber-200/70 shadow-sm space-y-2">
+                            <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-800 flex items-center justify-center mx-auto">
+                                <i class="fa-solid ${msg.icon}"></i>
+                            </div>
+                            <h4 class="text-sm font-bold text-purple-950">${msg.title}</h4>
+                            <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">${msg.desc}</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                el.innerHTML = items.map(item => {
+                    const safeImg = sanitizeUrl(item.image);
+                    const imgFit = isLogoAsset(safeImg) ? 'object-contain p-3 bg-transparent logo-blend' : 'object-contain rounded-lg';
+                    return `
+                        <div onclick="openDetailModal('${tab}', ${Number(item.id)})" class="cursor-pointer bg-white rounded-xl overflow-hidden border border-purple-50 hover:border-purple-200 shadow-sm hover:shadow-md transition p-4 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                ${item.pinned ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold"><i class="fa-solid fa-thumbtack mr-1"></i>ปักหมุด</span>` : '<span></span>'}
+                                ${item.date ? `<span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>` : ''}
+                            </div>
+                            ${safeImg ? `<div class="w-full rounded-lg overflow-hidden flex items-center justify-center"><img src="${escapeHtml(safeImg)}" class="w-full max-h-64 ${imgFit}" onerror="this.parentElement.style.display='none'"></div>` : ''}
+                            <h4 class="font-bold text-sm text-purple-950">${escapeHtml(item.title)}</h4>
+                            ${item.detail ? `<p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(item.detail)}</p>` : ''}
+                            <p class="text-[11px] text-purple-700 font-medium pt-1">ดูรายละเอียด <i class="fa-solid fa-chevron-right text-[10px]"></i></p>
+                        </div>
+                    `;
+                }).join('');
+            });
+        }
+
+        function renderAllSections() {
+            try { renderDepartmentFilterBar(); } catch (e) { console.error(e); }
+            try { renderCommitteeSection(); } catch (e) { console.error(e); }
+            try { renderContentLists(); } catch (e) { console.error(e); }
+            try { renderVoicePublicList(); } catch (e) { console.error(e); }
+            try { updateBadgesAndStats(); } catch (e) { console.error(e); }
+        }
+
+        function toggleAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.toggle('hidden');
+
+            if (modal.classList.contains('hidden')) {
+                resetForm();
+                return;
+            }
+
+            const isLoggedIn = localStorage.getItem('lwsc_logged_in') === 'true';
+            if (isLoggedIn) {
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-forgot-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                renderAdminDashboard();
+            } else {
+                document.getElementById('admin-login-view').classList.remove('hidden');
+                document.getElementById('admin-forgot-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.add('hidden');
+            }
+        }
+
+        function togglePasswordVisibility(inputId, iconId) {
+            const pwdInput = document.getElementById(inputId);
+            const eyeIcon = document.getElementById(iconId);
+            if (!pwdInput || !eyeIcon) return;
+
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                eyeIcon.classList.remove('fa-eye');
+                eyeIcon.classList.add('fa-eye-slash');
+            } else {
+                pwdInput.type = 'password';
+                eyeIcon.classList.remove('fa-eye-slash');
+                eyeIcon.classList.add('fa-eye');
+            }
+        }
+
+        function showForgotPassword() {
+            document.getElementById('admin-login-view').classList.add('hidden');
+            document.getElementById('admin-forgot-view').classList.remove('hidden');
+        }
+
+        function showLoginView() {
+            document.getElementById('admin-forgot-view').classList.add('hidden');
+            document.getElementById('admin-login-view').classList.remove('hidden');
+        }
+
+        function handleForgotPasswordSubmit(e) {
+            e.preventDefault();
+            const inputEmail = document.getElementById('forgot-email').value.trim();
+            const newPass = document.getElementById('forgot-new-pass').value;
+            const confirmPass = document.getElementById('forgot-confirm-pass').value;
+            const admin = getAdminAccount();
+
+            if (inputEmail !== admin.email) {
+                showToast('อีเมลไม่ถูกต้อง', 'error');
+                return;
+            }
+            if (newPass.length < 4) {
+                showToast('รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร', 'error');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showToast('รหัสผ่านใหม่และรหัสยืนยันไม่ตรงกัน', 'error');
+                return;
+            }
+
+            localStorage.setItem('lwsc_admin_pass', newPass);
+            showToast('เปลี่ยนรหัสผ่านสำเร็จ');
+            showLoginView();
+        }
+
+        function checkAdminLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value.trim();
+            const pass = document.getElementById('admin-password').value;
+            const admin = getAdminAccount();
+
+            if (email === admin.email && pass === admin.pass) {
+                localStorage.setItem('lwsc_logged_in', 'true');
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                renderAdminDashboard();
+            } else {
+                showToast('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.removeItem('lwsc_logged_in');
+            resetForm();
+            document.getElementById('admin-login-view').classList.remove('hidden');
+            document.getElementById('admin-dashboard-view').classList.add('hidden');
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-purple-900', 'border-b-2', 'border-purple-900');
+                btn.classList.add('text-slate-500');
+            });
+            const activeBtn = document.getElementById(`tab-${tab}`);
+            if (activeBtn) {
+                activeBtn.classList.add('text-purple-900', 'border-b-2', 'border-purple-900');
+                activeBtn.classList.remove('text-slate-500');
+            }
+            resetForm();
+            renderAdminDashboard();
+        }
+
+        function compressImageFile(file, maxWidth = 720, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = Math.min(1, maxWidth / img.width);
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * scale);
+                        canvas.height = Math.round(img.height * scale);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = ev.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function updateImagePreview() {
+            const input = document.getElementById('field-image');
+            const preview = document.getElementById('image-preview-box');
+            const imgEl = document.getElementById('image-preview-img');
+            if (!input || !preview || !imgEl) return;
+
+            const safe = sanitizeUrl(input.value);
+            if (safe) {
+                imgEl.src = safe;
+                preview.classList.remove('hidden');
+            } else {
+                imgEl.src = '';
+                preview.classList.add('hidden');
+            }
+        }
+
+        function clearImageField() {
+            const input = document.getElementById('field-image');
+            if (input) {
+                input.value = '';
+                updateImagePreview();
+            }
+        }
+
+        async function handleFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file);
+                document.getElementById('field-image').value = compressed;
+                updateImagePreview();
+                showToast('อัปโหลดและย่อขนาดรูปภาพเรียบร้อยแล้ว');
+            } catch (err) {
+                showToast('ไม่สามารถประมวลผลรูปภาพได้', 'error');
+            }
+        }
+
+        function resetCommitteePosition(posId) {
+            const def = defaultCommittee.find(c => c.positionId === posId);
+            if (!def) return;
+            const newData = JSON.parse(JSON.stringify(siteData));
+            const idx = (newData.committee || []).findIndex(c => (c.positionId || c.id) === posId);
+            if (idx !== -1) {
+                newData.committee[idx] = { ...def };
+            }
+            saveData(newData);
+            if (currentTab === 'committee' && editingItemId === posId) resetForm();
+            renderAdminDashboard();
+        }
+
+        function renderAdminDashboard() {
+            updateBadgesAndStats();
+
+            const fieldsContainer = document.getElementById('form-fields');
+            const formEl = document.getElementById('admin-form');
+            const voiceFilterEl = document.getElementById('admin-voice-filter');
+            const voiceSummaryEl = document.getElementById('admin-voice-summary');
+            const data = siteData[currentTab] || [];
+
+            if (currentTab === 'voices') {
+                formEl.classList.add('hidden');
+                if (voiceFilterEl) voiceFilterEl.classList.remove('hidden');
+                if (voiceSummaryEl) voiceSummaryEl.classList.remove('hidden');
+            } else {
+                formEl.classList.remove('hidden');
+                if (voiceFilterEl) voiceFilterEl.classList.add('hidden');
+                if (voiceSummaryEl) voiceSummaryEl.classList.add('hidden');
+            }
+
+            const imageInputHTML = `
+                <div class="sm:col-span-2 space-y-1.5">
+                    <label class="block text-xs font-semibold text-slate-600">รูปภาพ (ลิงก์ URL หรือเลือกรูปจากเครื่อง):</label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="field-image" oninput="updateImagePreview()" placeholder="https://example.com/image.jpg หรืออัปโหลดรูป" class="flex-grow px-3 py-2 border rounded-lg text-xs bg-white">
+                        <label class="px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-semibold cursor-pointer text-center shrink-0">
+                            <i class="fa-solid fa-image mr-1"></i> เลือกรูป
+                            <input type="file" accept="image/*" onchange="handleFileUpload(event)" class="hidden">
+                        </label>
+                    </div>
+                    <div id="image-preview-box" class="hidden pt-1 flex items-center gap-3">
+                        <img id="image-preview-img" src="" alt="ตัวอย่างรูปภาพ" class="w-16 h-16 object-contain rounded-lg border bg-transparent" onerror="this.parentElement.classList.add('hidden')">
+                        <button type="button" onclick="clearImageField()" class="text-[11px] text-rose-600 hover:underline">ลบรูปภาพที่เลือก</button>
+                    </div>
+                </div>
+            `;
+
+            const pinInputHTML = `
+                <div class="sm:col-span-2">
+                    <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+                        <input type="checkbox" id="field-pinned" class="rounded text-purple-900">
+                        <span>ปักหมุดรายการนี้ไว้ด้านบนสุด</span>
+                    </label>
+                </div>
+            `;
+
+            if (currentTab === 'committee') {
+                const optionsHTML = committeeTitles.map((t, idx) => `<option value="${idx + 1}">${idx + 1}. ${t}</option>`).join('');
+                fieldsContainer.innerHTML = `
+                    <div class="sm:col-span-2 space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600">เลือกตำแหน่ง:</label>
+                        <select id="field-position-id" class="w-full px-3 py-2 border rounded-lg text-xs bg-white">${optionsHTML}</select>
+                    </div>
+                    <input type="text" id="field-name" placeholder="ชื่อ-นามสกุล" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    ${imageInputHTML}
+                `;
+            } else if (currentTab === 'news') {
+                fieldsContainer.innerHTML = `
+                    <input type="text" id="field-title" placeholder="หัวข้อข่าวสาร" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <input type="date" id="field-date" class="px-3 py-2 border rounded-lg text-xs bg-white">
+                    <input type="url" id="field-link" placeholder="ลิงก์เพิ่มเติม (ถ้ามี https://...)" class="px-3 py-2 border rounded-lg text-xs bg-white">
+                    <textarea id="field-detail" placeholder="รายละเอียดข่าว" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-20 bg-white"></textarea>
+                    ${imageInputHTML}
+                    ${pinInputHTML}
+                `;
+            } else if (currentTab === 'activities') {
+                fieldsContainer.innerHTML = `
+                    <input type="text" id="field-title" placeholder="ชื่อกิจกรรม" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <input type="url" id="field-link" placeholder="ลิงก์อัลบั้มหรือลงทะเบียน (ถ้ามี)" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <textarea id="field-detail" placeholder="รายละเอียดกิจกรรม" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-16 bg-white"></textarea>
+                    ${imageInputHTML}
+                    ${pinInputHTML}
+                `;
+            } else if (currentTab === 'projects') {
+                fieldsContainer.innerHTML = `
+                    <input type="text" id="field-title" placeholder="ชื่อโครงการ" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <input type="url" id="field-link" placeholder="ลิงก์เอกสาร / รายงานโครงการ (ถ้ามี)" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <textarea id="field-detail" placeholder="รายละเอียดโครงการ" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-20 bg-white"></textarea>
+                    ${imageInputHTML}
+                    ${pinInputHTML}
+                `;
+            } else if (currentTab === 'notice') {
+                fieldsContainer.innerHTML = `
+                    <input type="text" id="field-title" placeholder="หัวข้อประกาศ" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <input type="date" id="field-date" class="px-3 py-2 border rounded-lg text-xs bg-white">
+                    <input type="url" id="field-link" placeholder="ลิงก์ไฟล์ประกาศ PDF / แบบฟอร์ม" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <textarea id="field-detail" placeholder="เนื้อหาประกาศ" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-16 bg-white"></textarea>
+                    ${imageInputHTML}
+                    ${pinInputHTML}
+                `;
+            }
+
+            const itemsList = document.getElementById('admin-items-list');
+            if (!itemsList) return;
+
+            if (currentTab === 'committee') {
+                itemsList.innerHTML = committeeTitles.map((title, idx) => {
+                    const posId = idx + 1;
+                    const found = (siteData.committee || []).find(c => (c.positionId || c.id) === posId) || { name: "ระบุชื่อ-นามสกุล" };
+                    return `
+                        <div class="flex items-center justify-between gap-2 p-3 bg-white rounded-xl border text-xs shadow-sm">
+                            <div class="min-w-0">
+                                <p class="font-bold text-purple-950 truncate">${posId}. ${escapeHtml(title)}</p>
+                                <p class="text-[11px] text-purple-700 truncate">${escapeHtml(found.name)}</p>
+                            </div>
+                            <div class="flex gap-1 shrink-0">
+                                <button type="button" onclick="editAdminItem(${posId})" class="px-2.5 py-1.5 bg-amber-100 text-amber-800 rounded-lg text-xs font-semibold">แก้ไข</button>
+                                <button type="button" onclick="resetCommitteePosition(${posId})" title="คืนค่าเริ่มต้น" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-semibold">รีเซ็ต</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else if (currentTab === 'voices') {
+                const filterVal = voiceFilterEl?.value || 'ทั้งหมด';
+                const filteredVoices = filterVal === 'ทั้งหมด'
+                    ? data
+                    : data.filter(v => (v.status || 'รอตรวจสอบ') === filterVal);
+
+                itemsList.innerHTML = filteredVoices.length === 0
+                    ? `<p class="text-xs text-slate-400 py-2">ไม่มีเรื่องร้องเรียนหรือข้อเสนอแนะในสถานะนี้</p>`
+                    : filteredVoices.map(v => `
+                        <div class="p-3.5 bg-white rounded-xl border text-xs shadow-sm space-y-2">
+                            <div class="flex justify-between items-start gap-2">
+                                <div>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-semibold">${escapeHtml(v.category || 'ทั่วไป')}</span>
+                                    <p class="font-bold text-purple-950 mt-1">${escapeHtml(v.subject)}</p>
+                                    <p class="text-slate-600 mt-0.5">${escapeHtml(v.message)}</p>
+                                </div>
+                                <button type="button" onclick="deleteAdminItem(${Number(v.id)})" class="px-2 py-1 bg-rose-100 text-rose-700 rounded-lg text-xs font-semibold shrink-0">ลบ</button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                                <select onchange="updateVoiceStatus(${Number(v.id)}, this.value)" class="px-2.5 py-1.5 border rounded-lg text-xs bg-slate-50">
+                                    <option value="รอตรวจสอบ" ${v.status === 'รอตรวจสอบ' ? 'selected' : ''}>รอตรวจสอบ</option>
+                                    <option value="กำลังดำเนินการ" ${v.status === 'กำลังดำเนินการ' ? 'selected' : ''}>กำลังดำเนินการ</option>
+                                    <option value="ดำเนินการแล้ว" ${v.status === 'ดำเนินการแล้ว' ? 'selected' : ''}>ดำเนินการแล้ว</option>
+                                </select>
+                                <input type="text" id="reply-${Number(v.id)}" value="${escapeHtml(v.reply || '')}" placeholder="พิมพ์คำตอบจากสภานักเรียน..." class="px-2.5 py-1.5 border rounded-lg text-xs">
+                                <button type="button" onclick="saveVoiceReply(${Number(v.id)})" class="px-3 py-1.5 bg-purple-900 text-white rounded-lg text-xs font-semibold">บันทึกคำตอบ</button>
+                            </div>
+                        </div>
+                    `).join('');
+            } else {
+                itemsList.innerHTML = data.length === 0
+                    ? `<p class="text-xs text-slate-400 py-2">ไม่มีข้อมูล</p>`
+                    : data.map(item => `
+                        <div class="flex items-center justify-between p-3 bg-white rounded-xl border text-xs shadow-sm">
+                            <div>
+                                <p class="font-bold text-purple-950">${item.pinned ? '📌 ' : ''}${escapeHtml(item.title)}</p>
+                                ${item.date ? `<p class="text-[11px] text-slate-400">${escapeHtml(item.date)}</p>` : ''}
+                            </div>
+                            <div class="flex gap-1">
+                                <button type="button" onclick="editAdminItem(${Number(item.id)})" class="px-2.5 py-1.5 bg-amber-100 text-amber-800 rounded-lg text-xs font-semibold">แก้ไข</button>
+                                <button type="button" onclick="deleteAdminItem(${Number(item.id)})" class="px-2.5 py-1.5 bg-rose-100 text-rose-700 rounded-lg text-xs font-semibold">ลบ</button>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+        }
+
+        function updateVoiceStatus(id, status) {
+            const newData = JSON.parse(JSON.stringify(siteData));
+            const target = (newData.voices || []).find(v => v.id === id);
+            if (target) {
+                target.status = status;
+                saveData(newData);
+                renderAdminDashboard();
+            }
+        }
+
+        function saveVoiceReply(id) {
+            const input = document.getElementById(`reply-${id}`);
+            if (!input) return;
+            const newData = JSON.parse(JSON.stringify(siteData));
+            const target = (newData.voices || []).find(v => v.id === id);
+            if (target) {
+                target.reply = input.value.trim();
+                saveData(newData);
+            }
+        }
+
+        function deleteAdminItem(id) {
+            const newData = JSON.parse(JSON.stringify(siteData));
+            newData[currentTab] = (newData[currentTab] || []).filter(i => i.id !== id);
+            saveData(newData);
+            if (editingItemId === id) resetForm();
+            renderAdminDashboard();
+        }
+
+        function editAdminItem(id) {
+            editingItemId = id;
+            document.getElementById('form-title').innerText = "แก้ไขข้อมูล";
+            document.getElementById('editing-badge').classList.remove('hidden');
+
+            if (currentTab === 'committee') {
+                document.getElementById('field-position-id').value = id;
+                const found = (siteData.committee || []).find(i => (i.positionId || i.id) === id);
+                document.getElementById('field-name').value = (found && found.name !== "ระบุชื่อ-นามสกุล") ? found.name : '';
+                document.getElementById('field-image').value = (found && found.image) ? found.image : '';
+            } else {
+                const item = (siteData[currentTab] || []).find(i => i.id === id);
+                if (!item) return;
+                document.getElementById('field-title').value = item.title || '';
+                if (document.getElementById('field-date')) document.getElementById('field-date').value = item.date || '';
+                if (document.getElementById('field-link')) document.getElementById('field-link').value = item.link || '';
+                if (document.getElementById('field-detail')) document.getElementById('field-detail').value = item.detail || '';
+                if (document.getElementById('field-pinned')) document.getElementById('field-pinned').checked = Boolean(item.pinned);
+                document.getElementById('field-image').value = item.image || '';
+            }
+            updateImagePreview();
+            document.getElementById('admin-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const newData = JSON.parse(JSON.stringify(siteData));
+            const imageUrl = document.getElementById('field-image')?.value.trim() || '';
+
+            if (currentTab === 'committee') {
+                const selectedPosId = parseInt(document.getElementById('field-position-id').value);
+                const inputName = document.getElementById('field-name').value.trim();
+                const posTitle = committeeTitles[selectedPosId - 1];
+
+                if (!newData.committee) newData.committee = [];
+                const index = newData.committee.findIndex(i => (i.positionId || i.id) === selectedPosId);
+
+                if (index !== -1) {
+                    newData.committee[index].name = inputName;
+                    newData.committee[index].position = posTitle;
+                    if (imageUrl) newData.committee[index].image = imageUrl;
+                } else {
+                    newData.committee.push({
+                        id: selectedPosId,
+                        positionId: selectedPosId,
+                        position: posTitle,
+                        name: inputName,
+                        image: imageUrl || "logo.png"
+                    });
+                }
+            } else {
+                if (!newData[currentTab]) newData[currentTab] = [];
+                const titleVal = document.getElementById('field-title').value.trim();
+                const dateVal = document.getElementById('field-date')?.value || '';
+                const linkVal = document.getElementById('field-link')?.value.trim() || '';
+                const detailVal = document.getElementById('field-detail')?.value.trim() || '';
+                const pinnedVal = Boolean(document.getElementById('field-pinned')?.checked);
+
+                if (editingItemId) {
+                    const index = newData[currentTab].findIndex(i => i.id === editingItemId);
+                    if (index !== -1) {
+                        newData[currentTab][index].title = titleVal;
+                        newData[currentTab][index].date = dateVal;
+                        newData[currentTab][index].link = linkVal;
+                        newData[currentTab][index].detail = detailVal;
+                        newData[currentTab][index].pinned = pinnedVal;
+                        if (imageUrl) newData[currentTab][index].image = imageUrl;
+                    }
+                } else {
+                    newData[currentTab].unshift({
+                        id: Date.now(),
+                        title: titleVal,
+                        date: dateVal,
+                        link: linkVal,
+                        detail: detailVal,
+                        pinned: pinnedVal,
+                        image: imageUrl || 'logo.png'
+                    });
+                }
+            }
+
+            saveData(newData);
+            resetForm();
+            renderAdminDashboard();
+        }
+
+        function resetForm() {
+            const form = document.getElementById('admin-form');
+            if (form) form.reset();
+            editingItemId = null;
+            updateImagePreview();
+            const titles = {
+                committee: 'อัปเดตข้อมูลกรรมการ',
+                news: 'เพิ่มข่าวสารใหม่',
+                activities: 'เพิ่มกิจกรรมใหม่',
+                projects: 'เพิ่มโครงการใหม่',
+                notice: 'เพิ่มประกาศใหม่'
+            };
+            document.getElementById('form-title').innerText = titles[currentTab] || 'อัปเดตข้อมูล';
+            document.getElementById('editing-badge').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAllSections();
+            loadData();
+        });
+    </script>
+</body>
+</html>
