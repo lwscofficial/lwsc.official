@@ -45,9 +45,9 @@
 
     <!-- Header / Navbar -->
     <header class="sticky top-0 z-40 bg-[#fcf9f2]/95 backdrop-blur-md border-b border-amber-200/60 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-start md:items-center gap-3">
             <!-- Logo -->
-            <a href="#" class="flex items-center gap-3 group bg-transparent">
+            <a href="#" class="flex items-center gap-3 group bg-transparent shrink-0">
                 <img
                     src="logo.png"
                     alt="LWSC Logo"
@@ -61,19 +61,11 @@
             </a>
 
             <!-- Navigation Links -->
-            <nav class="hidden md:flex items-center gap-5 text-xs sm:text-sm font-medium text-slate-600">
-                <a href="#home" class="hover:text-purple-800 transition">หน้าแรก</a>
-                <a href="#committee" class="hover:text-purple-800 transition">คณะกรรมการ</a>
-                <a href="#news" class="hover:text-purple-800 transition">ข่าวสาร</a>
-                <a href="#activities" class="hover:text-purple-800 transition">กิจกรรม</a>
-                <a href="#projects" class="hover:text-purple-800 transition">โครงการ</a>
-                <a href="#notice" class="hover:text-purple-800 transition">ประกาศ</a>
-                <a href="#voice-box" class="hover:text-purple-800 transition">รับเรื่องร้องเรียน</a>
-            </nav>
+            <nav id="desktop-nav-links" class="hidden md:flex flex-1 items-center justify-center flex-wrap gap-x-4 gap-y-1.5 text-xs sm:text-sm font-medium text-slate-600 px-2"></nav>
 
             <!-- Admin & Mobile Menu Buttons -->
-            <div class="flex items-center gap-2">
-                <button onclick="toggleAdminModal()" class="relative px-3 py-1.5 bg-purple-900 hover:bg-purple-800 text-amber-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition shadow-sm">
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="toggleAdminModal()" class="relative px-3 py-1.5 bg-purple-900 hover:bg-purple-800 text-amber-300 rounded-lg text-xs font-medium flex items-center gap-1.5 transition shadow-sm whitespace-nowrap">
                     <i class="fa-solid fa-user-shield"></i>
                     <span>ผู้ดูแลระบบ</span>
                     <span id="nav-voice-badge" class="hidden -top-2 -right-2 absolute min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center shadow ring-2 ring-[#fcf9f2]">0</span>
@@ -85,33 +77,25 @@
         </div>
 
         <!-- Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#fcf9f2] border-t border-amber-200/60 px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
-            <a href="#home" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">หน้าแรก</a>
-            <a href="#committee" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">คณะกรรมการ</a>
-            <a href="#news" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">ข่าวสาร</a>
-            <a href="#activities" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">กิจกรรม</a>
-            <a href="#projects" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">โครงการ</a>
-            <a href="#notice" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">ประกาศ</a>
-            <a href="#voice-box" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">กล่องรับเรื่องร้องเรียน</a>
-        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-[#fcf9f2] border-t border-amber-200/60 px-4 py-3 space-y-2 text-sm font-medium text-slate-700"></div>
     </header>
 
     <!-- Main Content Area -->
     <main class="flex-grow">
         <!-- Hero Section with Background Image -->
         <section id="home" class="relative min-h-[480px] sm:min-h-[580px] flex items-center justify-center text-center text-white px-4 py-16 bg-purple-950 overflow-hidden">
-            <div class="absolute inset-0 bg-cover bg-center opacity-80" style="background-image: url('bg.jpg');"></div>
+            <div id="hero-bg-layer" class="absolute inset-0 bg-cover bg-center opacity-80 transition-all duration-300" style="background-image: url('bg.jpg');"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-purple-950/60 via-purple-900/50 to-purple-950/70"></div>
 
             <div class="relative z-10 max-w-3xl mx-auto space-y-4">
-                <span class="inline-block px-3.5 py-1 bg-amber-400/30 text-amber-300 border border-amber-400/40 backdrop-blur-sm rounded-full text-xs font-semibold tracking-wide uppercase shadow-sm">
+                <span id="hero-academic-year" class="inline-block px-3.5 py-1 bg-amber-400/30 text-amber-300 border border-amber-400/40 backdrop-blur-sm rounded-full text-xs font-semibold tracking-wide uppercase shadow-sm">
                     ปีการศึกษา 2569
                 </span>
                 <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold font-serif-title tracking-wide text-white drop-shadow-lg">
                     LAMAEWITTAYA STUDENT COUNCIL
                 </h1>
                 <p class="text-sm sm:text-lg text-white/95 font-medium max-w-xl mx-auto drop-shadow">
-                    คณะกรรมการสภานักเรียนโรงเรียนละแมวิทยา
+                    คณะกรรมการและอนุกรรมการสภานักเรียนโรงเรียนละแมวิทยา
                 </p>
 
                 <div class="pt-6 flex flex-wrap justify-center gap-3">
@@ -128,13 +112,13 @@
         <!-- Main Content Container -->
         <div class="max-w-5xl mx-auto px-4 py-12 space-y-16">
 
-            <!-- 1. Committee Cards Section -->
+            <!-- 1. Committee & Subcommittee Cards Section -->
             <section id="committee" class="space-y-6">
                 <div class="border-b border-amber-200/80 pb-3 flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3">
                     <div>
                         <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">LEADERSHIP TEAM</span>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-purple-950">รายชื่อคณะกรรมการสภานักเรียน</h2>
-                        <p class="text-xs text-slate-500 mt-1">ปีการศึกษา 2569 โรงเรียนละแมวิทยา (7 ฝ่ายงาน 25 ตำแหน่ง)</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-purple-950">รายชื่อคณะกรรมการและอนุกรรมการสภานักเรียน</h2>
+                        <p id="committee-subtitle" class="text-xs text-slate-500 mt-1">ปีการศึกษา 2569 โรงเรียนละแมวิทยา</p>
                     </div>
                     <div class="relative w-full sm:w-64">
                         <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -149,8 +133,8 @@
                             <i class="fa-solid fa-sitemap text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-base sm:text-lg font-bold text-purple-950 leading-tight">7 ฝ่ายงาน</p>
-                            <p class="text-[11px] text-slate-500">โครงสร้างสภาฯ 2569</p>
+                            <p id="stat-groups-count" class="text-base sm:text-lg font-bold text-purple-950 leading-tight">9 ฝ่ายงาน</p>
+                            <p class="text-[11px] text-slate-500">กรรมการและอนุกรรมการ</p>
                         </div>
                     </div>
                     <div class="bg-white rounded-2xl p-3.5 border border-amber-200/70 shadow-sm flex items-center gap-3">
@@ -158,8 +142,8 @@
                             <i class="fa-solid fa-users text-sm"></i>
                         </div>
                         <div>
-                            <p class="text-base sm:text-lg font-bold text-purple-950 leading-tight">25 ตำแหน่ง</p>
-                            <p class="text-[11px] text-slate-500">คณะกรรมการปฏิบัติงาน</p>
+                            <p id="stat-positions-count" class="text-base sm:text-lg font-bold text-purple-950 leading-tight">40 ตำแหน่ง</p>
+                            <p class="text-[11px] text-slate-500">กรรมการ 25 + อนุฯ 15</p>
                         </div>
                     </div>
                     <div class="bg-white rounded-2xl p-3.5 border border-indigo-100 shadow-sm flex items-center gap-3">
@@ -168,7 +152,7 @@
                         </div>
                         <div>
                             <p id="stat-content-count" class="text-base sm:text-lg font-bold text-purple-950 leading-tight">0 รายการ</p>
-                            <p class="text-[11px] text-slate-500">ข่าวสารและโครงการ</p>
+                            <p class="text-[11px] text-slate-500">โพสต์และข่าวสารทั้งหมด</p>
                         </div>
                     </div>
                     <div class="bg-white rounded-2xl p-3.5 border border-emerald-100 shadow-sm flex items-center gap-3">
@@ -188,41 +172,8 @@
                 <div id="committee-list" class="space-y-10"></div>
             </section>
 
-            <!-- 2. News Section -->
-            <section id="news" class="space-y-4">
-                <div class="border-b border-amber-200/80 pb-2">
-                    <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">UPDATE</span>
-                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">ข่าวสารสภานักเรียน</h2>
-                </div>
-                <div id="news-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-            </section>
-
-            <!-- 3. Activities Section -->
-            <section id="activities" class="space-y-4">
-                <div class="border-b border-amber-200/80 pb-2">
-                    <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">GALLERY</span>
-                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">กิจกรรม</h2>
-                </div>
-                <div id="activities-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-            </section>
-
-            <!-- 4. Projects Section -->
-            <section id="projects" class="space-y-4">
-                <div class="border-b border-amber-200/80 pb-2">
-                    <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">INITIATIVES</span>
-                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">โครงการและผลงาน</h2>
-                </div>
-                <div id="projects-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
-            </section>
-
-            <!-- 5. Notice Section -->
-            <section id="notice" class="space-y-4">
-                <div class="border-b border-amber-200/80 pb-2">
-                    <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">NOTICE BOARD</span>
-                    <h2 class="text-xl sm:text-2xl font-bold text-purple-950">ประกาศสภานักเรียน</h2>
-                </div>
-                <div id="notice-list" class="space-y-3"></div>
-            </section>
+            <!-- Dynamic Post Topics Container -->
+            <div id="dynamic-post-sections" class="space-y-16"></div>
 
             <!-- 6. Student Voice Box Section -->
             <section id="voice-box" class="space-y-5">
@@ -305,7 +256,7 @@
                 <div class="absolute -right-10 -bottom-10 text-purple-800/40 text-9xl font-serif-title select-none pointer-events-none">
                     LWSC
                 </div>
-                <span class="text-[11px] font-bold text-amber-400 tracking-widest uppercase">LWSC 2569</span>
+                <span id="contact-badge-label" class="text-[11px] font-bold text-amber-400 tracking-widest uppercase">LWSC 2569</span>
                 <div>
                     <h3 class="text-lg sm:text-2xl font-bold font-serif-title">LAMAEWITTAYA STUDENT COUNCIL</h3>
                     <p class="text-xs sm:text-sm text-purple-200 mt-1">คณะกรรมการสภานักเรียนโรงเรียนละแมวิทยา</p>
@@ -373,7 +324,7 @@
             <div class="bg-purple-950 text-white px-6 py-4 flex justify-between items-center">
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-sliders text-amber-400"></i>
-                    <h3 class="font-bold text-sm sm:text-base">ระบบจัดการข้อมูลกลาง (npoint Sync)</h3>
+                    <h3 class="font-bold text-sm sm:text-base">ระบบจัดการข้อมูลสภานักเรียน</h3>
                 </div>
                 <button onclick="toggleAdminModal()" class="text-purple-300 hover:text-white text-lg">
                     <i class="fa-solid fa-xmark"></i>
@@ -434,7 +385,7 @@
                 <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-3 text-left">
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">อีเมลผู้ดูแลระบบ</label>
-                        <input type="email" id="forgot-email" placeholder="E-mail" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none">
+                        <input type="email" id="forgot-email" placeholder="e-mail" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none">
                     </div>
 
                     <div>
@@ -450,7 +401,7 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">ยืนยันรหัสผ่านใหม่</label>
                         <div class="relative">
-                            <input type="password" id="forgot-confirm-pass" placeholder="Password" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none pr-10 transition">
+                            <input type="password" id="forgot-confirm-pass" placeholder="password" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none pr-10 transition">
                             <button type="button" onclick="togglePasswordVisibility('forgot-confirm-pass', 'forgot-eye-2')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
                                 <i id="forgot-eye-2" class="fa-solid fa-eye"></i>
                             </button>
@@ -479,18 +430,8 @@
                     </div>
                 </div>
 
-                <!-- Navigation Tabs -->
-                <div class="flex border-b text-xs sm:text-sm overflow-x-auto bg-slate-50 shrink-0">
-                    <button onclick="switchTab('committee')" id="tab-committee" class="tab-btn px-3.5 py-3 font-semibold text-purple-900 border-b-2 border-purple-900 whitespace-nowrap">กรรมการ (25)</button>
-                    <button onclick="switchTab('news')" id="tab-news" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap">ข่าวสาร</button>
-                    <button onclick="switchTab('activities')" id="tab-activities" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap">กิจกรรม</button>
-                    <button onclick="switchTab('projects')" id="tab-projects" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap">โครงการ</button>
-                    <button onclick="switchTab('notice')" id="tab-notice" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap">ประกาศ</button>
-                    <button onclick="switchTab('voices')" id="tab-voices" class="tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap flex items-center gap-1.5">
-                        <span>เรื่องร้องเรียน</span>
-                        <span id="tab-voice-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-bold">0</span>
-                    </button>
-                </div>
+                <!-- Navigation Tabs (Dynamic) -->
+                <div id="admin-tabs-bar" class="flex border-b text-xs sm:text-sm overflow-x-auto bg-slate-50 shrink-0"></div>
 
                 <!-- Form + List Content -->
                 <div class="p-6 overflow-y-auto space-y-6 flex-grow">
@@ -512,21 +453,26 @@
 
                     <!-- Form -->
                     <form id="admin-form" onsubmit="handleFormSubmit(event)" class="bg-purple-50/60 p-4 rounded-xl border border-purple-100 space-y-3 text-xs sm:text-sm">
-                        <div class="flex justify-between items-center">
-                            <h4 id="form-title" class="font-bold text-purple-950 text-sm">อัปเดตข้อมูลกรรมการ</h4>
-                            <span id="editing-badge" class="hidden text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">กำลังแก้ไขข้อมูล</span>
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <h4 id="form-title" class="font-bold text-purple-950 text-sm">อัปเดตข้อมูลกรรมการ / อนุกรรมการ</h4>
+                            <div class="flex items-center gap-2">
+                                <span id="editing-badge" class="hidden text-[10px] bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full font-semibold">กำลังแก้ไขข้อมูล</span>
+                                <button type="button" id="add-extra-pos-btn" onclick="prepareAddExtraPosition()" class="hidden px-2.5 py-1 bg-amber-500 hover:bg-amber-400 text-purple-950 rounded-lg text-[11px] font-bold transition">
+                                    <i class="fa-solid fa-plus mr-1"></i> เพิ่มตำแหน่งใหม่
+                                </button>
+                            </div>
                         </div>
 
                         <div id="form-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
                         <div class="flex justify-end gap-2 pt-2">
-                            <button type="button" onclick="resetForm()" class="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs">ยกเลิก</button>
+                            <button type="button" id="cancel-form-btn" onclick="resetForm()" class="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs">ยกเลิก</button>
                             <button type="submit" id="save-btn" class="px-4 py-1.5 bg-purple-900 hover:bg-purple-800 text-white rounded-lg text-xs font-semibold shadow-sm">บันทึกข้อมูล</button>
                         </div>
                     </form>
 
                     <!-- Items List -->
-                    <div class="space-y-2">
+                    <div id="admin-items-section" class="space-y-2">
                         <div class="flex flex-wrap justify-between items-center gap-2">
                             <h4 class="font-bold text-slate-700 text-xs sm:text-sm">รายการข้อมูลปัจจุบัน</h4>
                             <select id="admin-voice-filter" onchange="renderAdminDashboard()" class="hidden px-2.5 py-1 border rounded-lg text-xs bg-white text-slate-700">
@@ -546,13 +492,70 @@
 
     <script>
         const NPOINT_URL = "https://api.npoint.io/185f614936bd66256cde";
+        const COMMITTEE_BACKUP_KEY = "lwsc_committee_backup_v1";
+        const DELETED_CUSTOM_IDS_KEY = "lwsc_deleted_custom_ids_v1";
 
-        const committeeTitles = [
-            "ประธาน", "รองประธาน", "รองประธาน", "เลขานุการ", "ผู้ช่วยเลขานุการ",
-            "เหรัญญิก", "ผู้ช่วยเหรัญญิก", "หัวหน้าประชาสัมพันธ์", "รองประชาสัมพันธ์", "กรรมการประชาสัมพันธ์",
-            "หัวหน้ากิจกรรม", "รองกิจกรรม", "กรรมการกิจกรรม", "หัวหน้าวิชาการ", "รองวิชาการ",
-            "กรรมการวิชาการ", "หัวหน้าระเบียบวินัย", "รองระเบียบวินัย", "กรรมการระเบียบวินัย", "หัวหน้าสวัสดิการ",
-            "รองสวัสดิการ", "กรรมการสวัสดิการ", "หัวหน้าปฏิคม/ต้อนรับ", "รองปฏิคม/ต้อนรับ", "กรรมการปฏิคม/ต้อนรับ"
+        const DEFAULT_ADMIN_ACCOUNTS = [
+            { email: "nextgen69.26@gmail.com", pass: "lwsc@2569" },
+            { email: "lwsc.official@gmail.com", pass: "lwsc@2569" }
+        ];
+
+        const DEFAULT_SITE_SETTINGS = {
+            academicYear: "2569",
+            heroBackground: "bg.jpg"
+        };
+
+        const DEFAULT_POST_TOPICS = [
+            {
+                key: "vice_model",
+                navLabel: "LW VICE Model",
+                sectionTitle: "LW VICE Model",
+                kicker: "STUDENT MODEL",
+                icon: "fa-award",
+                emptyTitle: "อยู่ระหว่างอัปเดตโพสต์ LW VICE Model",
+                emptyDesc: "ติดตามเรื่องราว ตัวอย่างต้นแบบ และผลงานของนักเรียนโรงเรียนละแมวิทยาได้เร็ว ๆ นี้",
+                isDefault: true
+            },
+            {
+                key: "news",
+                navLabel: "ข่าวสาร",
+                sectionTitle: "ข่าวสารสภานักเรียน",
+                kicker: "UPDATE",
+                icon: "fa-newspaper",
+                emptyTitle: "อยู่ระหว่างอัปเดตข่าวสารประชาสัมพันธ์",
+                emptyDesc: "ติดตามข่าวสารความเคลื่อนไหวของคณะกรรมการสภานักเรียนโรงเรียนละแมวิทยาได้เร็ว ๆ นี้",
+                isDefault: true
+            },
+            {
+                key: "activities",
+                navLabel: "กิจกรรม",
+                sectionTitle: "กิจกรรม",
+                kicker: "GALLERY",
+                icon: "fa-camera-retro",
+                emptyTitle: "รอติดตามภาพบรรยากาศกิจกรรมเร็ว ๆ นี้",
+                emptyDesc: "ภาพความประทับใจและกิจกรรมดี ๆ เพื่อนักเรียนโรงเรียนละแมวิทยาจะอัปเดตให้รับชมที่นี่",
+                isDefault: true
+            },
+            {
+                key: "projects",
+                navLabel: "โครงการ",
+                sectionTitle: "โครงการและผลงาน",
+                kicker: "INITIATIVES",
+                icon: "fa-lightbulb",
+                emptyTitle: "อยู่ระหว่างเตรียมเผยแพร่รายละเอียดโครงการ",
+                emptyDesc: "โครงการสร้างสรรค์และผลงานของสภานักเรียนกำลังดำเนินการและจะอัปเดตให้ติดตามอย่างต่อเนื่อง",
+                isDefault: true
+            },
+            {
+                key: "notice",
+                navLabel: "ประกาศ",
+                sectionTitle: "ประกาศสภานักเรียน",
+                kicker: "NOTICE BOARD",
+                icon: "fa-bullhorn",
+                emptyTitle: "ยังไม่มีประกาศใหม่ในขณะนี้",
+                emptyDesc: "หากมีประกาศสำคัญหรือกำหนดการจากสภานักเรียน จะแจ้งให้ทราบผ่านช่องทางนี้ทันที",
+                isDefault: true
+            }
         ];
 
         const committeeGroups = [
@@ -629,6 +632,35 @@
                     { id: 24, posId: 24, title: "รองปฏิคม/ต้อนรับ", defaultName: "นางสาวปภัสดา แสงอรุณ" },
                     { id: 25, posId: 25, title: "กรรมการปฏิคม/ต้อนรับ", defaultName: "นางสาวสุชาดา นวลย้ง" }
                 ]
+            },
+            {
+                groupName: "อนุกรรมการฝ่ายงานระดับชั้น",
+                shortLabel: "อนุฯ งานระดับชั้น",
+                badgeColor: "bg-violet-100 text-violet-900 border-violet-200",
+                items: [
+                    { id: 26, posId: 26, title: "หัวหน้าฝ่ายงานระดับชั้น", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 27, posId: 27, title: "รองหัวหน้าฝ่ายงานระดับชั้น", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 28, posId: 28, title: "กรรมการฝ่ายงานระดับชั้น", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 29, posId: 29, title: "กรรมการฝ่ายงานระดับชั้น", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 30, posId: 30, title: "กรรมการฝ่ายงานระดับชั้น", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 31, posId: 31, title: "กรรมการฝ่ายงานระดับชั้น", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 32, posId: 32, title: "กรรมการฝ่ายงานระดับชั้น", defaultName: "ระบุชื่อ-นามสกุล" }
+                ]
+            },
+            {
+                groupName: "อนุกรรมการฝ่ายสถานที่",
+                shortLabel: "อนุฯ ฝ่ายสถานที่",
+                badgeColor: "bg-orange-100 text-orange-900 border-orange-200",
+                items: [
+                    { id: 33, posId: 33, title: "หัวหน้าฝ่ายสถานที่", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 34, posId: 34, title: "รองหัวหน้าฝ่ายสถานที่", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 35, posId: 35, title: "กรรมการฝ่ายสถานที่", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 36, posId: 36, title: "กรรมการฝ่ายสถานที่", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 37, posId: 37, title: "กรรมการฝ่ายสถานที่", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 38, posId: 38, title: "กรรมการฝ่ายสถานที่", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 39, posId: 39, title: "กรรมการฝ่ายสถานที่", defaultName: "ระบุชื่อ-นามสกุล" },
+                    { id: 40, posId: 40, title: "กรรมการฝ่ายสถานที่", defaultName: "ระบุชื่อ-นามสกุล" }
+                ]
             }
         ];
 
@@ -638,15 +670,21 @@
                 defaultCommittee.push({
                     id: item.id,
                     positionId: item.posId,
+                    groupName: grp.groupName,
                     position: item.title,
+                    defaultPosition: item.title,
                     name: item.defaultName,
-                    image: "logo.png"
+                    image: "logo.png",
+                    isCustom: false
                 });
             });
         });
 
         const initialData = {
+            settings: { ...DEFAULT_SITE_SETTINGS },
+            topics: DEFAULT_POST_TOPICS.map(t => ({ ...t })),
             committee: defaultCommittee,
+            vice_model: [],
             news: [],
             activities: [],
             projects: [],
@@ -657,8 +695,10 @@
         let siteData = JSON.parse(JSON.stringify(initialData));
         let currentTab = 'committee';
         let editingItemId = null;
+        let isAddingExtraPosition = false;
         let publicVoiceFilter = 'ทั้งหมด';
         let selectedDepartment = 'ทั้งหมด';
+        let positionSearchQuery = '';
 
         function escapeHtml(str = '') {
             return String(str)
@@ -732,17 +772,226 @@
             }
         });
 
+        function readCommitteeBackup() {
+            try {
+                const raw = localStorage.getItem(COMMITTEE_BACKUP_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function writeCommitteeBackup(list) {
+            try {
+                if (Array.isArray(list)) {
+                    localStorage.setItem(COMMITTEE_BACKUP_KEY, JSON.stringify(list));
+                }
+            } catch (_) {}
+        }
+
+        function readDeletedCustomIds() {
+            try {
+                const raw = localStorage.getItem(DELETED_CUSTOM_IDS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed.map(String) : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function addDeletedCustomId(id) {
+            const list = readDeletedCustomIds();
+            const key = String(id);
+            if (!list.includes(key)) {
+                list.push(key);
+                try {
+                    localStorage.setItem(DELETED_CUSTOM_IDS_KEY, JSON.stringify(list));
+                } catch (_) {}
+            }
+        }
+
+        function removeDeletedCustomId(id) {
+            const key = String(id);
+            const next = readDeletedCustomIds().filter(x => x !== key);
+            try {
+                localStorage.setItem(DELETED_CUSTOM_IDS_KEY, JSON.stringify(next));
+            } catch (_) {}
+        }
+
+        function mergePostTopics(rawTopics) {
+            const stored = Array.isArray(rawTopics) ? rawTopics : [];
+            const mergedDefaults = DEFAULT_POST_TOPICS.map(def => {
+                const found = stored.find(t => t && t.key === def.key);
+                return found ? { ...def, ...found, key: def.key, isDefault: true } : { ...def };
+            });
+
+            const customTopics = stored
+                .filter(t => t && t.key && !DEFAULT_POST_TOPICS.some(d => d.key === t.key))
+                .map(t => ({
+                    key: String(t.key),
+                    navLabel: String(t.navLabel || t.sectionTitle || 'หัวข้อใหม่').trim(),
+                    sectionTitle: String(t.sectionTitle || t.navLabel || 'หัวข้อใหม่').trim(),
+                    kicker: String(t.kicker || 'CUSTOM TOPIC').trim(),
+                    icon: String(t.icon || 'fa-folder-open').trim(),
+                    emptyTitle: String(t.emptyTitle || `อยู่ระหว่างอัปเดต${t.sectionTitle || 'ข้อมูล'}`).trim(),
+                    emptyDesc: String(t.emptyDesc || 'ติดตามรายละเอียดและข้อมูลเพิ่มเติมได้เร็ว ๆ นี้').trim(),
+                    isDefault: false
+                }));
+
+            return [...mergedDefaults, ...customTopics];
+        }
+
+        function getPostTopics() {
+            return Array.isArray(siteData.topics) && siteData.topics.length > 0
+                ? siteData.topics
+                : DEFAULT_POST_TOPICS;
+        }
+
+        function formatAcademicYearBadge(rawYear = '') {
+            const clean = String(rawYear || '').trim() || DEFAULT_SITE_SETTINGS.academicYear;
+            return clean.startsWith('ปีการศึกษา') ? clean : `ปีการศึกษา ${clean}`;
+        }
+
+        function extractYearToken(rawYear = '') {
+            const clean = String(rawYear || '').trim() || DEFAULT_SITE_SETTINGS.academicYear;
+            return clean.replace(/^ปีการศึกษา\s*/i, '').trim() || DEFAULT_SITE_SETTINGS.academicYear;
+        }
+
+        function renderSiteSettings() {
+            const settings = {
+                ...DEFAULT_SITE_SETTINGS,
+                ...(siteData.settings || {})
+            };
+            const badgeText = formatAcademicYearBadge(settings.academicYear);
+            const yearToken = extractYearToken(settings.academicYear);
+
+            const heroYearEl = document.getElementById('hero-academic-year');
+            if (heroYearEl) heroYearEl.innerText = badgeText;
+
+            const subtitleEl = document.getElementById('committee-subtitle');
+            if (subtitleEl) subtitleEl.innerText = `${badgeText} โรงเรียนละแมวิทยา`;
+
+            const contactBadgeEl = document.getElementById('contact-badge-label');
+            if (contactBadgeEl) contactBadgeEl.innerText = `LWSC ${yearToken}`;
+
+            const bgLayer = document.getElementById('hero-bg-layer');
+            const safeBg = sanitizeUrl(settings.heroBackground) || DEFAULT_SITE_SETTINGS.heroBackground;
+            if (bgLayer) {
+                bgLayer.style.backgroundImage = `url('${safeBg.replace(/'/g, '%27')}')`;
+            }
+        }
+
+        function renderNavigationMenus() {
+            const topics = getPostTopics();
+            const desktopNav = document.getElementById('desktop-nav-links');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            const navItems = [
+                { href: '#home', label: 'หน้าแรก' },
+                { href: '#committee', label: 'คณะกรรมการ' },
+                ...topics.map(t => ({ href: `#topic-${t.key}`, label: t.navLabel || t.sectionTitle })),
+                { href: '#voice-box', label: 'รับเรื่องร้องเรียน' }
+            ];
+
+            if (desktopNav) {
+                desktopNav.innerHTML = navItems
+                    .map(item => `<a href="${escapeHtml(item.href)}" class="hover:text-purple-800 transition whitespace-nowrap">${escapeHtml(item.label)}</a>`)
+                    .join('');
+            }
+
+            if (mobileMenu) {
+                mobileMenu.innerHTML = navItems
+                    .map(item => `<a href="${escapeHtml(item.href)}" onclick="closeMobileMenu()" class="block py-1.5 hover:text-purple-800">${escapeHtml(item.label)}</a>`)
+                    .join('');
+            }
+        }
+
+        function mergeCommitteeList(rawCommittee) {
+            const stored = Array.isArray(rawCommittee) ? rawCommittee : [];
+            const backup = readCommitteeBackup();
+            const deletedIds = readDeletedCustomIds();
+
+            const mergedDefaults = defaultCommittee.map(def => {
+                const found = stored.find(c => Number(c.positionId || c.id) === Number(def.positionId));
+                const bk = backup.find(c => Number(c.positionId || c.id) === Number(def.positionId));
+
+                const resolvedName = (found && Object.prototype.hasOwnProperty.call(found, 'name') && found.name !== undefined)
+                    ? found.name
+                    : ((bk && Object.prototype.hasOwnProperty.call(bk, 'name') && bk.name !== undefined)
+                        ? bk.name
+                        : def.defaultName);
+
+                const resolvedImg = (found && found.image)
+                    ? found.image
+                    : ((bk && bk.image) ? bk.image : def.image);
+
+                const resolvedPos = (found && found.position)
+                    ? found.position
+                    : ((bk && bk.position) ? bk.position : def.position);
+
+                const resolvedGroup = ((found && found.groupName) || (bk && bk.groupName) || def.groupName || '').trim();
+
+                return {
+                    ...def,
+                    ...(bk || {}),
+                    ...(found || {}),
+                    positionId: def.positionId,
+                    groupName: resolvedGroup,
+                    defaultPosition: def.defaultPosition,
+                    position: resolvedPos,
+                    name: resolvedName,
+                    image: resolvedImg,
+                    isCustom: false
+                };
+            });
+
+            const storedCustoms = stored.filter(c => c && (c.isCustom || Number(c.positionId || c.id) > 40));
+            const customMap = new Map();
+
+            storedCustoms.forEach(c => {
+                const cid = String(c.id || c.positionId);
+                if (deletedIds.includes(cid)) return;
+                customMap.set(cid, {
+                    ...c,
+                    id: c.id || c.positionId || Date.now(),
+                    positionId: c.positionId || c.id || Date.now(),
+                    groupName: ((c.groupName || committeeGroups[0].groupName)).trim(),
+                    position: c.position || 'ตำแหน่งเพิ่มเติม',
+                    defaultPosition: c.defaultPosition || c.position || 'ตำแหน่งเพิ่มเติม',
+                    name: (Object.prototype.hasOwnProperty.call(c, 'name') && c.name !== undefined) ? c.name : 'ระบุชื่อ-นามสกุล',
+                    image: c.image || 'logo.png',
+                    isCustom: true
+                });
+            });
+
+            const result = [...mergedDefaults, ...Array.from(customMap.values())];
+            writeCommitteeBackup(result);
+            return result;
+        }
+
         function normalizeSiteData(raw) {
             const base = JSON.parse(JSON.stringify(initialData));
-            if (!raw || typeof raw !== 'object') return base;
-            return {
-                committee: Array.isArray(raw.committee) && raw.committee.length > 0 ? raw.committee : base.committee,
-                news: Array.isArray(raw.news) ? raw.news : [],
-                activities: Array.isArray(raw.activities) ? raw.activities : [],
-                projects: Array.isArray(raw.projects) ? raw.projects : [],
-                notice: Array.isArray(raw.notice) ? raw.notice : [],
+            if (!raw || typeof raw !== 'object') {
+                base.committee = mergeCommitteeList([]);
+                return base;
+            }
+            const normalizedTopics = mergePostTopics(raw.topics);
+            const normalized = {
+                settings: {
+                    ...DEFAULT_SITE_SETTINGS,
+                    ...(raw.settings && typeof raw.settings === 'object' ? raw.settings : {})
+                },
+                topics: normalizedTopics,
+                committee: mergeCommitteeList(raw.committee),
                 voices: Array.isArray(raw.voices) ? raw.voices : []
             };
+
+            normalizedTopics.forEach(t => {
+                normalized[t.key] = Array.isArray(raw[t.key]) ? raw[t.key] : [];
+            });
+
+            return normalized;
         }
 
         async function loadData(showNotify = false) {
@@ -770,12 +1019,14 @@
             const icon = document.getElementById('refresh-icon');
             if (icon) icon.classList.add('fa-spin');
             await loadData(true);
+            renderAdminTabsBar();
             renderAdminDashboard();
             if (icon) icon.classList.remove('fa-spin');
         }
 
         async function saveData(newData, silent = false) {
             siteData = normalizeSiteData(newData);
+            writeCommitteeBackup(siteData.committee);
             localStorage.setItem('lwsc_site_data', JSON.stringify(siteData));
             renderAllSections();
 
@@ -798,15 +1049,59 @@
             }
         }
 
-        function getAdminAccount() {
-            return {
-                email: "nextgen69.26@gmail.com",
-                pass: localStorage.getItem('lwsc_admin_pass') || "lwsc2569"
-            };
+        function getAdminAccounts() {
+            let customMap = {};
+            try {
+                customMap = JSON.parse(localStorage.getItem('lwsc_custom_passes') || '{}');
+            } catch (_) {
+                customMap = {};
+            }
+
+            const legacyPass = localStorage.getItem('lwsc_admin_pass');
+            return DEFAULT_ADMIN_ACCOUNTS.map((acc, idx) => {
+                const emailKey = acc.email.toLowerCase();
+                let resolvedPass = acc.pass;
+                if (customMap[emailKey]) {
+                    resolvedPass = customMap[emailKey];
+                } else if (idx === 0 && legacyPass) {
+                    resolvedPass = legacyPass;
+                }
+                return {
+                    email: acc.email,
+                    pass: resolvedPass
+                };
+            });
+        }
+
+        function findAdminAccountByEmail(email = '') {
+            const target = String(email).trim().toLowerCase();
+            return getAdminAccounts().find(acc => acc.email.toLowerCase() === target) || null;
+        }
+
+        function updateLoggedInUserDisplay() {
+            const displayEl = document.getElementById('user-display');
+            const savedEmail = localStorage.getItem('lwsc_logged_in_email');
+            if (displayEl) {
+                displayEl.innerText = savedEmail || DEFAULT_ADMIN_ACCOUNTS[0].email;
+            }
         }
 
         function sortPinnedFirst(items = []) {
             return [...items].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+        }
+
+        function getAllKnownGroups() {
+            const baseGroups = committeeGroups.map(g => g.groupName);
+            const customGroups = (siteData.committee || [])
+                .map(c => (c.groupName || '').trim())
+                .filter(Boolean);
+            return [...new Set([...baseGroups, ...customGroups])];
+        }
+
+        function getGroupBadgeStyle(groupName = '') {
+            const matched = committeeGroups.find(g => g.groupName === groupName);
+            if (matched && matched.badgeColor) return matched.badgeColor;
+            return 'bg-fuchsia-100 text-fuchsia-900 border-fuchsia-200';
         }
 
         function updateBadgesAndStats() {
@@ -834,11 +1129,16 @@
             if (prEl) prEl.innerText = progressCount;
             if (dEl) dEl.innerText = resolvedCount;
 
-            const totalContent =
-                (siteData.news?.length || 0) +
-                (siteData.activities?.length || 0) +
-                (siteData.projects?.length || 0) +
-                (siteData.notice?.length || 0);
+            const groupsCount = getAllKnownGroups().length;
+            const groupsStatEl = document.getElementById('stat-groups-count');
+            if (groupsStatEl) groupsStatEl.innerText = `${groupsCount} ฝ่ายงาน`;
+
+            const posCount = (siteData.committee || []).length;
+            const posStatEl = document.getElementById('stat-positions-count');
+            if (posStatEl) posStatEl.innerText = `${posCount} ตำแหน่ง`;
+
+            const topics = getPostTopics();
+            const totalContent = topics.reduce((sum, t) => sum + ((siteData[t.key]?.length) || 0), 0);
             const contentCountEl = document.getElementById('stat-content-count');
             const resolvedCountEl = document.getElementById('stat-resolved-count');
             if (contentCountEl) contentCountEl.innerText = `${totalContent} รายการ`;
@@ -855,9 +1155,18 @@
             const bar = document.getElementById('committee-filter-bar');
             if (!bar) return;
 
+            const list = siteData.committee || defaultCommittee;
+            const allGroups = getAllKnownGroups();
             const options = [
-                { key: 'ทั้งหมด', label: 'ทั้งหมด (25)' },
-                ...committeeGroups.map(g => ({ key: g.groupName, label: `${g.shortLabel} (${g.items.length})` }))
+                { key: 'ทั้งหมด', label: `ทั้งหมด (${list.length})` },
+                ...allGroups.map(gName => {
+                    const matched = committeeGroups.find(g => g.groupName === gName);
+                    const shortLabel = matched ? matched.shortLabel : gName;
+                    return {
+                        key: gName,
+                        label: `${shortLabel} (${list.filter(c => c.groupName === gName).length})`
+                    };
+                })
             ];
 
             bar.innerHTML = options.map(opt => {
@@ -874,33 +1183,34 @@
             if (!commEl) return;
 
             const query = (document.getElementById('committee-search')?.value || '').trim().toLowerCase();
+            const list = siteData.committee || defaultCommittee;
+            const allGroups = getAllKnownGroups();
             let htmlStr = '';
             let matchedCount = 0;
 
-            committeeGroups.forEach(grp => {
-                if (selectedDepartment !== 'ทั้งหมด' && grp.groupName !== selectedDepartment) return;
+            allGroups.forEach(groupName => {
+                if (selectedDepartment !== 'ทั้งหมด' && groupName !== selectedDepartment) return;
 
-                const filteredItems = grp.items.filter(defItem => {
-                    const storedItem = (siteData.committee || []).find(c => (c.positionId || c.id) === defItem.posId) || defItem;
-                    const name = (storedItem.name || defItem.defaultName || '').toLowerCase();
-                    const pos = (storedItem.position || defItem.title || '').toLowerCase();
-                    const group = grp.groupName.toLowerCase();
+                const grpMembers = list.filter(c => c.groupName === groupName);
+                const filteredItems = grpMembers.filter(member => {
+                    const name = (member.name || '').toLowerCase();
+                    const pos = (member.position || '').toLowerCase();
+                    const group = groupName.toLowerCase();
                     return !query || name.includes(query) || pos.includes(query) || group.includes(query);
                 });
 
                 if (filteredItems.length === 0) return;
                 matchedCount += filteredItems.length;
 
-                const cardsHTML = filteredItems.map(defItem => {
-                    const storedItem = (siteData.committee || []).find(c => (c.positionId || c.id) === defItem.posId) || defItem;
-                    const rawImg = sanitizeUrl(storedItem.image) || 'logo.png';
+                const cardsHTML = filteredItems.map(member => {
+                    const rawImg = sanitizeUrl(member.image) || 'logo.png';
                     const imgSrc = escapeHtml(rawImg);
                     const isLogo = isLogoAsset(rawImg);
                     const imgClass = isLogo
                         ? 'w-16 h-16 rounded-full object-contain p-1.5 bg-transparent logo-blend border-2 border-amber-400 shrink-0'
                         : 'w-16 h-16 rounded-full object-cover border-2 border-amber-400 shrink-0 shadow-sm';
-                    const displayName = escapeHtml(storedItem.name || 'อยู่ระหว่างอัปเดตรายชื่อ');
-                    const displayPos = escapeHtml(storedItem.position || defItem.title);
+                    const displayName = escapeHtml(member.name || 'อยู่ระหว่างอัปเดตรายชื่อ');
+                    const displayPos = escapeHtml(member.position || member.defaultPosition || 'ตำแหน่ง');
                     return `
                         <div class="bg-white rounded-2xl p-4 border border-purple-50 shadow-sm flex items-center gap-4 transition hover:shadow-md hover:border-purple-200">
                             <img src="${imgSrc}" alt="${displayName}" class="${imgClass}" onerror="this.onerror=null;this.src='logo.png'">
@@ -912,11 +1222,12 @@
                     `;
                 }).join('');
 
+                const badgeStyle = getGroupBadgeStyle(groupName);
                 htmlStr += `
                     <div class="space-y-4">
                         <div class="flex items-center gap-2">
-                            <span class="px-3 py-1 text-xs font-bold rounded-full border ${grp.badgeColor}">
-                                ${escapeHtml(grp.groupName)}
+                            <span class="px-3 py-1 text-xs font-bold rounded-full border ${badgeStyle}">
+                                ${escapeHtml(groupName)}
                             </span>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -930,27 +1241,21 @@
                 ? `<div class="bg-white rounded-2xl p-8 text-center border border-amber-200/70 space-y-1.5">
                         <i class="fa-solid fa-user-magnifying-glass text-purple-300 text-xl"></i>
                         <p class="text-sm font-semibold text-purple-950">ไม่พบรายชื่อหรือตำแหน่งที่ค้นหา</p>
-                        <p class="text-xs text-slate-500">ลองค้นหาด้วยคำอื่น หรือกดปุ่ม "ทั้งหมด (25)" เพื่อดูรายชื่อคณะกรรมการทั้งหมด</p>
+                        <p class="text-xs text-slate-500">ลองค้นหาด้วยคำอื่น หรือกดปุ่ม "ทั้งหมด (${list.length})" เพื่อดูรายชื่อคณะกรรมการทั้งหมด</p>
                    </div>`
                 : htmlStr;
         }
 
         function openDetailModal(category, id) {
-            const item = (siteData[category] || []).find(i => i.id === id);
+            const item = (siteData[category] || []).find(i => String(i.id) === String(id));
             if (!item) return;
 
-            const labels = {
-                news: 'ข่าวสารสภานักเรียน',
-                activities: 'กิจกรรม',
-                projects: 'โครงการและผลงาน',
-                notice: 'ประกาศสภานักเรียน'
-            };
-
+            const topicObj = getPostTopics().find(t => t.key === category);
             const safeImg = sanitizeUrl(item.image);
             const safeLink = sanitizeUrl(item.link);
             const imgFit = isLogoAsset(safeImg) ? 'object-contain p-3 bg-transparent logo-blend' : 'object-contain rounded-xl';
 
-            document.getElementById('detail-badge').innerText = labels[category] || 'รายละเอียด';
+            document.getElementById('detail-badge').innerText = topicObj ? topicObj.sectionTitle : 'รายละเอียด';
             document.getElementById('detail-body').innerHTML = `
                 ${safeImg ? `<div class="w-full rounded-xl overflow-hidden flex items-center justify-center"><img src="${escapeHtml(safeImg)}" class="w-full max-h-72 ${imgFit}" onerror="this.parentElement.style.display='none'"></div>` : ''}
                 <div class="space-y-1">
@@ -1072,67 +1377,83 @@
         }
 
         function renderContentLists() {
-            const emptyMessages = {
-                news: {
-                    icon: 'fa-newspaper',
-                    title: 'อยู่ระหว่างอัปเดตข่าวสารประชาสัมพันธ์',
-                    desc: 'ติดตามข่าวสารความเคลื่อนไหวของคณะกรรมการสภานักเรียนโรงเรียนละแมวิทยา ปีการศึกษา 2569 ได้เร็ว ๆ นี้'
-                },
-                activities: {
-                    icon: 'fa-camera-retro',
-                    title: 'รอติดตามภาพบรรยากาศกิจกรรมเร็ว ๆ นี้',
-                    desc: 'ภาพความประทับใจและกิจกรรมดี ๆ เพื่อนักเรียนโรงเรียนละแมวิทยาจะอัปเดตให้รับชมที่นี่'
-                },
-                projects: {
-                    icon: 'fa-lightbulb',
-                    title: 'อยู่ระหว่างเตรียมเผยแพร่รายละเอียดโครงการ',
-                    desc: 'โครงการสร้างสรรค์และผลงานของสภานักเรียน ปีการศึกษา 2569 กำลังดำเนินการและจะอัปเดตให้ติดตามอย่างต่อเนื่อง'
-                },
-                notice: {
-                    icon: 'fa-bullhorn',
-                    title: 'ยังไม่มีประกาศใหม่ในขณะนี้',
-                    desc: 'หากมีประกาศสำคัญหรือกำหนดการจากสภานักเรียน จะแจ้งให้ทราบผ่านช่องทางนี้ทันที'
-                }
-            };
+            const container = document.getElementById('dynamic-post-sections');
+            if (!container) return;
 
-            ['news', 'activities', 'projects', 'notice'].forEach(tab => {
-                const el = document.getElementById(`${tab}-list`);
-                if (!el) return;
-                const items = sortPinnedFirst(siteData[tab] || []);
-                if (items.length === 0) {
-                    const msg = emptyMessages[tab];
-                    el.innerHTML = `
-                        <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-amber-200/70 shadow-sm space-y-2">
+            const topics = getPostTopics();
+            container.innerHTML = topics.map(topic => {
+                const isNotice = topic.key === 'notice';
+                const listGridClass = isNotice ? 'space-y-3' : 'grid grid-cols-1 sm:grid-cols-2 gap-4';
+                const items = sortPinnedFirst(siteData[topic.key] || []);
+
+                const bodyHTML = items.length === 0
+                    ? `
+                        <div class="${isNotice ? '' : 'col-span-full '}bg-white rounded-2xl p-8 text-center border border-amber-200/70 shadow-sm space-y-2">
                             <div class="w-10 h-10 rounded-full bg-purple-50 text-purple-800 flex items-center justify-center mx-auto">
-                                <i class="fa-solid ${msg.icon}"></i>
+                                <i class="fa-solid ${escapeHtml(topic.icon || 'fa-bullhorn')}"></i>
                             </div>
-                            <h4 class="text-sm font-bold text-purple-950">${msg.title}</h4>
-                            <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">${msg.desc}</p>
+                            <h4 class="text-sm font-bold text-purple-950">${escapeHtml(topic.emptyTitle || 'ยังไม่มีข้อมูลในหัวข้อนี้')}</h4>
+                            <p class="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">${escapeHtml(topic.emptyDesc || 'ติดตามอัปเดตเพิ่มเติมได้เร็ว ๆ นี้')}</p>
                         </div>
-                    `;
-                    return;
-                }
+                    `
+                    : items.map(item => {
+                        const safeImg = sanitizeUrl(item.image);
+                        const imgFit = isLogoAsset(safeImg) ? 'object-contain p-3 bg-transparent logo-blend' : 'object-contain rounded-lg';
+                        return `
+                            <div onclick="openDetailModal('${escapeHtml(topic.key)}', ${Number(item.id)})" class="cursor-pointer bg-white rounded-xl overflow-hidden border border-purple-50 hover:border-purple-200 shadow-sm hover:shadow-md transition p-4 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    ${item.pinned ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold"><i class="fa-solid fa-thumbtack mr-1"></i>ปักหมุด</span>` : '<span></span>'}
+                                    ${item.date ? `<span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>` : ''}
+                                </div>
+                                ${safeImg ? `<div class="w-full rounded-lg overflow-hidden flex items-center justify-center"><img src="${escapeHtml(safeImg)}" class="w-full max-h-64 ${imgFit}" onerror="this.parentElement.style.display='none'"></div>` : ''}
+                                <h4 class="font-bold text-sm text-purple-950">${escapeHtml(item.title)}</h4>
+                                ${item.detail ? `<p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(item.detail)}</p>` : ''}
+                                <p class="text-[11px] text-purple-700 font-medium pt-1">ดูรายละเอียด <i class="fa-solid fa-chevron-right text-[10px]"></i></p>
+                            </div>
+                        `;
+                    }).join('');
 
-                el.innerHTML = items.map(item => {
-                    const safeImg = sanitizeUrl(item.image);
-                    const imgFit = isLogoAsset(safeImg) ? 'object-contain p-3 bg-transparent logo-blend' : 'object-contain rounded-lg';
-                    return `
-                        <div onclick="openDetailModal('${tab}', ${Number(item.id)})" class="cursor-pointer bg-white rounded-xl overflow-hidden border border-purple-50 hover:border-purple-200 shadow-sm hover:shadow-md transition p-4 space-y-2">
-                            <div class="flex items-center justify-between gap-2">
-                                ${item.pinned ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold"><i class="fa-solid fa-thumbtack mr-1"></i>ปักหมุด</span>` : '<span></span>'}
-                                ${item.date ? `<span class="text-[11px] text-slate-400">${escapeHtml(item.date)}</span>` : ''}
-                            </div>
-                            ${safeImg ? `<div class="w-full rounded-lg overflow-hidden flex items-center justify-center"><img src="${escapeHtml(safeImg)}" class="w-full max-h-64 ${imgFit}" onerror="this.parentElement.style.display='none'"></div>` : ''}
-                            <h4 class="font-bold text-sm text-purple-950">${escapeHtml(item.title)}</h4>
-                            ${item.detail ? `<p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(item.detail)}</p>` : ''}
-                            <p class="text-[11px] text-purple-700 font-medium pt-1">ดูรายละเอียด <i class="fa-solid fa-chevron-right text-[10px]"></i></p>
+                return `
+                    <section id="topic-${escapeHtml(topic.key)}" class="space-y-4">
+                        <div class="border-b border-amber-200/80 pb-2">
+                            <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">${escapeHtml(topic.kicker || 'POST TOPIC')}</span>
+                            <h2 class="text-xl sm:text-2xl font-bold text-purple-950">${escapeHtml(topic.sectionTitle)}</h2>
                         </div>
-                    `;
-                }).join('');
-            });
+                        <div class="${listGridClass}">${bodyHTML}</div>
+                    </section>
+                `;
+            }).join('');
+        }
+
+        function renderAdminTabsBar() {
+            const bar = document.getElementById('admin-tabs-bar');
+            if (!bar) return;
+
+            const topics = getPostTopics();
+            const tabs = [
+                { key: 'committee', label: 'กรรมการ / อนุฯ' },
+                ...topics.map(t => ({ key: t.key, label: t.navLabel || t.sectionTitle })),
+                { key: 'settings', label: 'ตั้งค่าเว็บ' },
+                { key: 'voices', label: 'เรื่องร้องเรียน', hasBadge: true }
+            ];
+
+            bar.innerHTML = tabs.map(t => {
+                const isActive = currentTab === t.key;
+                const cls = isActive
+                    ? 'tab-btn px-3.5 py-3 font-semibold text-purple-900 border-b-2 border-purple-900 whitespace-nowrap flex items-center gap-1.5'
+                    : 'tab-btn px-3.5 py-3 font-semibold text-slate-500 hover:text-purple-900 whitespace-nowrap flex items-center gap-1.5';
+                const badgeHTML = t.hasBadge
+                    ? '<span id="tab-voice-badge" class="hidden px-1.5 py-0.2 rounded-full bg-rose-600 text-white text-[10px] font-bold">0</span>'
+                    : '';
+                return `<button type="button" onclick="switchTab('${escapeHtml(t.key)}')" id="tab-${escapeHtml(t.key)}" class="${cls}"><span>${escapeHtml(t.label)}</span>${badgeHTML}</button>`;
+            }).join('');
+
+            updateBadgesAndStats();
         }
 
         function renderAllSections() {
+            try { renderSiteSettings(); } catch (e) { console.error(e); }
+            try { renderNavigationMenus(); } catch (e) { console.error(e); }
             try { renderDepartmentFilterBar(); } catch (e) { console.error(e); }
             try { renderCommitteeSection(); } catch (e) { console.error(e); }
             try { renderContentLists(); } catch (e) { console.error(e); }
@@ -1151,9 +1472,11 @@
 
             const isLoggedIn = localStorage.getItem('lwsc_logged_in') === 'true';
             if (isLoggedIn) {
+                updateLoggedInUserDisplay();
                 document.getElementById('admin-login-view').classList.add('hidden');
                 document.getElementById('admin-forgot-view').classList.add('hidden');
                 document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                renderAdminTabsBar();
                 renderAdminDashboard();
             } else {
                 document.getElementById('admin-login-view').classList.remove('hidden');
@@ -1190,13 +1513,13 @@
 
         function handleForgotPasswordSubmit(e) {
             e.preventDefault();
-            const inputEmail = document.getElementById('forgot-email').value.trim();
+            const inputEmail = document.getElementById('forgot-email').value.trim().toLowerCase();
             const newPass = document.getElementById('forgot-new-pass').value;
             const confirmPass = document.getElementById('forgot-confirm-pass').value;
-            const admin = getAdminAccount();
+            const matched = findAdminAccountByEmail(inputEmail);
 
-            if (inputEmail !== admin.email) {
-                showToast('อีเมลไม่ถูกต้อง', 'error');
+            if (!matched) {
+                showToast('ไม่พบอีเมลผู้ดูแลระบบนี้ในระบบ', 'error');
                 return;
             }
             if (newPass.length < 4) {
@@ -1208,7 +1531,18 @@
                 return;
             }
 
-            localStorage.setItem('lwsc_admin_pass', newPass);
+            let customMap = {};
+            try {
+                customMap = JSON.parse(localStorage.getItem('lwsc_custom_passes') || '{}');
+            } catch (_) {
+                customMap = {};
+            }
+            customMap[inputEmail] = newPass;
+            localStorage.setItem('lwsc_custom_passes', JSON.stringify(customMap));
+            if (inputEmail === DEFAULT_ADMIN_ACCOUNTS[0].email.toLowerCase()) {
+                localStorage.setItem('lwsc_admin_pass', newPass);
+            }
+
             showToast('เปลี่ยนรหัสผ่านสำเร็จ');
             showLoginView();
         }
@@ -1217,12 +1551,16 @@
             e.preventDefault();
             const email = document.getElementById('admin-email').value.trim();
             const pass = document.getElementById('admin-password').value;
-            const admin = getAdminAccount();
+            const matched = findAdminAccountByEmail(email);
 
-            if (email === admin.email && pass === admin.pass) {
+            if (matched && pass === matched.pass) {
                 localStorage.setItem('lwsc_logged_in', 'true');
+                localStorage.setItem('lwsc_logged_in_email', matched.email);
+                updateLoggedInUserDisplay();
                 document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-forgot-view').classList.add('hidden');
                 document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                renderAdminTabsBar();
                 renderAdminDashboard();
             } else {
                 showToast('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'error');
@@ -1231,6 +1569,7 @@
 
         function logoutAdmin() {
             localStorage.removeItem('lwsc_logged_in');
+            localStorage.removeItem('lwsc_logged_in_email');
             resetForm();
             document.getElementById('admin-login-view').classList.remove('hidden');
             document.getElementById('admin-dashboard-view').classList.add('hidden');
@@ -1238,20 +1577,12 @@
 
         function switchTab(tab) {
             currentTab = tab;
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('text-purple-900', 'border-b-2', 'border-purple-900');
-                btn.classList.add('text-slate-500');
-            });
-            const activeBtn = document.getElementById(`tab-${tab}`);
-            if (activeBtn) {
-                activeBtn.classList.add('text-purple-900', 'border-b-2', 'border-purple-900');
-                activeBtn.classList.remove('text-slate-500');
-            }
+            renderAdminTabsBar();
             resetForm();
             renderAdminDashboard();
         }
 
-        function compressImageFile(file, maxWidth = 720, quality = 0.72) {
+        function compressImageFile(file, maxWidth = 1080, quality = 0.75) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = ev => {
@@ -1310,17 +1641,222 @@
             }
         }
 
-        function resetCommitteePosition(posId) {
-            const def = defaultCommittee.find(c => c.positionId === posId);
-            if (!def) return;
+        function updateHeroBgPreview() {
+            const input = document.getElementById('setting-hero-bg');
+            const previewBox = document.getElementById('setting-bg-preview-box');
+            const previewImg = document.getElementById('setting-bg-preview-img');
+            if (!input || !previewBox || !previewImg) return;
+
+            const safe = sanitizeUrl(input.value) || DEFAULT_SITE_SETTINGS.heroBackground;
+            previewImg.src = safe;
+            previewBox.classList.remove('hidden');
+        }
+
+        async function handleHeroBgFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const compressed = await compressImageFile(file, 1280, 0.72);
+                const input = document.getElementById('setting-hero-bg');
+                if (input) input.value = compressed;
+                updateHeroBgPreview();
+                showToast('เลือกรูปพื้นหลังเรียบร้อยแล้ว กด "บันทึกข้อมูล" เพื่อนำไปใช้');
+            } catch (err) {
+                showToast('ไม่สามารถประมวลผลรูปพื้นหลังได้', 'error');
+            }
+        }
+
+        function resetDefaultSiteSettings() {
+            const yearInput = document.getElementById('setting-academic-year');
+            const bgInput = document.getElementById('setting-hero-bg');
+            if (yearInput) yearInput.value = DEFAULT_SITE_SETTINGS.academicYear;
+            if (bgInput) bgInput.value = DEFAULT_SITE_SETTINGS.heroBackground;
+            updateHeroBgPreview();
+        }
+
+        async function addCustomPostTopic() {
+            const titleInput = document.getElementById('new-topic-title');
+            const navInput = document.getElementById('new-topic-nav');
+            const rawTitle = (titleInput?.value || '').trim();
+            if (!rawTitle) {
+                showToast('กรุณากรอกชื่อหัวข้อโพสต์ใหม่', 'error');
+                return;
+            }
+
+            const rawNav = (navInput?.value || '').trim() || rawTitle;
+            const slugBase = rawTitle
+                .toLowerCase()
+                .replace(/[^a-z0-9ก-๙]+/g, '_')
+                .replace(/^_+|_+$/g, '')
+                .slice(0, 24) || 'topic';
+            const uniqueKey = `custom_${slugBase}_${Date.now().toString().slice(-5)}`;
+
             const newData = JSON.parse(JSON.stringify(siteData));
-            const idx = (newData.committee || []).findIndex(c => (c.positionId || c.id) === posId);
-            if (idx !== -1) {
+            const currentTopics = Array.isArray(newData.topics) ? newData.topics : DEFAULT_POST_TOPICS.map(t => ({ ...t }));
+            currentTopics.push({
+                key: uniqueKey,
+                navLabel: rawNav,
+                sectionTitle: rawTitle,
+                kicker: 'NEW TOPIC',
+                icon: 'fa-folder-open',
+                emptyTitle: `อยู่ระหว่างอัปเดต${rawTitle}`,
+                emptyDesc: `ติดตามโพสต์และข้อมูลในหัวข้อ${rawTitle}ได้เร็ว ๆ นี้`,
+                isDefault: false
+            });
+            newData.topics = currentTopics;
+            newData[uniqueKey] = [];
+
+            await saveData(newData);
+            renderAdminTabsBar();
+            renderAdminDashboard();
+            showToast(`เพิ่มหัวข้อ "${rawTitle}" เรียบร้อยแล้ว`);
+        }
+
+        async function deleteCustomPostTopic(topicKey) {
+            const target = getPostTopics().find(t => t.key === topicKey);
+            if (!target || target.isDefault) return;
+
+            const newData = JSON.parse(JSON.stringify(siteData));
+            newData.topics = (newData.topics || []).filter(t => t.key !== topicKey);
+            delete newData[topicKey];
+
+            if (currentTab === topicKey) {
+                currentTab = 'committee';
+            }
+            await saveData(newData);
+            renderAdminTabsBar();
+            renderAdminDashboard();
+            showToast(`ลบหัวข้อ "${target.sectionTitle}" เรียบร้อยแล้ว`);
+        }
+
+        function resetCommitteePosition(posId) {
+            const def = defaultCommittee.find(c => Number(c.positionId) === Number(posId));
+            const newData = JSON.parse(JSON.stringify(siteData));
+            const idx = (newData.committee || []).findIndex(c => Number(c.positionId || c.id) === Number(posId));
+            if (idx === -1) return;
+
+            if (def) {
                 newData.committee[idx] = { ...def };
+            } else {
+                newData.committee[idx] = {
+                    ...newData.committee[idx],
+                    name: 'ระบุชื่อ-นามสกุล',
+                    image: 'logo.png'
+                };
             }
             saveData(newData);
-            if (currentTab === 'committee' && editingItemId === posId) resetForm();
+            if (currentTab === 'committee' && Number(editingItemId) === Number(posId)) resetForm();
             renderAdminDashboard();
+        }
+
+        function deleteCustomCommitteePosition(id) {
+            addDeletedCustomId(id);
+            const newData = JSON.parse(JSON.stringify(siteData));
+            newData.committee = (newData.committee || []).filter(c => !(c.isCustom && String(c.id || c.positionId) === String(id)));
+            writeCommitteeBackup(newData.committee);
+            saveData(newData);
+            if (currentTab === 'committee' && String(editingItemId) === String(id)) resetForm();
+            renderAdminDashboard();
+        }
+
+        function populateCommitteeFieldsFromId(selectedId, keepImageIfEmpty = false) {
+            const found = (siteData.committee || []).find(c => Number(c.positionId || c.id) === Number(selectedId));
+            const titleInput = document.getElementById('field-position-title');
+            const groupInput = document.getElementById('field-group-name');
+            const nameInput = document.getElementById('field-name');
+            const imageInput = document.getElementById('field-image');
+
+            if (titleInput) {
+                titleInput.value = (found && found.position) ? found.position : '';
+            }
+            if (groupInput && found && found.groupName) {
+                groupInput.value = found.groupName;
+            }
+            if (nameInput && !editingItemId) {
+                nameInput.value = (found && found.name && found.name !== 'ระบุชื่อ-นามสกุล') ? found.name : '';
+            }
+            if (imageInput && !keepImageIfEmpty) {
+                imageInput.value = (found && found.image && !isLogoAsset(found.image)) ? found.image : '';
+                updateImagePreview();
+            }
+        }
+
+        function refreshPositionDropdownOptions(preferredId = null) {
+            const selectEl = document.getElementById('field-position-id');
+            if (!selectEl) return;
+
+            const commList = siteData.committee || defaultCommittee;
+            const q = String(positionSearchQuery || '').trim().toLowerCase();
+
+            const entries = commList.map((c, idx) => ({
+                item: c,
+                indexNo: idx + 1,
+                idVal: Number(c.positionId || c.id || (idx + 1))
+            }));
+
+            const filtered = q
+                ? entries.filter(({ item, indexNo, idVal }) => {
+                    const hay = `${indexNo} ${idVal} ${item.position || ''} ${item.name || ''} ${item.groupName || ''}`.toLowerCase();
+                    return hay.includes(q);
+                })
+                : entries;
+
+            const listToRender = filtered.length > 0 ? filtered : entries;
+            const prevVal = preferredId !== null ? Number(preferredId) : Number(selectEl.value);
+
+            selectEl.innerHTML = listToRender.map(({ item, indexNo, idVal }) => {
+                const subLabel = item.isCustom ? ' [เพิ่มใหม่]' : (idVal >= 26 ? ' [อนุกรรมการ]' : '');
+                const nameHint = item.name && item.name !== 'ระบุชื่อ-นามสกุล' ? ` — ${item.name}` : '';
+                return `<option value="${idVal}">${indexNo}. ${escapeHtml(item.position)}${subLabel}${escapeHtml(nameHint)}</option>`;
+            }).join('');
+
+            const exists = listToRender.some(x => x.idVal === prevVal);
+            if (exists) {
+                selectEl.value = String(prevVal);
+            } else if (listToRender.length > 0) {
+                selectEl.value = String(listToRender[0].idVal);
+            }
+        }
+
+        function handlePositionSearchInput(val) {
+            positionSearchQuery = val;
+            refreshPositionDropdownOptions();
+            syncTitleWhenPositionChanges();
+        }
+
+        function syncTitleWhenPositionChanges() {
+            if (isAddingExtraPosition) return;
+            const selectEl = document.getElementById('field-position-id');
+            if (!selectEl) return;
+            populateCommitteeFieldsFromId(Number(selectEl.value));
+        }
+
+        function prepareAddExtraPosition() {
+            isAddingExtraPosition = true;
+            editingItemId = null;
+            document.getElementById('form-title').innerText = "เพิ่มตำแหน่งใหม่ในฝ่ายงาน";
+            document.getElementById('editing-badge').innerText = "เพิ่มตำแหน่งใหม่";
+            document.getElementById('editing-badge').classList.remove('hidden');
+
+            const groupInput = document.getElementById('field-group-name');
+            const posSelectWrap = document.getElementById('position-select-wrap');
+            const groupSelectWrap = document.getElementById('group-select-wrap');
+            const titleInput = document.getElementById('field-position-title');
+            const nameInput = document.getElementById('field-name');
+
+            if (posSelectWrap) posSelectWrap.classList.add('hidden');
+            if (groupSelectWrap) groupSelectWrap.classList.remove('hidden');
+            if (groupInput) {
+                groupInput.value = '';
+                groupInput.placeholder = "พิมพ์ชื่อสังกัดฝ่ายงานใหม่ หรือเลือกจากรายการแนะนำ...";
+            }
+            if (titleInput) {
+                titleInput.value = '';
+                titleInput.placeholder = "ระบุชื่อตำแหน่งใหม่ เช่น กรรมการฝ่ายสถานที่ - อาคาร 2";
+            }
+            if (nameInput) nameInput.value = '';
+            clearImageField();
+            document.getElementById('admin-form').scrollIntoView({ behavior: 'smooth' });
         }
 
         function renderAdminDashboard() {
@@ -1330,21 +1866,38 @@
             const formEl = document.getElementById('admin-form');
             const voiceFilterEl = document.getElementById('admin-voice-filter');
             const voiceSummaryEl = document.getElementById('admin-voice-summary');
+            const addExtraBtn = document.getElementById('add-extra-pos-btn');
+            const itemsSectionEl = document.getElementById('admin-items-section');
+            const cancelBtn = document.getElementById('cancel-form-btn');
             const data = siteData[currentTab] || [];
+
+            if (addExtraBtn) {
+                if (currentTab === 'committee') addExtraBtn.classList.remove('hidden');
+                else addExtraBtn.classList.add('hidden');
+            }
 
             if (currentTab === 'voices') {
                 formEl.classList.add('hidden');
+                if (itemsSectionEl) itemsSectionEl.classList.remove('hidden');
                 if (voiceFilterEl) voiceFilterEl.classList.remove('hidden');
                 if (voiceSummaryEl) voiceSummaryEl.classList.remove('hidden');
-            } else {
+            } else if (currentTab === 'settings') {
                 formEl.classList.remove('hidden');
+                if (itemsSectionEl) itemsSectionEl.classList.remove('hidden');
                 if (voiceFilterEl) voiceFilterEl.classList.add('hidden');
                 if (voiceSummaryEl) voiceSummaryEl.classList.add('hidden');
+                if (cancelBtn) cancelBtn.classList.add('hidden');
+            } else {
+                formEl.classList.remove('hidden');
+                if (itemsSectionEl) itemsSectionEl.classList.remove('hidden');
+                if (voiceFilterEl) voiceFilterEl.classList.add('hidden');
+                if (voiceSummaryEl) voiceSummaryEl.classList.add('hidden');
+                if (cancelBtn) cancelBtn.classList.remove('hidden');
             }
 
             const imageInputHTML = `
                 <div class="sm:col-span-2 space-y-1.5">
-                    <label class="block text-xs font-semibold text-slate-600">รูปภาพ (ลิงก์ URL หรือเลือกรูปจากเครื่อง):</label>
+                    <label class="block text-xs font-semibold text-slate-600">รูปภาพ (ลิงก์ URL หรือเลือกรูปจากเครื่อง)</label>
                     <div class="flex flex-col sm:flex-row gap-2">
                         <input type="text" id="field-image" oninput="updateImagePreview()" placeholder="https://example.com/image.jpg หรืออัปโหลดรูป" class="flex-grow px-3 py-2 border rounded-lg text-xs bg-white">
                         <label class="px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-semibold cursor-pointer text-center shrink-0">
@@ -1368,47 +1921,93 @@
                 </div>
             `;
 
-            if (currentTab === 'committee') {
-                const optionsHTML = committeeTitles.map((t, idx) => `<option value="${idx + 1}">${idx + 1}. ${t}</option>`).join('');
+            if (currentTab === 'settings') {
+                const currentSettings = {
+                    ...DEFAULT_SITE_SETTINGS,
+                    ...(siteData.settings || {})
+                };
                 fieldsContainer.innerHTML = `
                     <div class="sm:col-span-2 space-y-1">
-                        <label class="block text-xs font-semibold text-slate-600">เลือกตำแหน่ง:</label>
-                        <select id="field-position-id" class="w-full px-3 py-2 border rounded-lg text-xs bg-white">${optionsHTML}</select>
+                        <label class="block text-xs font-semibold text-slate-600">ปีการศึกษา</label>
+                        <input type="text" id="setting-academic-year" value="${escapeHtml(currentSettings.academicYear)}" required placeholder="เช่น 2569 หรือ 2570" class="w-full px-3 py-2 border rounded-lg text-xs bg-white">
                     </div>
-                    <input type="text" id="field-name" placeholder="ชื่อ-นามสกุล" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <div class="sm:col-span-2 space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-600">ภาพพื้นหลังหน้าแรก (ลิงก์ URL หรือเลือกรูปจากเครื่อง)</label>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="setting-hero-bg" oninput="updateHeroBgPreview()" value="${escapeHtml(currentSettings.heroBackground)}" placeholder="https://example.com/bg.jpg หรืออัปโหลดรูป" class="flex-grow px-3 py-2 border rounded-lg text-xs bg-white">
+                            <label class="px-3 py-2 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-semibold cursor-pointer text-center shrink-0">
+                                <i class="fa-solid fa-image mr-1"></i> เลือกรูป
+                                <input type="file" accept="image/*" onchange="handleHeroBgFileUpload(event)" class="hidden">
+                            </label>
+                            <button type="button" onclick="resetDefaultSiteSettings()" class="px-3 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs font-semibold shrink-0">
+                                คืนค่าเริ่มต้น
+                            </button>
+                        </div>
+                        <div id="setting-bg-preview-box" class="pt-1 flex items-center gap-3">
+                            <img id="setting-bg-preview-img" src="${escapeHtml(sanitizeUrl(currentSettings.heroBackground) || DEFAULT_SITE_SETTINGS.heroBackground)}" alt="ตัวอย่างภาพพื้นหลัง" class="w-28 h-16 object-cover rounded-lg border bg-slate-100" onerror="this.src='bg.jpg'">
+                            <span class="text-[11px] text-slate-500">ตัวอย่างภาพพื้นหลังส่วนหน้าแรก</span>
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2 pt-2 border-t border-purple-100 space-y-2">
+                        <label class="block text-xs font-bold text-purple-950">เพิ่มหัวข้อโพสต์ใหม่บนหน้าเว็บและเมนู</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <input type="text" id="new-topic-title" placeholder="ชื่อหัวข้อ เช่น วาระงานสภา" class="px-3 py-2 border rounded-lg text-xs bg-white">
+                            <input type="text" id="new-topic-nav" placeholder="ชื่อบนเมนูสั้น ๆ (ไม่บังคับ)" class="px-3 py-2 border rounded-lg text-xs bg-white">
+                            <button type="button" onclick="addCustomPostTopic()" class="px-3 py-2 bg-amber-500 hover:bg-amber-400 text-purple-950 rounded-lg text-xs font-bold transition">
+                                <i class="fa-solid fa-plus mr-1"></i> เพิ่มหัวข้อ
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (currentTab === 'committee') {
+                const allGroups = getAllKnownGroups();
+                const groupDatalistHTML = `
+                    <datalist id="group-suggestions">
+                        ${allGroups.map(gName => `<option value="${escapeHtml(gName)}"></option>`).join('')}
+                    </datalist>
+                `;
+
+                fieldsContainer.innerHTML = `
+                    <div id="position-select-wrap" class="sm:col-span-2 space-y-1.5">
+                        <label class="block text-xs font-semibold text-slate-600">เลือกตำแหน่งที่ต้องการแก้ไข</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="position-search-input" value="${escapeHtml(positionSearchQuery)}" oninput="handlePositionSearchInput(this.value)" placeholder="พิมพ์ค้นหาตำแหน่ง หรือชื่อ..." class="w-full pl-8 pr-3 py-2 border rounded-lg text-xs bg-white focus:ring-2 focus:ring-purple-600 outline-none">
+                        </div>
+                        <select id="field-position-id" onchange="syncTitleWhenPositionChanges()" class="w-full px-3 py-2 border rounded-lg text-xs bg-white focus:ring-2 focus:ring-purple-600 outline-none"></select>
+                    </div>
+                    <div id="group-select-wrap" class="hidden sm:col-span-2 space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600">สังกัดฝ่ายงาน</label>
+                        <input type="text" id="field-group-name" list="group-suggestions" placeholder="พิมพ์ชื่อสังกัดฝ่ายงานใหม่ หรือเลือกจากรายการแนะนำ..." class="w-full px-3 py-2 border rounded-lg text-xs bg-white">
+                        ${groupDatalistHTML}
+                    </div>
+                    <div class="sm:col-span-2 space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600">ชื่อตำแหน่ง</label>
+                        <input type="text" id="field-position-title" placeholder="เช่น หัวหน้าฝ่ายสถานที่ หรือ กรรมการระดับชั้น ม.4" class="w-full px-3 py-2 border rounded-lg text-xs bg-white">
+                    </div>
+                    <div class="sm:col-span-2 space-y-1">
+                        <label class="block text-xs font-semibold text-slate-600">ชื่อ-นามสกุล ผู้ดำรงตำแหน่ง</label>
+                        <input type="text" id="field-name" placeholder="ชื่อ-นามสกุล" required class="w-full px-3 py-2 border rounded-lg text-xs bg-white">
+                    </div>
                     ${imageInputHTML}
                 `;
-            } else if (currentTab === 'news') {
+                refreshPositionDropdownOptions();
+                syncTitleWhenPositionChanges();
+            } else if (currentTab === 'vice_model') {
                 fieldsContainer.innerHTML = `
-                    <input type="text" id="field-title" placeholder="หัวข้อข่าวสาร" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <input type="text" id="field-title" placeholder="หัวข้อ LW VICE Model" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <textarea id="field-detail" placeholder="รายละเอียด LW VICE Model" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-24 bg-white"></textarea>
+                    ${imageInputHTML}
+                    ${pinInputHTML}
+                `;
+            } else {
+                const activeTopic = getPostTopics().find(t => t.key === currentTab);
+                const topicLabel = activeTopic ? activeTopic.sectionTitle : 'โพสต์';
+                fieldsContainer.innerHTML = `
+                    <input type="text" id="field-title" placeholder="หัวข้อ${escapeHtml(topicLabel)}" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
                     <input type="date" id="field-date" class="px-3 py-2 border rounded-lg text-xs bg-white">
-                    <input type="url" id="field-link" placeholder="ลิงก์เพิ่มเติม (ถ้ามี https://...)" class="px-3 py-2 border rounded-lg text-xs bg-white">
-                    <textarea id="field-detail" placeholder="รายละเอียดข่าว" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-20 bg-white"></textarea>
-                    ${imageInputHTML}
-                    ${pinInputHTML}
-                `;
-            } else if (currentTab === 'activities') {
-                fieldsContainer.innerHTML = `
-                    <input type="text" id="field-title" placeholder="ชื่อกิจกรรม" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
-                    <input type="url" id="field-link" placeholder="ลิงก์อัลบั้มหรือลงทะเบียน (ถ้ามี)" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
-                    <textarea id="field-detail" placeholder="รายละเอียดกิจกรรม" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-16 bg-white"></textarea>
-                    ${imageInputHTML}
-                    ${pinInputHTML}
-                `;
-            } else if (currentTab === 'projects') {
-                fieldsContainer.innerHTML = `
-                    <input type="text" id="field-title" placeholder="ชื่อโครงการ" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
-                    <input type="url" id="field-link" placeholder="ลิงก์เอกสาร / รายงานโครงการ (ถ้ามี)" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
-                    <textarea id="field-detail" placeholder="รายละเอียดโครงการ" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-20 bg-white"></textarea>
-                    ${imageInputHTML}
-                    ${pinInputHTML}
-                `;
-            } else if (currentTab === 'notice') {
-                fieldsContainer.innerHTML = `
-                    <input type="text" id="field-title" placeholder="หัวข้อประกาศ" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
-                    <input type="date" id="field-date" class="px-3 py-2 border rounded-lg text-xs bg-white">
-                    <input type="url" id="field-link" placeholder="ลิงก์ไฟล์ประกาศ PDF / แบบฟอร์ม" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
-                    <textarea id="field-detail" placeholder="เนื้อหาประกาศ" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-16 bg-white"></textarea>
+                    <input type="url" id="field-link" placeholder="ลิงก์เพิ่มเติม / เอกสารแนบ (ถ้ามี https://...)" class="px-3 py-2 border rounded-lg text-xs bg-white">
+                    <textarea id="field-detail" placeholder="รายละเอียด${escapeHtml(topicLabel)}" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-20 bg-white"></textarea>
                     ${imageInputHTML}
                     ${pinInputHTML}
                 `;
@@ -1417,19 +2016,42 @@
             const itemsList = document.getElementById('admin-items-list');
             if (!itemsList) return;
 
-            if (currentTab === 'committee') {
-                itemsList.innerHTML = committeeTitles.map((title, idx) => {
-                    const posId = idx + 1;
-                    const found = (siteData.committee || []).find(c => (c.positionId || c.id) === posId) || { name: "ระบุชื่อ-นามสกุล" };
+            if (currentTab === 'settings') {
+                const topics = getPostTopics();
+                itemsList.innerHTML = topics.map(t => {
+                    const delBtn = t.isDefault
+                        ? '<span class="px-2 py-1 rounded bg-slate-100 text-slate-400 text-[11px]">หัวข้อหลัก</span>'
+                        : `<button type="button" onclick="deleteCustomPostTopic('${escapeHtml(t.key)}')" class="px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs font-semibold">ลบหัวข้อ</button>`;
+                    return `
+                        <div class="flex items-center justify-between gap-2 p-3 bg-white rounded-xl border text-xs shadow-sm">
+                            <div>
+                                <p class="font-bold text-purple-950">${escapeHtml(t.sectionTitle)}</p>
+                                <p class="text-[11px] text-slate-400">เมนู: ${escapeHtml(t.navLabel || t.sectionTitle)} • โพสต์: ${(siteData[t.key]?.length) || 0} รายการ</p>
+                            </div>
+                            ${delBtn}
+                        </div>
+                    `;
+                }).join('');
+            } else if (currentTab === 'committee') {
+                const commList = siteData.committee || defaultCommittee;
+                itemsList.innerHTML = commList.map((member, idx) => {
+                    const posId = member.positionId || member.id || (idx + 1);
+                    const subBadge = member.isCustom
+                        ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px]">เพิ่มเอง</span>'
+                        : (posId >= 26 ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 text-[10px]">อนุฯ</span>' : '');
+                    const deleteBtn = member.isCustom
+                        ? `<button type="button" onclick="deleteCustomCommitteePosition(${posId})" class="px-2 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs font-semibold">ลบ</button>`
+                        : '';
                     return `
                         <div class="flex items-center justify-between gap-2 p-3 bg-white rounded-xl border text-xs shadow-sm">
                             <div class="min-w-0">
-                                <p class="font-bold text-purple-950 truncate">${posId}. ${escapeHtml(title)}</p>
-                                <p class="text-[11px] text-purple-700 truncate">${escapeHtml(found.name)}</p>
+                                <p class="font-bold text-purple-950 truncate">${idx + 1}. ${escapeHtml(member.position)}${subBadge}</p>
+                                <p class="text-[11px] text-purple-700 truncate">${escapeHtml(member.name || 'ระบุชื่อ-นามสกุล')} <span class="text-slate-400">(${escapeHtml(member.groupName || '')})</span></p>
                             </div>
                             <div class="flex gap-1 shrink-0">
                                 <button type="button" onclick="editAdminItem(${posId})" class="px-2.5 py-1.5 bg-amber-100 text-amber-800 rounded-lg text-xs font-semibold">แก้ไข</button>
-                                <button type="button" onclick="resetCommitteePosition(${posId})" title="คืนค่าเริ่มต้น" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-semibold">รีเซ็ต</button>
+                                ${deleteBtn}
+                                <button type="button" onclick="resetCommitteePosition(${posId})" title="รีเซ็ตชื่อและรูปภาพ" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-semibold">รีเซ็ต</button>
                             </div>
                         </div>
                     `;
@@ -1483,7 +2105,7 @@
 
         function updateVoiceStatus(id, status) {
             const newData = JSON.parse(JSON.stringify(siteData));
-            const target = (newData.voices || []).find(v => v.id === id);
+            const target = (newData.voices || []).find(v => String(v.id) === String(id));
             if (target) {
                 target.status = status;
                 saveData(newData);
@@ -1495,7 +2117,7 @@
             const input = document.getElementById(`reply-${id}`);
             if (!input) return;
             const newData = JSON.parse(JSON.stringify(siteData));
-            const target = (newData.voices || []).find(v => v.id === id);
+            const target = (newData.voices || []).find(v => String(v.id) === String(id));
             if (target) {
                 target.reply = input.value.trim();
                 saveData(newData);
@@ -1504,24 +2126,44 @@
 
         function deleteAdminItem(id) {
             const newData = JSON.parse(JSON.stringify(siteData));
-            newData[currentTab] = (newData[currentTab] || []).filter(i => i.id !== id);
+            newData[currentTab] = (newData[currentTab] || []).filter(i => String(i.id) !== String(id));
             saveData(newData);
-            if (editingItemId === id) resetForm();
+            if (String(editingItemId) === String(id)) resetForm();
             renderAdminDashboard();
         }
 
         function editAdminItem(id) {
+            isAddingExtraPosition = false;
             editingItemId = id;
             document.getElementById('form-title').innerText = "แก้ไขข้อมูล";
+            document.getElementById('editing-badge').innerText = "กำลังแก้ไขข้อมูล";
             document.getElementById('editing-badge').classList.remove('hidden');
 
             if (currentTab === 'committee') {
-                document.getElementById('field-position-id').value = id;
-                const found = (siteData.committee || []).find(i => (i.positionId || i.id) === id);
+                const posSelectWrap = document.getElementById('position-select-wrap');
+                const groupSelectWrap = document.getElementById('group-select-wrap');
+                if (posSelectWrap) posSelectWrap.classList.remove('hidden');
+                if (groupSelectWrap) groupSelectWrap.classList.remove('hidden');
+
+                refreshPositionDropdownOptions(id);
+                const selectEl = document.getElementById('field-position-id');
+                if (selectEl) selectEl.value = String(id);
+
+                const found = (siteData.committee || []).find(i => Number(i.positionId || i.id) === Number(id));
+                const groupInput = document.getElementById('field-group-name');
+                if (groupInput) {
+                    groupInput.value = (found && found.groupName) ? found.groupName : committeeGroups[0].groupName;
+                    groupInput.placeholder = "พิมพ์ชื่อสังกัดฝ่ายงานใหม่ หรือเลือกจากรายการแนะนำ...";
+                }
+                const titleInput = document.getElementById('field-position-title');
+                if (titleInput) {
+                    titleInput.value = (found && found.position) ? found.position : '';
+                    titleInput.placeholder = "เช่น หัวหน้าฝ่ายสถานที่ หรือ กรรมการระดับชั้น ม.4";
+                }
                 document.getElementById('field-name').value = (found && found.name !== "ระบุชื่อ-นามสกุล") ? found.name : '';
                 document.getElementById('field-image').value = (found && found.image) ? found.image : '';
             } else {
-                const item = (siteData[currentTab] || []).find(i => i.id === id);
+                const item = (siteData[currentTab] || []).find(i => String(i.id) === String(id));
                 if (!item) return;
                 document.getElementById('field-title').value = item.title || '';
                 if (document.getElementById('field-date')) document.getElementById('field-date').value = item.date || '';
@@ -1539,37 +2181,74 @@
             const newData = JSON.parse(JSON.stringify(siteData));
             const imageUrl = document.getElementById('field-image')?.value.trim() || '';
 
+            if (currentTab === 'settings') {
+                const yearVal = document.getElementById('setting-academic-year')?.value.trim() || DEFAULT_SITE_SETTINGS.academicYear;
+                const bgVal = document.getElementById('setting-hero-bg')?.value.trim() || DEFAULT_SITE_SETTINGS.heroBackground;
+                newData.settings = {
+                    academicYear: yearVal,
+                    heroBackground: bgVal
+                };
+                saveData(newData);
+                renderAdminDashboard();
+                return;
+            }
+
             if (currentTab === 'committee') {
-                const selectedPosId = parseInt(document.getElementById('field-position-id').value);
-                const inputName = document.getElementById('field-name').value.trim();
-                const posTitle = committeeTitles[selectedPosId - 1];
-
                 if (!newData.committee) newData.committee = [];
-                const index = newData.committee.findIndex(i => (i.positionId || i.id) === selectedPosId);
+                const inputName = document.getElementById('field-name').value.trim();
+                const customTitle = document.getElementById('field-position-title')?.value.trim() || '';
+                const typedGroup = document.getElementById('field-group-name')?.value.trim() || '';
 
-                if (index !== -1) {
-                    newData.committee[index].name = inputName;
-                    newData.committee[index].position = posTitle;
-                    if (imageUrl) newData.committee[index].image = imageUrl;
-                } else {
+                if (isAddingExtraPosition) {
+                    const groupName = typedGroup || committeeGroups[0].groupName;
+                    const nextId = Date.now();
+                    removeDeletedCustomId(nextId);
                     newData.committee.push({
-                        id: selectedPosId,
-                        positionId: selectedPosId,
-                        position: posTitle,
+                        id: nextId,
+                        positionId: nextId,
+                        groupName,
+                        position: customTitle || 'ตำแหน่งเพิ่มเติม',
+                        defaultPosition: customTitle || 'ตำแหน่งเพิ่มเติม',
                         name: inputName,
-                        image: imageUrl || "logo.png"
+                        image: imageUrl || 'logo.png',
+                        isCustom: true
                     });
+                } else {
+                    const selectedPosId = Number(document.getElementById('field-position-id').value);
+                    const defItem = defaultCommittee.find(d => Number(d.positionId) === selectedPosId);
+                    const index = newData.committee.findIndex(i => Number(i.positionId || i.id) === selectedPosId);
+
+                    if (index !== -1) {
+                        const fallbackTitle = newData.committee[index].defaultPosition || (defItem ? defItem.title : 'ตำแหน่ง');
+                        const fallbackGroup = newData.committee[index].groupName || (defItem ? defItem.groupName : committeeGroups[0].groupName);
+                        newData.committee[index].name = inputName;
+                        newData.committee[index].position = customTitle || fallbackTitle;
+                        if (typedGroup) newData.committee[index].groupName = typedGroup;
+                        else newData.committee[index].groupName = fallbackGroup;
+                        if (imageUrl) newData.committee[index].image = imageUrl;
+                    } else {
+                        newData.committee.push({
+                            id: selectedPosId,
+                            positionId: selectedPosId,
+                            groupName: typedGroup || (defItem ? defItem.groupName : committeeGroups[0].groupName),
+                            position: customTitle || (defItem ? defItem.title : 'ตำแหน่ง'),
+                            defaultPosition: defItem ? defItem.title : 'ตำแหน่ง',
+                            name: inputName,
+                            image: imageUrl || "logo.png",
+                            isCustom: false
+                        });
+                    }
                 }
             } else {
-                if (!newData[currentTab]) newData[currentTab] = [];
+                if (!Array.isArray(newData[currentTab])) newData[currentTab] = [];
                 const titleVal = document.getElementById('field-title').value.trim();
-                const dateVal = document.getElementById('field-date')?.value || '';
-                const linkVal = document.getElementById('field-link')?.value.trim() || '';
+                const dateVal = currentTab === 'vice_model' ? '' : (document.getElementById('field-date')?.value || '');
+                const linkVal = currentTab === 'vice_model' ? '' : (document.getElementById('field-link')?.value.trim() || '');
                 const detailVal = document.getElementById('field-detail')?.value.trim() || '';
                 const pinnedVal = Boolean(document.getElementById('field-pinned')?.checked);
 
                 if (editingItemId) {
-                    const index = newData[currentTab].findIndex(i => i.id === editingItemId);
+                    const index = newData[currentTab].findIndex(i => String(i.id) === String(editingItemId));
                     if (index !== -1) {
                         newData[currentTab][index].title = titleVal;
                         newData[currentTab][index].date = dateVal;
@@ -1600,16 +2279,37 @@
             const form = document.getElementById('admin-form');
             if (form) form.reset();
             editingItemId = null;
+            isAddingExtraPosition = false;
+            positionSearchQuery = '';
             updateImagePreview();
-            const titles = {
-                committee: 'อัปเดตข้อมูลกรรมการ',
-                news: 'เพิ่มข่าวสารใหม่',
-                activities: 'เพิ่มกิจกรรมใหม่',
-                projects: 'เพิ่มโครงการใหม่',
-                notice: 'เพิ่มประกาศใหม่'
-            };
-            document.getElementById('form-title').innerText = titles[currentTab] || 'อัปเดตข้อมูล';
-            document.getElementById('editing-badge').classList.add('hidden');
+
+            const activeTopic = getPostTopics().find(t => t.key === currentTab);
+            const formTitleEl = document.getElementById('form-title');
+            if (formTitleEl) {
+                if (currentTab === 'committee') {
+                    formTitleEl.innerText = 'อัปเดตข้อมูลกรรมการ / อนุกรรมการ';
+                } else if (currentTab === 'settings') {
+                    formTitleEl.innerText = 'ตั้งค่าปีการศึกษา ภาพพื้นหลัง และหัวข้อโพสต์';
+                } else if (activeTopic) {
+                    formTitleEl.innerText = `เพิ่มข้อมูลในหัวข้อ ${activeTopic.sectionTitle}`;
+                } else {
+                    formTitleEl.innerText = 'อัปเดตข้อมูล';
+                }
+            }
+
+            const badge = document.getElementById('editing-badge');
+            if (badge) {
+                badge.innerText = "กำลังแก้ไขข้อมูล";
+                badge.classList.add('hidden');
+            }
+            const posSelectWrap = document.getElementById('position-select-wrap');
+            const groupSelectWrap = document.getElementById('group-select-wrap');
+            if (posSelectWrap) posSelectWrap.classList.remove('hidden');
+            if (groupSelectWrap) groupSelectWrap.classList.add('hidden');
+            if (currentTab === 'committee') {
+                refreshPositionDropdownOptions();
+                syncTitleWhenPositionChanges();
+            }
         }
 
         document.addEventListener('DOMContentLoaded', () => {
