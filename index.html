@@ -316,6 +316,35 @@
         </div>
     </div>
 
+    <!-- EDIT TOPIC MODAL -->
+    <div id="edit-topic-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4" onclick="if(event.target === this) closeEditTopicModal()">
+        <div class="bg-white rounded-2xl w-full max-w-md shadow-2xl overflow-hidden border border-purple-100">
+            <div class="bg-purple-950 text-white px-5 py-3.5 flex justify-between items-center">
+                <h4 class="font-bold text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-amber-400"></i> แก้ไขชื่อหัวข้อ
+                </h4>
+                <button type="button" onclick="closeEditTopicModal()" class="text-purple-300 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveEditedTopic(event)" class="p-5 space-y-3 text-xs sm:text-sm">
+                <input type="hidden" id="edit-topic-key">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อหัวข้อ</label>
+                    <input type="text" id="edit-topic-section-title" required class="w-full px-3 py-2 border rounded-lg text-xs bg-white focus:ring-2 focus:ring-purple-600 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">หัวข้อภาษาอังกฤษ</label>
+                    <input type="text" id="edit-topic-kicker" placeholder="พิมพ์หัวข้อภาษาอังกฤษ..." class="w-full px-3 py-2 border rounded-lg text-xs bg-white focus:ring-2 focus:ring-purple-600 outline-none uppercase">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeEditTopicModal()" class="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs">ยกเลิก</button>
+                    <button type="submit" class="px-4 py-1.5 bg-purple-900 hover:bg-purple-800 text-white rounded-lg text-xs font-semibold shadow-sm">บันทึกชื่อหัวข้อ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ADMIN MODAL / PANEL -->
     <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="if(event.target === this) toggleAdminModal()">
         <div id="admin-modal-box" class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-purple-100 transition-all">
@@ -510,7 +539,7 @@
                 key: "vice_model",
                 navLabel: "LW VICE Model",
                 sectionTitle: "LW VICE Model",
-                kicker: "STUDENT MODEL",
+                kicker: "LW VICE MODEL",
                 icon: "fa-award",
                 emptyTitle: "อยู่ระหว่างอัปเดตโพสต์ LW VICE Model",
                 emptyDesc: "ติดตามเรื่องราว ตัวอย่างต้นแบบ และผลงานของนักเรียนโรงเรียนละแมวิทยาได้เร็ว ๆ นี้",
@@ -765,6 +794,7 @@
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closeDetailModal();
+                closeEditTopicModal();
                 const adminModal = document.getElementById('admin-modal');
                 if (adminModal && !adminModal.classList.contains('hidden')) {
                     toggleAdminModal();
@@ -830,9 +860,9 @@
                 .filter(t => t && t.key && !DEFAULT_POST_TOPICS.some(d => d.key === t.key))
                 .map(t => ({
                     key: String(t.key),
-                    navLabel: String(t.navLabel || t.sectionTitle || 'หัวข้อใหม่').trim(),
+                    navLabel: String(t.sectionTitle || t.navLabel || 'หัวข้อใหม่').trim(),
                     sectionTitle: String(t.sectionTitle || t.navLabel || 'หัวข้อใหม่').trim(),
-                    kicker: String(t.kicker || 'CUSTOM TOPIC').trim(),
+                    kicker: String(t.kicker || '').trim(),
                     icon: String(t.icon || 'fa-folder-open').trim(),
                     emptyTitle: String(t.emptyTitle || `อยู่ระหว่างอัปเดต${t.sectionTitle || 'ข้อมูล'}`).trim(),
                     emptyDesc: String(t.emptyDesc || 'ติดตามรายละเอียดและข้อมูลเพิ่มเติมได้เร็ว ๆ นี้').trim(),
@@ -890,7 +920,7 @@
             const navItems = [
                 { href: '#home', label: 'หน้าแรก' },
                 { href: '#committee', label: 'คณะกรรมการ' },
-                ...topics.map(t => ({ href: `#topic-${t.key}`, label: t.navLabel || t.sectionTitle })),
+                ...topics.map(t => ({ href: `#topic-${t.key}`, label: t.sectionTitle || t.navLabel })),
                 { href: '#voice-box', label: 'รับเรื่องร้องเรียน' }
             ];
 
@@ -1277,6 +1307,48 @@
             showToast('คัดลอกลิงก์หน้าเว็บเรียบร้อยแล้ว');
         }
 
+        function openEditTopicModal(topicKey) {
+            const topic = getPostTopics().find(t => t.key === topicKey);
+            if (!topic) return;
+            document.getElementById('edit-topic-key').value = topic.key;
+            document.getElementById('edit-topic-section-title').value = topic.sectionTitle || topic.navLabel || '';
+            document.getElementById('edit-topic-kicker').value = topic.kicker || '';
+            document.getElementById('edit-topic-modal').classList.remove('hidden');
+        }
+
+        function closeEditTopicModal() {
+            const modal = document.getElementById('edit-topic-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        async function saveEditedTopic(e) {
+            e.preventDefault();
+            const topicKey = document.getElementById('edit-topic-key').value;
+            const newTitle = document.getElementById('edit-topic-section-title').value.trim();
+            const newKicker = document.getElementById('edit-topic-kicker').value.trim();
+
+            if (!topicKey || !newTitle) return;
+
+            const newData = JSON.parse(JSON.stringify(siteData));
+            const topics = Array.isArray(newData.topics) ? newData.topics : DEFAULT_POST_TOPICS.map(t => ({ ...t }));
+            const idx = topics.findIndex(t => t.key === topicKey);
+            if (idx === -1) return;
+
+            topics[idx] = {
+                ...topics[idx],
+                sectionTitle: newTitle,
+                navLabel: newTitle,
+                kicker: newKicker
+            };
+            newData.topics = topics;
+
+            closeEditTopicModal();
+            await saveData(newData);
+            renderAdminTabsBar();
+            renderAdminDashboard();
+            showToast(`อัปเดตชื่อหัวข้อ "${newTitle}" เรียบร้อยแล้ว`);
+        }
+
         function setPublicVoiceFilter(status) {
             publicVoiceFilter = status;
             document.querySelectorAll('.voice-filter-btn').forEach(btn => {
@@ -1413,10 +1485,14 @@
                         `;
                     }).join('');
 
+                const kickerHTML = topic.kicker
+                    ? `<span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">${escapeHtml(topic.kicker)}</span>`
+                    : '';
+
                 return `
                     <section id="topic-${escapeHtml(topic.key)}" class="space-y-4">
                         <div class="border-b border-amber-200/80 pb-2">
-                            <span class="text-[11px] font-bold text-amber-600 tracking-widest uppercase">${escapeHtml(topic.kicker || 'POST TOPIC')}</span>
+                            ${kickerHTML}
                             <h2 class="text-xl sm:text-2xl font-bold text-purple-950">${escapeHtml(topic.sectionTitle)}</h2>
                         </div>
                         <div class="${listGridClass}">${bodyHTML}</div>
@@ -1432,7 +1508,7 @@
             const topics = getPostTopics();
             const tabs = [
                 { key: 'committee', label: 'กรรมการ / อนุฯ' },
-                ...topics.map(t => ({ key: t.key, label: t.navLabel || t.sectionTitle })),
+                ...topics.map(t => ({ key: t.key, label: t.sectionTitle || t.navLabel })),
                 { key: 'settings', label: 'ตั้งค่าเว็บ' },
                 { key: 'voices', label: 'เรื่องร้องเรียน', hasBadge: true }
             ];
@@ -1676,14 +1752,14 @@
 
         async function addCustomPostTopic() {
             const titleInput = document.getElementById('new-topic-title');
-            const navInput = document.getElementById('new-topic-nav');
+            const kickerInput = document.getElementById('new-topic-kicker');
             const rawTitle = (titleInput?.value || '').trim();
             if (!rawTitle) {
                 showToast('กรุณากรอกชื่อหัวข้อโพสต์ใหม่', 'error');
                 return;
             }
 
-            const rawNav = (navInput?.value || '').trim() || rawTitle;
+            const rawKicker = (kickerInput?.value || '').trim();
             const slugBase = rawTitle
                 .toLowerCase()
                 .replace(/[^a-z0-9ก-๙]+/g, '_')
@@ -1695,9 +1771,9 @@
             const currentTopics = Array.isArray(newData.topics) ? newData.topics : DEFAULT_POST_TOPICS.map(t => ({ ...t }));
             currentTopics.push({
                 key: uniqueKey,
-                navLabel: rawNav,
+                navLabel: rawTitle,
                 sectionTitle: rawTitle,
-                kicker: 'NEW TOPIC',
+                kicker: rawKicker,
                 icon: 'fa-folder-open',
                 emptyTitle: `อยู่ระหว่างอัปเดต${rawTitle}`,
                 emptyDesc: `ติดตามโพสต์และข้อมูลในหัวข้อ${rawTitle}ได้เร็ว ๆ นี้`,
@@ -1952,7 +2028,7 @@
                         <label class="block text-xs font-bold text-purple-950">เพิ่มหัวข้อโพสต์ใหม่บนหน้าเว็บและเมนู</label>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             <input type="text" id="new-topic-title" placeholder="ชื่อหัวข้อ เช่น วาระงานสภา" class="px-3 py-2 border rounded-lg text-xs bg-white">
-                            <input type="text" id="new-topic-nav" placeholder="ชื่อบนเมนูสั้น ๆ (ไม่บังคับ)" class="px-3 py-2 border rounded-lg text-xs bg-white">
+                            <input type="text" id="new-topic-kicker" placeholder="หัวข้อภาษาอังกฤษ (เช่น AGENDA)" class="px-3 py-2 border rounded-lg text-xs bg-white uppercase">
                             <button type="button" onclick="addCustomPostTopic()" class="px-3 py-2 bg-amber-500 hover:bg-amber-400 text-purple-950 rounded-lg text-xs font-bold transition">
                                 <i class="fa-solid fa-plus mr-1"></i> เพิ่มหัวข้อ
                             </button>
@@ -2019,16 +2095,21 @@
             if (currentTab === 'settings') {
                 const topics = getPostTopics();
                 itemsList.innerHTML = topics.map(t => {
+                    const editBtn = `<button type="button" onclick="openEditTopicModal('${escapeHtml(t.key)}')" class="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-semibold">แก้ไขหัวข้อ</button>`;
                     const delBtn = t.isDefault
                         ? '<span class="px-2 py-1 rounded bg-slate-100 text-slate-400 text-[11px]">หัวข้อหลัก</span>'
                         : `<button type="button" onclick="deleteCustomPostTopic('${escapeHtml(t.key)}')" class="px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs font-semibold">ลบหัวข้อ</button>`;
+                    const kickerInfo = t.kicker ? ` • อังกฤษ: ${escapeHtml(t.kicker)}` : '';
                     return `
                         <div class="flex items-center justify-between gap-2 p-3 bg-white rounded-xl border text-xs shadow-sm">
-                            <div>
-                                <p class="font-bold text-purple-950">${escapeHtml(t.sectionTitle)}</p>
-                                <p class="text-[11px] text-slate-400">เมนู: ${escapeHtml(t.navLabel || t.sectionTitle)} • โพสต์: ${(siteData[t.key]?.length) || 0} รายการ</p>
+                            <div class="min-w-0">
+                                <p class="font-bold text-purple-950 truncate">${escapeHtml(t.sectionTitle)}</p>
+                                <p class="text-[11px] text-slate-400 truncate">เมนู: ${escapeHtml(t.sectionTitle || t.navLabel)}${kickerInfo} • โพสต์: ${(siteData[t.key]?.length) || 0} รายการ</p>
                             </div>
-                            ${delBtn}
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${editBtn}
+                                ${delBtn}
+                            </div>
                         </div>
                     `;
                 }).join('');
