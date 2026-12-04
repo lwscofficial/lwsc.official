@@ -43,6 +43,9 @@
     <!-- Toast Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
 
+    <!-- Hidden File Input for Importing JSON Backup -->
+    <input type="file" id="import-json-input" accept=".json,application/json" onchange="handleImportJsonFile(event)" class="hidden">
+
     <!-- Header / Navbar -->
     <header class="sticky top-0 z-40 bg-[#fcf9f2]/95 backdrop-blur-md border-b border-amber-200/60 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-start md:items-center gap-3">
@@ -330,7 +333,7 @@
             <form onsubmit="saveEditedTopic(event)" class="p-5 space-y-3 text-xs sm:text-sm">
                 <input type="hidden" id="edit-topic-key">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อหัวข้อ</label>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1">ชื่อหัวข้อ (ใช้ทั้งบนหน้าเว็บและแถบเมนู)</label>
                     <input type="text" id="edit-topic-section-title" required class="w-full px-3 py-2 border rounded-lg text-xs bg-white focus:ring-2 focus:ring-purple-600 outline-none">
                 </div>
                 <div>
@@ -452,6 +455,12 @@
                 <div class="bg-purple-900 text-purple-100 px-6 py-2 text-xs flex flex-wrap justify-between items-center gap-2">
                     <span><i class="fa-solid fa-circle-user text-amber-400 mr-1"></i> เข้าสู่ระบบในชื่อ: <b id="user-display">nextgen69.26@gmail.com</b></span>
                     <div class="flex items-center gap-3">
+                        <button type="button" onclick="downloadBackupJson()" class="text-emerald-300 hover:underline text-[11px] flex items-center gap-1" title="ดาวน์โหลดไฟล์สำรองข้อมูล (.json) เก็บไว้ในเครื่อง">
+                            <i class="fa-solid fa-download"></i> ดาวน์โหลดสำรอง (.json)
+                        </button>
+                        <button type="button" onclick="triggerImportJson()" class="text-sky-300 hover:underline text-[11px] flex items-center gap-1" title="นำเข้าไฟล์สำรองข้อมูล (.json) เพื่อกู้คืนหรืออัปเดต">
+                            <i class="fa-solid fa-upload"></i> นำเข้าสำรอง (.json)
+                        </button>
                         <button type="button" onclick="refreshAdminData()" class="text-amber-300 hover:underline text-[11px] flex items-center gap-1" title="ดึงข้อมูลล่าสุดจากระบบกลาง">
                             <i id="refresh-icon" class="fa-solid fa-rotate"></i> รีเฟรชข้อมูล
                         </button>
@@ -755,6 +764,50 @@
             return !clean || clean === 'logo.png' || clean.endsWith('/logo.png');
         }
 
+        function downloadBackupJson() {
+            const payload = JSON.stringify(siteData, null, 2);
+            const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const now = new Date();
+            const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `lwsc-backup-${stamp}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('ดาวน์โหลดไฟล์สำรอง (.json) เรียบร้อยแล้ว');
+        }
+
+        function triggerImportJson() {
+            const input = document.getElementById('import-json-input');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        async function handleImportJsonFile(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                if (!parsed || typeof parsed !== 'object') {
+                    throw new Error('Invalid JSON structure');
+                }
+                const normalized = normalizeSiteData(parsed);
+                await saveData(normalized);
+                renderAdminTabsBar();
+                renderAdminDashboard();
+                showToast('นำเข้าและซิงค์ไฟล์สำรอง (.json) เรียบร้อยแล้ว');
+            } catch (err) {
+                console.error("Import JSON error:", err);
+                showToast('ไฟล์ .json ไม่ถูกต้องหรืออ่านไม่ได้', 'error');
+            }
+        }
+
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -1024,22 +1077,41 @@
             return normalized;
         }
 
+        function loadCachedDataFirst() {
+            try {
+                const cached = localStorage.getItem('lwsc_site_data');
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    if (parsed && typeof parsed === 'object') {
+                        siteData = normalizeSiteData(parsed);
+                        renderAllSections();
+                        return true;
+                    }
+                }
+            } catch (e) {
+                console.error("Cache read error:", e);
+            }
+            return false;
+        }
+
         async function loadData(showNotify = false) {
             try {
-                const res = await fetch(NPOINT_URL + "?t=" + new Date().getTime());
+                const res = await fetch(NPOINT_URL + "?t=" + new Date().getTime(), {
+                    cache: 'no-store'
+                });
                 const data = await res.json();
                 if (data && typeof data === 'object') {
                     siteData = normalizeSiteData(data);
                     localStorage.setItem('lwsc_site_data', JSON.stringify(siteData));
-                } else {
-                    const cached = localStorage.getItem('lwsc_site_data');
-                    siteData = normalizeSiteData(cached ? JSON.parse(cached) : null);
+                } else if (!loadCachedDataFirst()) {
+                    siteData = normalizeSiteData(null);
                 }
                 if (showNotify) showToast('อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว');
             } catch (e) {
                 console.error("Load error:", e);
-                const cached = localStorage.getItem('lwsc_site_data');
-                siteData = normalizeSiteData(cached ? JSON.parse(cached) : null);
+                if (!loadCachedDataFirst()) {
+                    siteData = normalizeSiteData(null);
+                }
                 if (showNotify) showToast('ไม่สามารถเชื่อมต่อออนไลน์ได้ ใช้ข้อมูลสำรองในเครื่อง', 'error');
             }
             renderAllSections();
@@ -1065,7 +1137,8 @@
 
             try {
                 const res = await fetch(NPOINT_URL, {
-                    method: 'POST',
+                    method: 'PUT',
+                    cache: 'no-store',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(siteData)
                 });
@@ -2394,7 +2467,9 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            renderAllSections();
+            if (!loadCachedDataFirst()) {
+                renderAllSections();
+            }
             loadData();
         });
     </script>
