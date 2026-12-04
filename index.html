@@ -155,7 +155,7 @@
                         </div>
                         <div>
                             <p id="stat-content-count" class="text-base sm:text-lg font-bold text-purple-950 leading-tight">0 รายการ</p>
-                            <p class="text-[11px] text-slate-500">โพสต์และข่าวสารทั้งหมด</p>
+                            <p class="text-[11px] text-slate-500">โพสต์ที่เผยแพร่แล้ว</p>
                         </div>
                     </div>
                     <div class="bg-white rounded-2xl p-3.5 border border-emerald-100 shadow-sm flex items-center gap-3">
@@ -390,7 +390,7 @@
                         </div>
                         <div class="relative">
                             <input type="password" id="admin-password" placeholder="••••••••" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none pr-10 transition">
-                            <button type="button" onclick="togglePasswordVisibility('admin-password', 'eye-icon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
+                            <button type="button" onclick="togglePasswordVisibility('admin-password', 'eye-icon')" title="แสดง/ซ่อนรหัสผ่าน" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
                                 <i id="eye-icon" class="fa-solid fa-eye"></i>
                             </button>
                         </div>
@@ -424,7 +424,7 @@
                         <label class="block text-xs font-semibold text-slate-600 mb-1">รหัสผ่านใหม่</label>
                         <div class="relative">
                             <input type="password" id="forgot-new-pass" placeholder="Password" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none pr-10 transition">
-                            <button type="button" onclick="togglePasswordVisibility('forgot-new-pass', 'forgot-eye-1')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
+                            <button type="button" onclick="togglePasswordVisibility('forgot-new-pass', 'forgot-eye-1')" title="แสดง/ซ่อนรหัสผ่าน" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
                                 <i id="forgot-eye-1" class="fa-solid fa-eye"></i>
                             </button>
                         </div>
@@ -434,7 +434,7 @@
                         <label class="block text-xs font-semibold text-slate-600 mb-1">ยืนยันรหัสผ่านใหม่</label>
                         <div class="relative">
                             <input type="password" id="forgot-confirm-pass" placeholder="Password" required class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-600 outline-none pr-10 transition">
-                            <button type="button" onclick="togglePasswordVisibility('forgot-confirm-pass', 'forgot-eye-2')" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
+                            <button type="button" onclick="togglePasswordVisibility('forgot-confirm-pass', 'forgot-eye-2')" title="แสดง/ซ่อนรหัสผ่าน" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800 transition">
                                 <i id="forgot-eye-2" class="fa-solid fa-eye"></i>
                             </button>
                         </div>
@@ -503,6 +503,12 @@
 
                         <div id="form-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
+                        <!-- Live Post Preview Box (Shown for post tabs) -->
+                        <div id="post-live-preview-wrap" class="hidden pt-2 border-t border-purple-100 space-y-1.5">
+                            <p class="text-[11px] font-semibold text-purple-900"><i class="fa-solid fa-eye mr-1 text-amber-500"></i> ตัวอย่างการแสดงผลการ์ดโพสต์ก่อนบันทึก</p>
+                            <div id="post-live-preview-card" class="bg-white rounded-xl overflow-hidden border border-purple-100 shadow-sm p-4 space-y-2 max-w-sm"></div>
+                        </div>
+
                         <div class="flex justify-end gap-2 pt-2">
                             <button type="button" id="cancel-form-btn" onclick="resetForm()" class="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-xs">ยกเลิก</button>
                             <button type="submit" id="save-btn" class="px-4 py-1.5 bg-purple-900 hover:bg-purple-800 text-white rounded-lg text-xs font-semibold shadow-sm">บันทึกข้อมูล</button>
@@ -512,13 +518,26 @@
                     <!-- Items List -->
                     <div id="admin-items-section" class="space-y-2">
                         <div class="flex flex-wrap justify-between items-center gap-2">
-                            <h4 class="font-bold text-slate-700 text-xs sm:text-sm">รายการข้อมูลปัจจุบัน</h4>
-                            <select id="admin-voice-filter" onchange="renderAdminDashboard()" class="hidden px-2.5 py-1 border rounded-lg text-xs bg-white text-slate-700">
-                                <option value="ทั้งหมด">สถานะ: ทั้งหมด</option>
-                                <option value="รอตรวจสอบ">สถานะ: รอตรวจสอบ</option>
-                                <option value="กำลังดำเนินการ">สถานะ: กำลังดำเนินการ</option>
-                                <option value="ดำเนินการแล้ว">สถานะ: ดำเนินการแล้ว</option>
-                            </select>
+                            <h4 id="admin-items-heading" class="font-bold text-slate-700 text-xs sm:text-sm">รายการข้อมูลปัจจุบัน</h4>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div id="admin-post-visibility-filter" class="hidden flex items-center gap-1 text-[11px]">
+                                    <button type="button" onclick="setAdminPostFilter('all')" data-post-filter="all" class="admin-post-filter-btn px-2.5 py-1 rounded-full font-semibold bg-purple-900 text-amber-300 transition">ทั้งหมด</button>
+                                    <button type="button" onclick="setAdminPostFilter('visible')" data-post-filter="visible" class="admin-post-filter-btn px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">เผยแพร่อยู่</button>
+                                    <button type="button" onclick="setAdminPostFilter('hidden')" data-post-filter="hidden" class="admin-post-filter-btn px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">ซ่อนอยู่</button>
+                                </div>
+                                <button type="button" id="export-voices-csv-btn" onclick="exportVoicesCsv()" class="hidden px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-900 rounded-lg text-xs font-semibold transition">
+                                    <i class="fa-solid fa-file-csv mr-1"></i> ส่งออก (.csv)
+                                </button>
+                                <button type="button" id="clear-logs-btn" onclick="clearAdminLogs()" class="hidden px-2.5 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg text-xs font-semibold transition">
+                                    <i class="fa-solid fa-trash-can mr-1"></i> ล้างประวัติทั้งหมด
+                                </button>
+                                <select id="admin-voice-filter" onchange="renderAdminDashboard()" class="hidden px-2.5 py-1 border rounded-lg text-xs bg-white text-slate-700">
+                                    <option value="ทั้งหมด">สถานะ: ทั้งหมด</option>
+                                    <option value="รอตรวจสอบ">สถานะ: รอตรวจสอบ</option>
+                                    <option value="กำลังดำเนินการ">สถานะ: กำลังดำเนินการ</option>
+                                    <option value="ดำเนินการแล้ว">สถานะ: ดำเนินการแล้ว</option>
+                                </select>
+                            </div>
                         </div>
                         <div id="admin-items-list" class="space-y-2"></div>
                     </div>
@@ -727,7 +746,8 @@
             activities: [],
             projects: [],
             notice: [],
-            voices: []
+            voices: [],
+            admin_logs: []
         };
 
         let siteData = JSON.parse(JSON.stringify(initialData));
@@ -735,8 +755,19 @@
         let editingItemId = null;
         let isAddingExtraPosition = false;
         let publicVoiceFilter = 'ทั้งหมด';
+        let adminPostFilter = 'all';
         let selectedDepartment = 'ทั้งหมด';
         let positionSearchQuery = '';
+
+        // Cropper state for hero background
+        let bgCropSourceImg = null;
+        let bgCropRatio = 16 / 9;
+        let bgCropZoom = 1;
+        let bgCropOffsetX = 0;
+        let bgCropOffsetY = 0;
+        let isDraggingBgCrop = false;
+        let dragBgStartX = 0;
+        let dragBgStartY = 0;
 
         function escapeHtml(str = '') {
             return String(str)
@@ -764,6 +795,79 @@
             return !clean || clean === 'logo.png' || clean.endsWith('/logo.png');
         }
 
+        function isPostTopicTab(tabKey) {
+            return getPostTopics().some(t => t.key === tabKey);
+        }
+
+        function generateTicketCode(id) {
+            const suffix = String(id || Date.now()).slice(-4);
+            return `LWSC-${suffix}`;
+        }
+
+        function detectDeviceName() {
+            const ua = navigator.userAgent || '';
+            let device = 'อุปกรณ์ไม่ระบุ';
+
+            if (/iPhone/i.test(ua)) device = 'iPhone (iOS)';
+            else if (/iPad/i.test(ua)) device = 'iPad (iPadOS)';
+            else if (/Android/i.test(ua)) {
+                const match = ua.match(/Android\s[\d.]+;\s*([^;)]+)/i);
+                device = match && match[1] ? `Android (${match[1].trim()})` : 'มือถือ Android';
+            } else if (/Windows NT 10\.0/i.test(ua)) device = 'Windows 10/11 PC';
+            else if (/Windows/i.test(ua)) device = 'Windows PC';
+            else if (/Macintosh|Mac OS X/i.test(ua)) device = 'Mac / MacBook';
+            else if (/Linux/i.test(ua)) device = 'Linux PC';
+
+            let browser = '';
+            if (/Edg\//i.test(ua)) browser = 'Edge';
+            else if (/OPR\/|Opera/i.test(ua)) browser = 'Opera';
+            else if (/Chrome\//i.test(ua) && !/Edg\//i.test(ua)) browser = 'Chrome';
+            else if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) browser = 'Safari';
+            else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+
+            return browser ? `${device} • ${browser}` : device;
+        }
+
+        function getFormattedThaiDateTime() {
+            const now = new Date();
+            const datePart = now.toLocaleDateString('th-TH', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            });
+            const timePart = now.toLocaleTimeString('th-TH', {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            });
+            return `${datePart} เวลา ${timePart} น.`;
+        }
+
+        async function recordAdminLoginLog(email) {
+            const newData = JSON.parse(JSON.stringify(siteData));
+            if (!Array.isArray(newData.admin_logs)) newData.admin_logs = [];
+            newData.admin_logs.unshift({
+                id: Date.now(),
+                email: String(email || '').trim(),
+                datetime: getFormattedThaiDateTime(),
+                device: detectDeviceName()
+            });
+            if (newData.admin_logs.length > 100) {
+                newData.admin_logs = newData.admin_logs.slice(0, 100);
+            }
+            await saveData(newData, true);
+        }
+
+        async function clearAdminLogs() {
+            if (!confirm('ยืนยันที่จะล้างประวัติการเข้าสู่ระบบทั้งหมดใช่หรือไม่?')) return;
+            const newData = JSON.parse(JSON.stringify(siteData));
+            newData.admin_logs = [];
+            await saveData(newData, true);
+            renderAdminDashboard();
+            showToast('ล้างประวัติการเข้าสู่ระบบเรียบร้อยแล้ว');
+        }
+
         function downloadBackupJson() {
             const payload = JSON.stringify(siteData, null, 2);
             const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
@@ -778,6 +882,40 @@
             document.body.removeChild(link);
             URL.revokeObjectURL(url);
             showToast('ดาวน์โหลดไฟล์สำรอง (.json) เรียบร้อยแล้ว');
+        }
+
+        function exportVoicesCsv() {
+            const voices = Array.isArray(siteData.voices) ? siteData.voices : [];
+            if (voices.length === 0) {
+                showToast('ยังไม่มีข้อมูลเรื่องร้องเรียนสำหรับส่งออก', 'error');
+                return;
+            }
+            const headers = ['รหัสติดตาม', 'วันที่', 'หมวดหมู่', 'หัวข้อเรื่อง', 'รายละเอียด', 'ผู้ส่ง', 'สถานะ', 'คำตอบจากสภานักเรียน'];
+            const escapeCsv = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+            const rows = voices.map(v => [
+                v.ticketCode || generateTicketCode(v.id),
+                v.date || '',
+                v.category || 'ทั่วไป',
+                v.subject || '',
+                v.message || '',
+                v.anonymous ? 'ไม่ระบุตัวตน' : (v.sender || 'นักเรียน'),
+                v.status || 'รอตรวจสอบ',
+                v.reply || ''
+            ].map(escapeCsv).join(','));
+
+            const csvContent = '\uFEFF' + [headers.map(escapeCsv).join(','), ...rows].join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const now = new Date();
+            const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `lwsc-voices-${stamp}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('ส่งออกไฟล์เรื่องร้องเรียน (.csv) เรียบร้อยแล้ว');
         }
 
         function triggerImportJson() {
@@ -922,7 +1060,19 @@
                     isDefault: false
                 }));
 
-            return [...mergedDefaults, ...customTopics];
+            const orderList = [...mergedDefaults, ...customTopics];
+            const storedOrderMap = new Map();
+            stored.forEach((t, idx) => {
+                if (t && t.key) storedOrderMap.set(String(t.key), idx);
+            });
+            if (storedOrderMap.size > 0) {
+                orderList.sort((a, b) => {
+                    const ia = storedOrderMap.has(a.key) ? storedOrderMap.get(a.key) : 999;
+                    const ib = storedOrderMap.has(b.key) ? storedOrderMap.get(b.key) : 999;
+                    return ia - ib;
+                });
+            }
+            return orderList;
         }
 
         function getPostTopics() {
@@ -1060,6 +1210,13 @@
                 return base;
             }
             const normalizedTopics = mergePostTopics(raw.topics);
+            const normalizedVoices = (Array.isArray(raw.voices) ? raw.voices : []).map((v, idx) => ({
+                ...v,
+                id: v.id || (Date.now() + idx),
+                ticketCode: v.ticketCode || generateTicketCode(v.id || (Date.now() + idx)),
+                status: v.status || 'รอตรวจสอบ'
+            }));
+
             const normalized = {
                 settings: {
                     ...DEFAULT_SITE_SETTINGS,
@@ -1067,11 +1224,18 @@
                 },
                 topics: normalizedTopics,
                 committee: mergeCommitteeList(raw.committee),
-                voices: Array.isArray(raw.voices) ? raw.voices : []
+                voices: normalizedVoices,
+                admin_logs: Array.isArray(raw.admin_logs) ? raw.admin_logs : []
             };
 
             normalizedTopics.forEach(t => {
-                normalized[t.key] = Array.isArray(raw[t.key]) ? raw[t.key] : [];
+                normalized[t.key] = Array.isArray(raw[t.key])
+                    ? raw[t.key].map((item, idx) => ({
+                        ...item,
+                        id: item.id || (Date.now() + idx),
+                        hidden: Boolean(item.hidden)
+                    }))
+                    : [];
             });
 
             return normalized;
@@ -1127,7 +1291,12 @@
         }
 
         async function saveData(newData, silent = false) {
-            siteData = normalizeSiteData(newData);
+            const candidate = normalizeSiteData(newData);
+            if (!Array.isArray(candidate.committee) || candidate.committee.length === 0) {
+                showToast('ป้องกันการบันทึกข้อมูลว่างเปล่า', 'error');
+                return;
+            }
+            siteData = candidate;
             writeCommitteeBackup(siteData.committee);
             localStorage.setItem('lwsc_site_data', JSON.stringify(siteData));
             renderAllSections();
@@ -1138,6 +1307,7 @@
             try {
                 const res = await fetch(NPOINT_URL, {
                     method: 'POST',
+                    cache: 'no-store',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(siteData)
                 });
@@ -1180,6 +1350,37 @@
             return getAdminAccounts().find(acc => acc.email.toLowerCase() === target) || null;
         }
 
+        function updateAdminPasswordDirect() {
+            const currentEmail = (localStorage.getItem('lwsc_logged_in_email') || DEFAULT_ADMIN_ACCOUNTS[0].email).trim().toLowerCase();
+            const newPass = (document.getElementById('direct-new-pass')?.value || '').trim();
+            const confirmPass = (document.getElementById('direct-confirm-pass')?.value || '').trim();
+
+            if (newPass.length < 4) {
+                showToast('รหัสผ่านใหม่ต้องมีอย่างน้อย 4 ตัวอักษร', 'error');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                showToast('รหัสผ่านใหม่และรหัสยืนยันไม่ตรงกัน', 'error');
+                return;
+            }
+
+            let customMap = {};
+            try {
+                customMap = JSON.parse(localStorage.getItem('lwsc_custom_passes') || '{}');
+            } catch (_) {
+                customMap = {};
+            }
+            customMap[currentEmail] = newPass;
+            localStorage.setItem('lwsc_custom_passes', JSON.stringify(customMap));
+            if (currentEmail === DEFAULT_ADMIN_ACCOUNTS[0].email.toLowerCase()) {
+                localStorage.setItem('lwsc_admin_pass', newPass);
+            }
+
+            document.getElementById('direct-new-pass').value = '';
+            document.getElementById('direct-confirm-pass').value = '';
+            showToast('เปลี่ยนรหัสผ่านผู้ดูแลระบบเรียบร้อยแล้ว');
+        }
+
         function updateLoggedInUserDisplay() {
             const displayEl = document.getElementById('user-display');
             const savedEmail = localStorage.getItem('lwsc_logged_in_email');
@@ -1189,7 +1390,9 @@
         }
 
         function sortPinnedFirst(items = []) {
-            return [...items].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+            const pinned = items.filter(i => Boolean(i.pinned));
+            const normal = items.filter(i => !i.pinned);
+            return [...pinned, ...normal];
         }
 
         function getAllKnownGroups() {
@@ -1240,7 +1443,7 @@
             if (posStatEl) posStatEl.innerText = `${posCount} ตำแหน่ง`;
 
             const topics = getPostTopics();
-            const totalContent = topics.reduce((sum, t) => sum + ((siteData[t.key]?.length) || 0), 0);
+            const totalContent = topics.reduce((sum, t) => sum + (((siteData[t.key] || []).filter(i => !i.hidden)).length), 0);
             const contentCountEl = document.getElementById('stat-content-count');
             const resolvedCountEl = document.getElementById('stat-resolved-count');
             if (contentCountEl) contentCountEl.innerText = `${totalContent} รายการ`;
@@ -1432,6 +1635,48 @@
             renderVoicePublicList();
         }
 
+        function setAdminPostFilter(mode) {
+            adminPostFilter = mode;
+            document.querySelectorAll('.admin-post-filter-btn').forEach(btn => {
+                const active = btn.getAttribute('data-post-filter') === mode;
+                btn.className = active
+                    ? 'admin-post-filter-btn px-2.5 py-1 rounded-full font-semibold bg-purple-900 text-amber-300 transition'
+                    : 'admin-post-filter-btn px-2.5 py-1 rounded-full font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            });
+            renderAdminDashboard();
+        }
+
+        function updatePostLivePreview() {
+            const wrap = document.getElementById('post-live-preview-wrap');
+            const card = document.getElementById('post-live-preview-card');
+            if (!wrap || !card) return;
+
+            if (!isPostTopicTab(currentTab)) {
+                wrap.classList.add('hidden');
+                return;
+            }
+            wrap.classList.remove('hidden');
+
+            const titleVal = (document.getElementById('field-title')?.value || '').trim() || 'หัวข้อโพสต์ตัวอย่าง';
+            const dateVal = (document.getElementById('field-date')?.value || '').trim();
+            const detailVal = (document.getElementById('field-detail')?.value || '').trim();
+            const pinnedVal = Boolean(document.getElementById('field-pinned')?.checked);
+            const rawImg = sanitizeUrl(document.getElementById('field-image')?.value || '') || 'logo.png';
+            const imgFit = isLogoAsset(rawImg) ? 'object-contain p-3 bg-transparent logo-blend' : 'object-contain rounded-lg';
+
+            card.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    ${pinnedVal ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold"><i class="fa-solid fa-thumbtack mr-1"></i>ปักหมุด</span>' : '<span></span>'}
+                    ${dateVal ? `<span class="text-[11px] text-slate-400">${escapeHtml(dateVal)}</span>` : ''}
+                </div>
+                <div class="w-full rounded-lg overflow-hidden flex items-center justify-center bg-[#fcf9f2]/60">
+                    <img src="${escapeHtml(rawImg)}" class="w-full max-h-48 ${imgFit}" onerror="this.onerror=null;this.src='logo.png'">
+                </div>
+                <h4 class="font-bold text-sm text-purple-950">${escapeHtml(titleVal)}</h4>
+                ${detailVal ? `<p class="text-xs text-slate-600 line-clamp-2">${escapeHtml(detailVal)}</p>` : '<p class="text-[11px] text-slate-400">รายละเอียดโพสต์จะแสดงที่นี่</p>'}
+            `;
+        }
+
         function renderVoicePublicList() {
             const listEl = document.getElementById('voice-public-list');
             const countEl = document.getElementById('voice-count');
@@ -1465,10 +1710,16 @@
 
             listEl.innerHTML = filtered.map(v => {
                 const st = v.status || 'รอตรวจสอบ';
+                const ticket = v.ticketCode || generateTicketCode(v.id);
+                const hasReply = Boolean(String(v.reply || '').trim());
                 return `
-                    <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50/70 space-y-1.5 text-xs">
+                    <div class="p-3.5 rounded-xl border ${hasReply ? 'border-purple-200 bg-purple-50/35' : 'border-slate-100 bg-slate-50/70'} space-y-1.5 text-xs">
                         <div class="flex flex-wrap justify-between items-center gap-2">
-                            <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 font-semibold text-[11px]">${escapeHtml(v.category || 'ทั่วไป')}</span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 font-mono font-bold text-[10px]">${escapeHtml(ticket)}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 font-semibold text-[11px]">${escapeHtml(v.category || 'ทั่วไป')}</span>
+                                ${hasReply ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-[10px]"><i class="fa-solid fa-reply mr-0.5"></i>ตอบกลับแล้ว</span>' : ''}
+                            </div>
                             <span class="px-2.5 py-0.5 rounded-full font-semibold text-[11px] ${statusBadge[st] || 'bg-slate-200 text-slate-700'}">${escapeHtml(st)}</span>
                         </div>
                         <h4 class="font-bold text-purple-950 text-sm">${escapeHtml(v.subject)}</h4>
@@ -1477,7 +1728,7 @@
                             <span>ผู้ส่ง: ${escapeHtml(v.anonymous ? 'ไม่ระบุตัวตน' : (v.sender || 'นักเรียน'))}</span>
                             <span>${escapeHtml(v.date || '')}</span>
                         </div>
-                        ${v.reply ? `<div class="mt-2 p-2.5 rounded-lg bg-purple-50 border border-purple-100 text-purple-950 text-xs"><b class="text-purple-800">คำตอบจากสภานักเรียน:</b> ${escapeHtml(v.reply)}</div>` : ''}
+                        ${hasReply ? `<div class="mt-2 p-2.5 rounded-lg bg-purple-50 border border-purple-200/80 text-purple-950 text-xs"><b class="text-purple-800">คำตอบจากสภานักเรียน:</b> ${escapeHtml(v.reply)}</div>` : ''}
                     </div>
                 `;
             }).join('');
@@ -1499,8 +1750,11 @@
             try {
                 const newData = JSON.parse(JSON.stringify(siteData));
                 if (!Array.isArray(newData.voices)) newData.voices = [];
+                const newId = Date.now();
+                const ticketCode = generateTicketCode(newId);
                 newData.voices.unshift({
-                    id: Date.now(),
+                    id: newId,
+                    ticketCode,
                     category,
                     subject,
                     message,
@@ -1514,7 +1768,7 @@
                 e.target.reset();
                 document.getElementById('voice-anonymous').checked = true;
                 await saveData(newData, true);
-                showToast('ส่งเรื่องถึงสภานักเรียนเรียบร้อยแล้ว');
+                showToast(`ส่งเรื่องแล้ว • รหัสติดตาม: ${ticketCode}`);
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
             }
@@ -1528,7 +1782,7 @@
             container.innerHTML = topics.map(topic => {
                 const isNotice = topic.key === 'notice';
                 const listGridClass = isNotice ? 'space-y-3' : 'grid grid-cols-1 sm:grid-cols-2 gap-4';
-                const items = sortPinnedFirst(siteData[topic.key] || []);
+                const items = sortPinnedFirst((siteData[topic.key] || []).filter(i => !i.hidden));
 
                 const bodyHTML = items.length === 0
                     ? `
@@ -1582,7 +1836,8 @@
                 { key: 'committee', label: 'กรรมการ / อนุฯ' },
                 ...topics.map(t => ({ key: t.key, label: t.sectionTitle || t.navLabel })),
                 { key: 'settings', label: 'ตั้งค่าเว็บ' },
-                { key: 'voices', label: 'เรื่องร้องเรียน', hasBadge: true }
+                { key: 'voices', label: 'เรื่องร้องเรียน', hasBadge: true },
+                { key: 'logs', label: 'ประวัติเข้าสู่ระบบ' }
             ];
 
             bar.innerHTML = tabs.map(t => {
@@ -1695,7 +1950,7 @@
             showLoginView();
         }
 
-        function checkAdminLogin(e) {
+        async function checkAdminLogin(e) {
             e.preventDefault();
             const email = document.getElementById('admin-email').value.trim();
             const pass = document.getElementById('admin-password').value;
@@ -1710,6 +1965,8 @@
                 document.getElementById('admin-dashboard-view').classList.remove('hidden');
                 renderAdminTabsBar();
                 renderAdminDashboard();
+                await recordAdminLoginLog(matched.email);
+                if (currentTab === 'logs') renderAdminDashboard();
             } else {
                 showToast('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'error');
             }
@@ -1725,6 +1982,7 @@
 
         function switchTab(tab) {
             currentTab = tab;
+            adminPostFilter = 'all';
             renderAdminTabsBar();
             resetForm();
             renderAdminDashboard();
@@ -1766,6 +2024,7 @@
                 imgEl.src = '';
                 preview.classList.add('hidden');
             }
+            updatePostLivePreview();
         }
 
         function clearImageField() {
@@ -1800,18 +2059,118 @@
             previewBox.classList.remove('hidden');
         }
 
-        async function handleHeroBgFileUpload(event) {
+        function renderBgCropperCanvas() {
+            const canvas = document.getElementById('bg-crop-canvas');
+            if (!canvas || !bgCropSourceImg) return;
+
+            const frame = document.getElementById('bg-crop-frame');
+            const maxW = frame ? Math.max(240, frame.clientWidth - 16) : 420;
+            const maxH = 220;
+
+            let drawW = maxW;
+            let drawH = drawW / bgCropRatio;
+            if (drawH > maxH) {
+                drawH = maxH;
+                drawW = drawH * bgCropRatio;
+            }
+
+            canvas.width = Math.round(drawW);
+            canvas.height = Math.round(drawH);
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const baseScale = Math.max(canvas.width / bgCropSourceImg.width, canvas.height / bgCropSourceImg.height);
+            const finalScale = baseScale * bgCropZoom;
+            const imgW = bgCropSourceImg.width * finalScale;
+            const imgH = bgCropSourceImg.height * finalScale;
+
+            const maxOffsetX = Math.max(0, (imgW - canvas.width) / 2);
+            const maxOffsetY = Math.max(0, (imgH - canvas.height) / 2);
+            bgCropOffsetX = Math.max(-maxOffsetX, Math.min(maxOffsetX, bgCropOffsetX));
+            bgCropOffsetY = Math.max(-maxOffsetY, Math.min(maxOffsetY, bgCropOffsetY));
+
+            const x = (canvas.width - imgW) / 2 + bgCropOffsetX;
+            const y = (canvas.height - imgH) / 2 + bgCropOffsetY;
+            ctx.drawImage(bgCropSourceImg, x, y, imgW, imgH);
+        }
+
+        function setBgCropRatio(ratioVal, btnEl) {
+            bgCropRatio = ratioVal;
+            bgCropOffsetX = 0;
+            bgCropOffsetY = 0;
+            document.querySelectorAll('.bg-ratio-btn').forEach(b => {
+                b.className = 'bg-ratio-btn px-2 py-1 rounded bg-white border text-slate-600 text-[10px] font-semibold';
+            });
+            if (btnEl) {
+                btnEl.className = 'bg-ratio-btn px-2 py-1 rounded bg-purple-900 text-amber-300 text-[10px] font-semibold';
+            }
+            renderBgCropperCanvas();
+        }
+
+        function onBgCropZoomChange(val) {
+            bgCropZoom = Number(val) || 1;
+            const label = document.getElementById('bg-crop-zoom-label');
+            if (label) label.innerText = `${Math.round(bgCropZoom * 100)}%`;
+            renderBgCropperCanvas();
+        }
+
+        function applyCroppedHeroBackground() {
+            if (!bgCropSourceImg) return;
+            const outW = 1280;
+            const outH = Math.max(360, Math.round(outW / bgCropRatio));
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = outW;
+            outCanvas.height = outH;
+            const ctx = outCanvas.getContext('2d');
+
+            const previewCanvas = document.getElementById('bg-crop-canvas');
+            const scaleFactor = previewCanvas && previewCanvas.width > 0 ? (outW / previewCanvas.width) : 1;
+
+            const baseScale = Math.max(outW / bgCropSourceImg.width, outH / bgCropSourceImg.height);
+            const finalScale = baseScale * bgCropZoom;
+            const imgW = bgCropSourceImg.width * finalScale;
+            const imgH = bgCropSourceImg.height * finalScale;
+
+            const x = (outW - imgW) / 2 + (bgCropOffsetX * scaleFactor);
+            const y = (outH - imgH) / 2 + (bgCropOffsetY * scaleFactor);
+            ctx.drawImage(bgCropSourceImg, x, y, imgW, imgH);
+
+            const croppedDataUrl = outCanvas.toDataURL('image/jpeg', 0.78);
+            const input = document.getElementById('setting-hero-bg');
+            if (input) input.value = croppedDataUrl;
+            updateHeroBgPreview();
+            showToast('ตัดและปรับอัตราส่วนภาพพื้นหลังเรียบร้อยแล้ว กด "บันทึกข้อมูล" เพื่อใช้งาน');
+        }
+
+        function cancelBgCropper() {
+            bgCropSourceImg = null;
+            const box = document.getElementById('bg-cropper-box');
+            if (box) box.classList.add('hidden');
+        }
+
+        function handleHeroBgFileUpload(event) {
             const file = event.target.files?.[0];
             if (!file) return;
-            try {
-                const compressed = await compressImageFile(file, 1280, 0.72);
-                const input = document.getElementById('setting-hero-bg');
-                if (input) input.value = compressed;
-                updateHeroBgPreview();
-                showToast('เลือกรูปพื้นหลังเรียบร้อยแล้ว กด "บันทึกข้อมูล" เพื่อนำไปใช้');
-            } catch (err) {
-                showToast('ไม่สามารถประมวลผลรูปพื้นหลังได้', 'error');
-            }
+            const reader = new FileReader();
+            reader.onload = ev => {
+                const img = new Image();
+                img.onload = () => {
+                    bgCropSourceImg = img;
+                    bgCropZoom = 1;
+                    bgCropOffsetX = 0;
+                    bgCropOffsetY = 0;
+                    const zoomSlider = document.getElementById('bg-crop-zoom');
+                    const zoomLabel = document.getElementById('bg-crop-zoom-label');
+                    if (zoomSlider) zoomSlider.value = '1';
+                    if (zoomLabel) zoomLabel.innerText = '100%';
+                    const box = document.getElementById('bg-cropper-box');
+                    if (box) box.classList.remove('hidden');
+                    renderBgCropperCanvas();
+                    showToast('เลือกรูปแล้ว สามารถปรับอัตราส่วนและครอปก่อนยืนยันได้');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         function resetDefaultSiteSettings() {
@@ -1819,6 +2178,7 @@
             const bgInput = document.getElementById('setting-hero-bg');
             if (yearInput) yearInput.value = DEFAULT_SITE_SETTINGS.academicYear;
             if (bgInput) bgInput.value = DEFAULT_SITE_SETTINGS.heroBackground;
+            cancelBgCropper();
             updateHeroBgPreview();
         }
 
@@ -1860,9 +2220,28 @@
             showToast(`เพิ่มหัวข้อ "${rawTitle}" เรียบร้อยแล้ว`);
         }
 
+        async function moveTopicOrder(topicKey, delta) {
+            const newData = JSON.parse(JSON.stringify(siteData));
+            const topics = Array.isArray(newData.topics) ? newData.topics : DEFAULT_POST_TOPICS.map(t => ({ ...t }));
+            const idx = topics.findIndex(t => t.key === topicKey);
+            if (idx === -1) return;
+            const targetIdx = idx + delta;
+            if (targetIdx < 0 || targetIdx >= topics.length) return;
+
+            const [moved] = topics.splice(idx, 1);
+            topics.splice(targetIdx, 0, moved);
+            newData.topics = topics;
+
+            await saveData(newData, true);
+            renderAdminTabsBar();
+            renderAdminDashboard();
+            showToast('อัปเดตลำดับหัวข้อเรียบร้อยแล้ว');
+        }
+
         async function deleteCustomPostTopic(topicKey) {
             const target = getPostTopics().find(t => t.key === topicKey);
             if (!target || target.isDefault) return;
+            if (!confirm(`ยืนยันที่จะลบหัวข้อ "${target.sectionTitle}" และโพสต์ทั้งหมดในหัวข้อนี้ใช่หรือไม่?`)) return;
 
             const newData = JSON.parse(JSON.stringify(siteData));
             newData.topics = (newData.topics || []).filter(t => t.key !== topicKey);
@@ -1878,6 +2257,7 @@
         }
 
         function resetCommitteePosition(posId) {
+            if (!confirm('ยืนยันที่จะรีเซ็ตชื่อและรูปภาพของตำแหน่งนี้กลับเป็นค่าเริ่มต้นใช่หรือไม่?')) return;
             const def = defaultCommittee.find(c => Number(c.positionId) === Number(posId));
             const newData = JSON.parse(JSON.stringify(siteData));
             const idx = (newData.committee || []).findIndex(c => Number(c.positionId || c.id) === Number(posId));
@@ -1898,6 +2278,7 @@
         }
 
         function deleteCustomCommitteePosition(id) {
+            if (!confirm('ยืนยันที่จะลบตำแหน่งที่เพิ่มเองรายการนี้ใช่หรือไม่?')) return;
             addDeletedCustomId(id);
             const newData = JSON.parse(JSON.stringify(siteData));
             newData.committee = (newData.committee || []).filter(c => !(c.isCustom && String(c.id || c.positionId) === String(id)));
@@ -2014,9 +2395,14 @@
             const formEl = document.getElementById('admin-form');
             const voiceFilterEl = document.getElementById('admin-voice-filter');
             const voiceSummaryEl = document.getElementById('admin-voice-summary');
+            const postVisFilterEl = document.getElementById('admin-post-visibility-filter');
             const addExtraBtn = document.getElementById('add-extra-pos-btn');
             const itemsSectionEl = document.getElementById('admin-items-section');
+            const itemsHeadingEl = document.getElementById('admin-items-heading');
+            const clearLogsBtn = document.getElementById('clear-logs-btn');
+            const exportCsvBtn = document.getElementById('export-voices-csv-btn');
             const cancelBtn = document.getElementById('cancel-form-btn');
+            const isPostTab = isPostTopicTab(currentTab);
             const data = siteData[currentTab] || [];
 
             if (addExtraBtn) {
@@ -2024,11 +2410,32 @@
                 else addExtraBtn.classList.add('hidden');
             }
 
-            if (currentTab === 'voices') {
+            if (postVisFilterEl) {
+                if (isPostTab) postVisFilterEl.classList.remove('hidden');
+                else postVisFilterEl.classList.add('hidden');
+            }
+
+            if (clearLogsBtn) {
+                if (currentTab === 'logs') clearLogsBtn.classList.remove('hidden');
+                else clearLogsBtn.classList.add('hidden');
+            }
+
+            if (exportCsvBtn) {
+                if (currentTab === 'voices') exportCsvBtn.classList.remove('hidden');
+                else exportCsvBtn.classList.add('hidden');
+            }
+
+            if (itemsHeadingEl) {
+                itemsHeadingEl.innerText = currentTab === 'logs'
+                    ? 'ประวัติการเข้าสู่ระบบผู้ดูแลระบบ (ล่าสุด 100 รายการ)'
+                    : 'รายการข้อมูลปัจจุบัน';
+            }
+
+            if (currentTab === 'voices' || currentTab === 'logs') {
                 formEl.classList.add('hidden');
                 if (itemsSectionEl) itemsSectionEl.classList.remove('hidden');
-                if (voiceFilterEl) voiceFilterEl.classList.remove('hidden');
-                if (voiceSummaryEl) voiceSummaryEl.classList.remove('hidden');
+                if (voiceFilterEl) voiceFilterEl.classList.toggle('hidden', currentTab !== 'voices');
+                if (voiceSummaryEl) voiceSummaryEl.classList.toggle('hidden', currentTab !== 'voices');
             } else if (currentTab === 'settings') {
                 formEl.classList.remove('hidden');
                 if (itemsSectionEl) itemsSectionEl.classList.remove('hidden');
@@ -2063,7 +2470,7 @@
             const pinInputHTML = `
                 <div class="sm:col-span-2">
                     <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
-                        <input type="checkbox" id="field-pinned" class="rounded text-purple-900">
+                        <input type="checkbox" id="field-pinned" onchange="updatePostLivePreview()" class="rounded text-purple-900">
                         <span>ปักหมุดรายการนี้ไว้ด้านบนสุด</span>
                     </label>
                 </div>
@@ -2074,6 +2481,7 @@
                     ...DEFAULT_SITE_SETTINGS,
                     ...(siteData.settings || {})
                 };
+                const activeEmail = localStorage.getItem('lwsc_logged_in_email') || DEFAULT_ADMIN_ACCOUNTS[0].email;
                 fieldsContainer.innerHTML = `
                     <div class="sm:col-span-2 space-y-1">
                         <label class="block text-xs font-semibold text-slate-600">ปีการศึกษา</label>
@@ -2091,6 +2499,43 @@
                                 คืนค่าเริ่มต้น
                             </button>
                         </div>
+
+                        <!-- Crop & Aspect Ratio Box for Hero Background -->
+                        <div id="bg-cropper-box" class="hidden mt-2 p-3 rounded-xl bg-white border border-amber-200 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold text-purple-950"><i class="fa-solid fa-crop-simple mr-1 text-amber-500"></i> ครอปตัดรูปและเลือกอัตราส่วน</span>
+                                <div class="flex flex-wrap items-center gap-1">
+                                    <button type="button" onclick="setBgCropRatio(16/9, this)" class="bg-ratio-btn px-2 py-1 rounded bg-purple-900 text-amber-300 text-[10px] font-semibold">16:9 (แนวนอน)</button>
+                                    <button type="button" onclick="setBgCropRatio(21/9, this)" class="bg-ratio-btn px-2 py-1 rounded bg-white border text-slate-600 text-[10px] font-semibold">21:9 (กว้างพิเศษ)</button>
+                                    <button type="button" onclick="setBgCropRatio(4/3, this)" class="bg-ratio-btn px-2 py-1 rounded bg-white border text-slate-600 text-[10px] font-semibold">4:3</button>
+                                    <button type="button" onclick="setBgCropRatio(1/1, this)" class="bg-ratio-btn px-2 py-1 rounded bg-white border text-slate-600 text-[10px] font-semibold">1:1</button>
+                                </div>
+                            </div>
+                            <div id="bg-crop-frame" class="w-full flex items-center justify-center rounded-lg bg-slate-900/95 p-2">
+                                <canvas
+                                    id="bg-crop-canvas"
+                                    onmousedown="isDraggingBgCrop=true;dragBgStartX=event.clientX;dragBgStartY=event.clientY;"
+                                    onmousemove="if(isDraggingBgCrop){bgCropOffsetX+=event.clientX-dragBgStartX;bgCropOffsetY+=event.clientY-dragBgStartY;dragBgStartX=event.clientX;dragBgStartY=event.clientY;renderBgCropperCanvas();}"
+                                    onmouseup="isDraggingBgCrop=false;"
+                                    onmouseleave="isDraggingBgCrop=false;"
+                                    class="rounded border border-amber-300/70 cursor-move max-w-full"
+                                ></canvas>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                <div class="flex items-center gap-2 flex-grow max-w-xs">
+                                    <span class="text-slate-600 shrink-0">ซูม:</span>
+                                    <input type="range" id="bg-crop-zoom" min="1" max="3" step="0.05" value="1" oninput="onBgCropZoomChange(this.value)" class="w-full accent-purple-900">
+                                    <span id="bg-crop-zoom-label" class="text-slate-700 font-semibold w-10 text-right">100%</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="cancelBgCropper()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-[11px]">ยกเลิก</button>
+                                    <button type="button" onclick="applyCroppedHeroBackground()" class="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-purple-950 rounded-lg text-[11px] font-bold">
+                                        <i class="fa-solid fa-check mr-1"></i> ยืนยันตัดรูปพื้นหลัง
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
                         <div id="setting-bg-preview-box" class="pt-1 flex items-center gap-3">
                             <img id="setting-bg-preview-img" src="${escapeHtml(sanitizeUrl(currentSettings.heroBackground) || DEFAULT_SITE_SETTINGS.heroBackground)}" alt="ตัวอย่างภาพพื้นหลัง" class="w-28 h-16 object-cover rounded-lg border bg-slate-100" onerror="this.src='bg.jpg'">
                             <span class="text-[11px] text-slate-500">ตัวอย่างภาพพื้นหลังส่วนหน้าแรก</span>
@@ -2103,6 +2548,26 @@
                             <input type="text" id="new-topic-kicker" placeholder="หัวข้อภาษาอังกฤษ (เช่น AGENDA)" class="px-3 py-2 border rounded-lg text-xs bg-white uppercase">
                             <button type="button" onclick="addCustomPostTopic()" class="px-3 py-2 bg-amber-500 hover:bg-amber-400 text-purple-950 rounded-lg text-xs font-bold transition">
                                 <i class="fa-solid fa-plus mr-1"></i> เพิ่มหัวข้อ
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2 pt-2 border-t border-purple-100 space-y-2">
+                        <label class="block text-xs font-bold text-purple-950">เปลี่ยนรหัสผ่านบัญชีผู้ดูแลระบบ (${escapeHtml(activeEmail)})</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <div class="relative">
+                                <input type="password" id="direct-new-pass" placeholder="รหัสผ่านใหม่" class="w-full px-3 py-2 pr-8 border rounded-lg text-xs bg-white">
+                                <button type="button" onclick="togglePasswordVisibility('direct-new-pass', 'direct-eye-1')" title="แสดง/ซ่อนรหัสผ่าน" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800">
+                                    <i id="direct-eye-1" class="fa-solid fa-eye text-[11px]"></i>
+                                </button>
+                            </div>
+                            <div class="relative">
+                                <input type="password" id="direct-confirm-pass" placeholder="ยืนยันรหัสผ่านใหม่" class="w-full px-3 py-2 pr-8 border rounded-lg text-xs bg-white">
+                                <button type="button" onclick="togglePasswordVisibility('direct-confirm-pass', 'direct-eye-2')" title="แสดง/ซ่อนรหัสผ่าน" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-purple-800">
+                                    <i id="direct-eye-2" class="fa-solid fa-eye text-[11px]"></i>
+                                </button>
+                            </div>
+                            <button type="button" onclick="updateAdminPasswordDirect()" class="px-3 py-2 bg-purple-900 hover:bg-purple-800 text-amber-300 rounded-lg text-xs font-semibold transition">
+                                บันทึกรหัสผ่านใหม่
                             </button>
                         </div>
                     </div>
@@ -2143,30 +2608,58 @@
                 syncTitleWhenPositionChanges();
             } else if (currentTab === 'vice_model') {
                 fieldsContainer.innerHTML = `
-                    <input type="text" id="field-title" placeholder="หัวข้อ LW VICE Model" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
-                    <textarea id="field-detail" placeholder="รายละเอียด LW VICE Model" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-24 bg-white"></textarea>
+                    <input type="text" id="field-title" oninput="updatePostLivePreview()" placeholder="หัวข้อ LW VICE Model" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <textarea id="field-detail" oninput="updatePostLivePreview()" placeholder="รายละเอียด LW VICE Model" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-24 bg-white"></textarea>
                     ${imageInputHTML}
                     ${pinInputHTML}
                 `;
-            } else {
+            } else if (isPostTab) {
                 const activeTopic = getPostTopics().find(t => t.key === currentTab);
                 const topicLabel = activeTopic ? activeTopic.sectionTitle : 'โพสต์';
                 fieldsContainer.innerHTML = `
-                    <input type="text" id="field-title" placeholder="หัวข้อ${escapeHtml(topicLabel)}" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
-                    <input type="date" id="field-date" class="px-3 py-2 border rounded-lg text-xs bg-white">
+                    <input type="text" id="field-title" oninput="updatePostLivePreview()" placeholder="หัวข้อ${escapeHtml(topicLabel)}" required class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs bg-white">
+                    <input type="date" id="field-date" onchange="updatePostLivePreview()" class="px-3 py-2 border rounded-lg text-xs bg-white">
                     <input type="url" id="field-link" placeholder="ลิงก์เพิ่มเติม / เอกสารแนบ (ถ้ามี https://...)" class="px-3 py-2 border rounded-lg text-xs bg-white">
-                    <textarea id="field-detail" placeholder="รายละเอียด${escapeHtml(topicLabel)}" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-20 bg-white"></textarea>
+                    <textarea id="field-detail" oninput="updatePostLivePreview()" placeholder="รายละเอียด${escapeHtml(topicLabel)}" class="sm:col-span-2 px-3 py-2 border rounded-lg text-xs h-20 bg-white"></textarea>
                     ${imageInputHTML}
                     ${pinInputHTML}
                 `;
             }
 
+            updatePostLivePreview();
+
             const itemsList = document.getElementById('admin-items-list');
             if (!itemsList) return;
 
-            if (currentTab === 'settings') {
+            if (currentTab === 'logs') {
+                const logs = Array.isArray(siteData.admin_logs) ? siteData.admin_logs : [];
+                itemsList.innerHTML = logs.length === 0
+                    ? `<p class="text-xs text-slate-400 py-2">ยังไม่มีประวัติการเข้าสู่ระบบ</p>`
+                    : logs.map((log, idx) => `
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 bg-white rounded-xl border text-xs shadow-sm">
+                            <div class="space-y-0.5">
+                                <p class="font-bold text-purple-950">
+                                    <span class="text-slate-400 font-normal mr-1">#${logs.length - idx}</span>
+                                    <i class="fa-solid fa-user-check text-emerald-600 mr-1"></i>${escapeHtml(log.email || '-')}
+                                </p>
+                                <p class="text-[11px] text-slate-600">
+                                    <i class="fa-solid fa-laptop-mobile text-purple-700 mr-1"></i>อุปกรณ์: <span class="font-medium text-slate-800">${escapeHtml(log.device || 'ไม่ระบุอุปกรณ์')}</span>
+                                </p>
+                            </div>
+                            <div class="text-[11px] text-slate-500 sm:text-right shrink-0">
+                                <i class="fa-regular fa-clock mr-1 text-amber-600"></i>${escapeHtml(log.datetime || '-')}
+                            </div>
+                        </div>
+                    `).join('');
+            } else if (currentTab === 'settings') {
                 const topics = getPostTopics();
-                itemsList.innerHTML = topics.map(t => {
+                itemsList.innerHTML = topics.map((t, idx) => {
+                    const moveUpBtn = idx > 0
+                        ? `<button type="button" onclick="moveTopicOrder('${escapeHtml(t.key)}', -1)" title="เลื่อนขึ้น" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold"><i class="fa-solid fa-arrow-up"></i></button>`
+                        : '';
+                    const moveDownBtn = idx < topics.length - 1
+                        ? `<button type="button" onclick="moveTopicOrder('${escapeHtml(t.key)}', 1)" title="เลื่อนลง" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold"><i class="fa-solid fa-arrow-down"></i></button>`
+                        : '';
                     const editBtn = `<button type="button" onclick="openEditTopicModal('${escapeHtml(t.key)}')" class="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-xs font-semibold">แก้ไขหัวข้อ</button>`;
                     const delBtn = t.isDefault
                         ? '<span class="px-2 py-1 rounded bg-slate-100 text-slate-400 text-[11px]">หัวข้อหลัก</span>'
@@ -2178,7 +2671,9 @@
                                 <p class="font-bold text-purple-950 truncate">${escapeHtml(t.sectionTitle)}</p>
                                 <p class="text-[11px] text-slate-400 truncate">เมนู: ${escapeHtml(t.sectionTitle || t.navLabel)}${kickerInfo} • โพสต์: ${(siteData[t.key]?.length) || 0} รายการ</p>
                             </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
+                            <div class="flex items-center gap-1 shrink-0">
+                                ${moveUpBtn}
+                                ${moveDownBtn}
                                 ${editBtn}
                                 ${delBtn}
                             </div>
@@ -2204,7 +2699,7 @@
                             <div class="flex gap-1 shrink-0">
                                 <button type="button" onclick="editAdminItem(${posId})" class="px-2.5 py-1.5 bg-amber-100 text-amber-800 rounded-lg text-xs font-semibold">แก้ไข</button>
                                 ${deleteBtn}
-                                <button type="button" onclick="resetCommitteePosition(${posId})" title="รีเซ็ตชื่อและรูปภาพ" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-semibold">รีเซ็ต</button>
+                                <button type="button" onclick="resetCommitteePosition(${posId})" title="รีเซ็ตชื่อและรูปภาพ" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-xs font-semibold">รีเซ็ต</button>
                             </div>
                         </div>
                     `;
@@ -2217,11 +2712,16 @@
 
                 itemsList.innerHTML = filteredVoices.length === 0
                     ? `<p class="text-xs text-slate-400 py-2">ไม่มีเรื่องร้องเรียนหรือข้อเสนอแนะในสถานะนี้</p>`
-                    : filteredVoices.map(v => `
+                    : filteredVoices.map(v => {
+                        const ticket = v.ticketCode || generateTicketCode(v.id);
+                        return `
                         <div class="p-3.5 bg-white rounded-xl border text-xs shadow-sm space-y-2">
                             <div class="flex justify-between items-start gap-2">
                                 <div>
-                                    <span class="text-[10px] px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-semibold">${escapeHtml(v.category || 'ทั่วไป')}</span>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-950 font-mono font-bold">${escapeHtml(ticket)}</span>
+                                        <span class="text-[10px] px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-semibold">${escapeHtml(v.category || 'ทั่วไป')}</span>
+                                    </div>
                                     <p class="font-bold text-purple-950 mt-1">${escapeHtml(v.subject)}</p>
                                     <p class="text-slate-600 mt-0.5">${escapeHtml(v.message)}</p>
                                 </div>
@@ -2237,23 +2737,61 @@
                                 <button type="button" onclick="saveVoiceReply(${Number(v.id)})" class="px-3 py-1.5 bg-purple-900 text-white rounded-lg text-xs font-semibold">บันทึกคำตอบ</button>
                             </div>
                         </div>
-                    `).join('');
+                    `;
+                    }).join('');
             } else {
-                itemsList.innerHTML = data.length === 0
-                    ? `<p class="text-xs text-slate-400 py-2">ไม่มีข้อมูล</p>`
-                    : data.map(item => `
-                        <div class="flex items-center justify-between p-3 bg-white rounded-xl border text-xs shadow-sm">
-                            <div>
-                                <p class="font-bold text-purple-950">${item.pinned ? '📌 ' : ''}${escapeHtml(item.title)}</p>
+                const rowsWithIdx = data.map((item, idx) => ({ item, originalIdx: idx }));
+                const filteredRows = rowsWithIdx.filter(({ item }) => {
+                    if (adminPostFilter === 'hidden') return Boolean(item.hidden);
+                    if (adminPostFilter === 'visible') return !Boolean(item.hidden);
+                    return true;
+                });
+
+                itemsList.innerHTML = filteredRows.length === 0
+                    ? `<p class="text-xs text-slate-400 py-2">ไม่มีข้อมูลในตัวกรองที่เลือก</p>`
+                    : filteredRows.map(({ item, originalIdx }) => `
+                        <div class="flex items-center justify-between gap-2 p-3 bg-white rounded-xl border text-xs shadow-sm">
+                            <div class="min-w-0">
+                                <p class="font-bold text-purple-950 truncate">${item.pinned ? '📌 ' : ''}${item.hidden ? '🙈 (ซ่อนอยู่) ' : ''}${escapeHtml(item.title)}</p>
                                 ${item.date ? `<p class="text-[11px] text-slate-400">${escapeHtml(item.date)}</p>` : ''}
                             </div>
-                            <div class="flex gap-1">
+                            <div class="flex gap-1 shrink-0">
+                                ${originalIdx > 0 ? `<button type="button" onclick="movePostOrder(${Number(item.id)}, -1)" title="เลื่อนขึ้น" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold"><i class="fa-solid fa-arrow-up"></i></button>` : ''}
+                                ${originalIdx < data.length - 1 ? `<button type="button" onclick="movePostOrder(${Number(item.id)}, 1)" title="เลื่อนลง" class="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold"><i class="fa-solid fa-arrow-down"></i></button>` : ''}
+                                <button type="button" onclick="toggleHidePostItem(${Number(item.id)})" class="px-2.5 py-1.5 ${item.hidden ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'} rounded-lg text-xs font-semibold">${item.hidden ? 'แสดง' : 'ซ่อน'}</button>
                                 <button type="button" onclick="editAdminItem(${Number(item.id)})" class="px-2.5 py-1.5 bg-amber-100 text-amber-800 rounded-lg text-xs font-semibold">แก้ไข</button>
                                 <button type="button" onclick="deleteAdminItem(${Number(item.id)})" class="px-2.5 py-1.5 bg-rose-100 text-rose-700 rounded-lg text-xs font-semibold">ลบ</button>
                             </div>
                         </div>
                     `).join('');
             }
+        }
+
+        async function movePostOrder(id, delta) {
+            const newData = JSON.parse(JSON.stringify(siteData));
+            const list = Array.isArray(newData[currentTab]) ? newData[currentTab] : [];
+            const idx = list.findIndex(i => String(i.id) === String(id));
+            if (idx === -1) return;
+            const targetIdx = idx + delta;
+            if (targetIdx < 0 || targetIdx >= list.length) return;
+
+            const [moved] = list.splice(idx, 1);
+            list.splice(targetIdx, 0, moved);
+            newData[currentTab] = list;
+
+            await saveData(newData, true);
+            renderAdminDashboard();
+            showToast('อัปเดตลำดับโพสต์เรียบร้อยแล้ว');
+        }
+
+        function toggleHidePostItem(id) {
+            const newData = JSON.parse(JSON.stringify(siteData));
+            const target = (newData[currentTab] || []).find(i => String(i.id) === String(id));
+            if (!target) return;
+            target.hidden = !Boolean(target.hidden);
+            saveData(newData, true);
+            renderAdminDashboard();
+            showToast(target.hidden ? 'ซ่อนโพสต์จากหน้าเว็บหลักแล้ว' : 'เผยแพร่โพสต์บนหน้าเว็บหลักแล้ว');
         }
 
         function updateVoiceStatus(id, status) {
@@ -2278,6 +2816,7 @@
         }
 
         function deleteAdminItem(id) {
+            if (!confirm('ยืนยันที่จะลบรายการนี้ใช่หรือไม่?')) return;
             const newData = JSON.parse(JSON.stringify(siteData));
             newData[currentTab] = (newData[currentTab] || []).filter(i => String(i.id) !== String(id));
             saveData(newData);
@@ -2418,6 +2957,7 @@
                         link: linkVal,
                         detail: detailVal,
                         pinned: pinnedVal,
+                        hidden: false,
                         image: imageUrl || 'logo.png'
                     });
                 }
@@ -2463,6 +3003,7 @@
                 refreshPositionDropdownOptions();
                 syncTitleWhenPositionChanges();
             }
+            updatePostLivePreview();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
